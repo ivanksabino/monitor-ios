@@ -141,7 +141,9 @@ Argumentos de launch (Debug):
 | `-fixtures_latencia_ms 0` | latência fixa (padrão: sorteio entre 400 e 900 ms) |
 | `-fixtures_falha YES` | toda chamada responde 503 (modo falha) |
 | `-fixtures NO` | desliga as fixtures |
-| `-ff_<flag> YES/NO` | sobrescreve uma feature flag (ex.: `-ff_alertas NO`) |
+| `-ff_<flag> YES/NO` | sobrescreve uma feature flag (ex.: `-ff_alertas NO`, `-ff_mostraDinheiro NO`) |
+| `-fixtures_dinheiro vazio` | seção Dinheiro: `dinheiro_{id}_vazio.json` (se não existir, o normal) |
+| `-fixtures_dinheiro falha_1` | seção Dinheiro: a **primeira** chamada da rota no processo responde 503 (com `Retry-After` longo, para o retry automático não mascarar); as seguintes, o arquivo normal |
 
 Por chamada, `?fail=1` na URL também devolve 503. A configuração das fixtures é por sessão de rede
 (`FixtureURLProtocol.register(_:in:)` devolve um `FixtureSession`), então containers e testes não se contaminam.
@@ -152,6 +154,10 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
 - **Domain** (sem UI e sem framework de plataforma): entidades `Pessoa` (`Mandato`, `ResumoMandato`,
   `NumerosMandato`, `Patrimonio`), `PessoaResumo`, `Post` polimórfico (`Post.Tipo` com `.desconhecido(String)`,
   `Post.Bloco` placar / valor em destaque / fonte), `Pagina<Item>` (`PaginaPosts`), `Dinheiro` em centavos.
+  Seção Dinheiro: `DinheiroDaPessoa` (o `Dinheiro` do contrato 02; o nome já era do valor em centavos) com `Cota`,
+  `MesCota`, `CategoriaGasto`, `Fornecedor`, `Emendas`, `EmendaMunicipio`, `OutrosMunicipios`, `PatrimonioDeclarado`
+  (o `Patrimonio` do contrato 02), `DeclaracaoBens`, `FonteDado`, `AnoMes` e `Casa`; `DinheiroRepository`
+  (`dinheiroSalvo`, `revalidarDinheiro`, `observarDinheiro`).
   Protocolos `PessoaRepository`, `PostsRepository`, `SeguindoRepository`. Use cases só onde há regra:
   - `ObterPerfil`: cache primeiro (`pessoaSalva`), revalida na rede; emite `PerfilCarregado`
     (`mostrandoDadosSalvos` quando há cache e a rede falhou).
@@ -165,7 +171,8 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
   (página seguinte em prioridade `utilidade`), `.seguir(id)`, `.deixarDeSeguir(id)`. Bloco desconhecido ou
   malformado vira `BlocoDTO.desconhecido`; post malformado é pulado (`itensDescartados`). `JSONEncoder.api` é o
   simétrico do `JSONDecoder.api` (snake_case + ISO 8601), usado para guardar DTOs no cache.
-- **Database** (GRDB): migrations numeradas `v0_fundacao` … `v5_fila_envio` com as tabelas `pessoa` (JSON do
+- **Database** (GRDB): migrations numeradas `v0_fundacao` … `v6_dinheiro` com as tabelas `dinheiro` (`pessoa_id`, `ano`,
+  `json` do contrato, `atualizado_em`), `pessoa` (JSON do
   contrato em `dados`), `post` (`tipo` em texto, `blocos` em JSON), `feed_pagina` (`dono` + `ordem`, `cursor`,
   `proximo_cursor`, ids em ordem), `seguido`, `fila_envio` (`tipo` + `alvo_id`, `payload` JSON). Registros são
   tipos simples (o Database não conhece o Domain). Observação reativa com `ValueObservation` exposta como
@@ -209,9 +216,14 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
   fim), `SkeletonView` (parado com Reduzir movimento), `A11yAnnouncer` (único ponto de anúncio).
 - **Layout que reflui**: `AdaptiveGrid` (2 → 1 coluna em tamanho de acessibilidade) e `AdaptiveStack`
   (linha → coluna quando não cabe).
+- **Seção Dinheiro**: `MonthBarChart` (resumo como imagem + meses no contrato de abas; lista de meses em tamanho de
+  acessibilidade, D-27), `ValueRow` (uma parada por linha; valor desce em AX), `ProportionBar` (decorativa ou imagem),
+  `ValueTile` (um elemento, valor primeiro), `NoteCard` (`data/*`, um elemento, overline não é título) e
+  `ExternalLinkRow` (papel de link + dica "Abre no navegador", 44 pt).
 - **Formatadores pt-BR**: `FormatoData` (longa "8 de março de 2027", dia 1 ordinal "1º de março de 2027", para o leitor, curta "08/03"; fuso de
   Brasília por padrão), `FormatoDinheiro` (compacto "R$ 8,4 mi", por extenso "8,4 milhões de reais", completo
-  "R$ 112.340,18"), `FormatoPresenca` ("Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª").
+  "R$ 112.340,18"; e `compactoDetalhe`/`porExtensoDetalhe` da seção Dinheiro: "R$ 112,3 mil", "R$ 1,24 mi", "1,24 milhão
+  de reais"; `percentual`), nomes e siglas de mês (`nomeDoMes`, `siglaDoMes`), `FormatoPresenca` ("Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª").
 - O DS não conhece o `Domain`: a feature converte `Post` em `PostCardModel`.
 - **Nomes espelhados com o Android** (arquitetura §0 e §7): `PostCardModel` + `PostTipo` + `PostBloco`,
   `PostCard` / `GenericPostCard` / `PostCardShell`, `Chip` + `ChipModel` + `ChipTone`, `StatusChipsGroup`,
@@ -253,12 +265,19 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   A aba é `Routing.Tab` (no App, qualificada: `Tab` sozinho colide com `SwiftUI.Tab`).
 - **Deep link** `monitorcidadao://perfil/{id}` (`.onOpenURL` → `AppNavigation.open(url:)`): seleciona Início, fecha a
   sheet da aba e troca a pilha por `[.perfil(id)]`. O Compartilhar do Perfil envia esse mesmo link.
+  `monitorcidadao://perfil/{id}/dinheiro` abre o Perfil já na seção Dinheiro (`Route.perfil(id, secao: .dinheiro)`,
+  `PerfilSecao` no Routing); seção desconhecida cai em Posts.
 - **Início** (`FeatureFeed`, `FeedView` + `FeedViewModel`): "Quem você segue" (h1) observando a tabela `seguido`; cada linha é um botão
   ("Ana Ribeiro, Deputada federal, PEX, Paraíba", id `inicio_pessoa_<id>`) que empilha o Perfil.
 - **Perfil** (`FeaturePerfil`): `PerfilViewModel` (`state` + `send(action)`, mesmas ações do Android) e `PerfilView`
   seguindo `contracts/telas/01-perfil.md`: capa com Voltar/Compartilhar, h1, chips, Seguir otimista (reversão anunciada),
   Alertas (sheet com devolução de foco), segmentado Resumo/Em números idempotente, seções (só Posts com conteúdo),
   lista paginada com rodapé carregando/erro/fim, pull-to-refresh, estados carregando/erro/cache revalidando/offline.
+  Seção **Dinheiro** (`telas/02-dinheiro.md`, flag `mostraDinheiro`): `DinheiroViewModel` filho, criado por
+  `PerfilFactory.makeDinheiro(id)` na primeira abertura do chip (ou pelo deep link) e mantido enquanto o Perfil existir;
+  `DinheiroView` no lugar da lista (cota com gráfico e mês selecionável, categorias, fornecedores + link das notas,
+  emendas, patrimônio, "Como ler", fontes; estados carregando / erro com "Tentar de novo" / vazio / aviso de cache).
+  Pull-to-refresh com Dinheiro selecionado revalida pessoa e dinheiro (não os posts).
   "Ver explicação" empilha `PostView` (placeholder com o título). A barra do sistema fica escondida no Perfil; o gesto de
   voltar continua só nessa pilha (modificador `.voltarComGesto()` do DesignSystem; não estende `UINavigationController`),
   e o gesto Z do VoiceOver (escape) também volta.
