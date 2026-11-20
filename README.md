@@ -203,13 +203,13 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
   (Seguir: nome fixo, estado no valor, `.isToggle`), `CircleIconButton` (nome obrigatório), `Chip`,
   `StatusChipsGroup` (um elemento), `StatCard` (um elemento, label humano), `SegmentedTabs` e `SectionTabs`
   (contrato de abas: contêiner `.contain` + `.isTabBar` com nome, itens botão + `.isSelected`, troca idempotente),
-  `SectionHeader` / `.heading(.h1/.h2/.h3)`, `PostCard` + `GenericPostCard` (casca + blocos placar, valor em
+  `SectionHeader` / `.heading(.h1/.h2/.h3)`, `VisuallyHiddenHeading` / `.visuallyHiddenHeading(_:)` (título só para o leitor), `PostCard` + `GenericPostCard` (casca + blocos placar, valor em
   destaque e fonte; bloco desconhecido ignorado; tipo desconhecido vira genérico), `PresenceGrid` (imagem com
   resumo), `DataRow` e `DataCard` (mono, label humano), `ListFooter` (carregando / erro com "Tentar de novo" /
   fim), `SkeletonView` (parado com Reduzir movimento), `A11yAnnouncer` (único ponto de anúncio).
 - **Layout que reflui**: `AdaptiveGrid` (2 → 1 coluna em tamanho de acessibilidade) e `AdaptiveStack`
   (linha → coluna quando não cabe).
-- **Formatadores pt-BR**: `FormatoData` (longa "8 de março de 2027" para o leitor, curta "08/03"; fuso de
+- **Formatadores pt-BR**: `FormatoData` (longa "8 de março de 2027", dia 1 ordinal "1º de março de 2027", para o leitor, curta "08/03"; fuso de
   Brasília por padrão), `FormatoDinheiro` (compacto "R$ 8,4 mi", por extenso "8,4 milhões de reais", completo
   "R$ 112.340,18"), `FormatoPresenca` ("Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª").
 - O DS não conhece o `Domain`: a feature converte `Post` em `PostCardModel`.
