@@ -30,6 +30,8 @@ struct AnalyticsTests {
         (.abriuAlertas(pessoaID: "x"), "abriu_alertas", ["pessoa_id": "x"]),
         (.carregouPagina(tela: .perfil, pagina: 2), "carregou_pagina", ["tela": "perfil", "pagina": "2"]),
         (.erroDeRede(tela: .inicio, codigo: "503"), "erro_de_rede", ["tela": "inicio", "codigo": "503"]),
+        (.selecionouMesCota(pessoaID: "cam-1001", mes: "2027-03"), "selecionou_mes_cota", ["pessoa_id": "cam-1001", "mes": "2027-03"]),
+        (.abriuLinkExterno(pessoaID: "cam-1001", destino: "notas_cota"), "abriu_link_externo", ["pessoa_id": "cam-1001", "destino": "notas_cota"]),
     ])
     func catalogo(evento: AnalyticsEvent, nome: String, parametros: [String: String]) {
         #expect(evento.name == nome)

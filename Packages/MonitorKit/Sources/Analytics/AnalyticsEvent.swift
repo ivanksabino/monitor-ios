@@ -26,6 +26,10 @@ public enum AnalyticsEvent: Sendable, Hashable {
     case abriuAlertas(pessoaID: String)
     case carregouPagina(tela: AnalyticsScreen, pagina: Int)
     case erroDeRede(tela: AnalyticsScreen, codigo: String)
+    /// Toque num mês do gráfico da cota (seção Dinheiro). `mes` em `AAAA-MM`.
+    case selecionouMesCota(pessoaID: String, mes: String)
+    /// Link para fora do app (`destino`: `notas_cota` = lista de notas da cota no site da casa).
+    case abriuLinkExterno(pessoaID: String, destino: String)
 
     /// Nome do evento em snake_case.
     public var name: String {
@@ -42,6 +46,8 @@ public enum AnalyticsEvent: Sendable, Hashable {
         case .abriuAlertas: "abriu_alertas"
         case .carregouPagina: "carregou_pagina"
         case .erroDeRede: "erro_de_rede"
+        case .selecionouMesCota: "selecionou_mes_cota"
+        case .abriuLinkExterno: "abriu_link_externo"
         }
     }
 
@@ -63,6 +69,10 @@ public enum AnalyticsEvent: Sendable, Hashable {
             ["tela": tela.rawValue, "pagina": String(pagina)]
         case .erroDeRede(let tela, let codigo):
             ["tela": tela.rawValue, "codigo": codigo]
+        case .selecionouMesCota(let id, let mes):
+            ["pessoa_id": id, "mes": mes]
+        case .abriuLinkExterno(let id, let destino):
+            ["pessoa_id": id, "destino": destino]
         }
     }
 }

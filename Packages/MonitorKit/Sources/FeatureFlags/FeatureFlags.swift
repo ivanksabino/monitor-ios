@@ -9,10 +9,13 @@ public enum FeatureFlag: String, Sendable, Hashable, CaseIterable {
     case alertas
     /// Segmento "Em números" no Perfil.
     case perfilEmNumeros = "perfil_em_numeros"
+    /// Seção Dinheiro do Perfil (`telas/02-dinheiro.md`). Desligada = chip Dinheiro em "Em breve".
+    /// Chave literal do contrato (D-31): `-ff_mostraDinheiro NO`.
+    case mostraDinheiro
 
     public var defaultValue: Bool {
         switch self {
-        case .explicacaoDoPost, .alertas, .perfilEmNumeros: true
+        case .explicacaoDoPost, .alertas, .perfilEmNumeros, .mostraDinheiro: true
         }
     }
 }

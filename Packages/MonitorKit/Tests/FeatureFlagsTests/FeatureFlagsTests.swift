@@ -25,4 +25,12 @@ struct FeatureFlagsTests {
         ])
         #expect(overrides == [.alertas: false, .perfilEmNumeros: true])
     }
+
+    @Test("mostraDinheiro: chave literal do contrato (D-31), ligada por padrão e desligável por -ff_mostraDinheiro")
+    func mostraDinheiro() {
+        #expect(FeatureFlag.mostraDinheiro.rawValue == "mostraDinheiro")
+        #expect(LocalFeatureFlags().isEnabled(.mostraDinheiro))
+        let overrides = LocalFeatureFlags.overrides(fromLaunchArguments: ["App", "-ff_mostraDinheiro", "NO"])
+        #expect(overrides == [.mostraDinheiro: false])
+    }
 }
