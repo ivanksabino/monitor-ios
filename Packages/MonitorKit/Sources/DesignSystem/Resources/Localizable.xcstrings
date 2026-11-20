@@ -61,6 +61,18 @@
         }
       }
     },
+    "data.longa.primeiro_dia %@ %@" : {
+      "comment" : "Data longa no dia 1 (ordinal): mês por extenso e ano. Ex.: \"1º de março de 2027\"",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1º de %1$@ de %2$@"
+          }
+        }
+      }
+    },
     "dinheiro.compacto.bilhao %@" : {
       "comment" : "Valor em bilhões, visual. Ex.: R$ 1,2 bi",
       "extractionState" : "manual",
@@ -391,6 +403,12 @@
                   "state" : "translated",
                   "value" : "%lld abstenções"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld abstenções"
+                }
               }
             }
           }
@@ -451,6 +469,12 @@
                   "state" : "translated",
                   "value" : "%lld não"
                 }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld não"
+                }
               }
             }
           }
@@ -483,6 +507,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld votos sim"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld votos sim"
@@ -578,13 +608,13 @@
       }
     },
     "post.valor.label %@ %@" : {
-      "comment" : "Bloco valor em destaque: valor por extenso + rótulo",
+      "comment" : "Bloco valor em destaque: valor por extenso + vírgula + rótulo (D-22). Ex.: \"12.900 reais, gasto\"",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$@ %1$@"
+            "value" : "%2$@, %1$@"
           }
         }
       }

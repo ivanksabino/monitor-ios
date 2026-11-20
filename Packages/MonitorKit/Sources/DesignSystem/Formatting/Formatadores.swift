@@ -8,9 +8,17 @@ import Foundation
 public enum FormatoData {
     public static let fusoPadrao = TimeZone(identifier: "America/Sao_Paulo") ?? .gmt
 
-    /// "8 de março de 2027" (para o leitor de tela e textos corridos).
+    /// "8 de março de 2027" (para o leitor de tela e textos corridos). Dia 1 é ordinal: "1º de março de 2027"
+    /// (D-25); os demais dias são cardinais.
     public static func longa(_ date: Date, timeZone: TimeZone = fusoPadrao) -> String {
-        date.formatted(style(timeZone).day().month(.wide).year())
+        var calendario = Calendar(identifier: .gregorian)
+        calendario.timeZone = timeZone
+        guard calendario.component(.day, from: date) == 1 else {
+            return date.formatted(style(timeZone).day().month(.wide).year())
+        }
+        let mes = date.formatted(style(timeZone).month(.wide)).lowercased(with: .ptBR)
+        let ano = String(calendario.component(.year, from: date))
+        return L10n.tr("data.longa.primeiro_dia \(mes) \(ano)")
     }
 
     /// "08/03" (visual, em cards).

@@ -23,6 +23,27 @@ struct FormatadoresTests {
         #expect(FormatoData.longa(data, timeZone: .gmt) == "9 de março de 2027")
     }
 
+    @Test("Dia 1 é ordinal; os outros dias são cardinais (D-25, B10)", arguments: [
+        ("2027-03-01T10:00:00-03:00", "1º de março de 2027"),
+        ("2027-01-01T00:30:00-03:00", "1º de janeiro de 2027"),
+        ("2027-12-01T23:00:00-03:00", "1º de dezembro de 2027"),
+        ("2027-03-02T10:00:00-03:00", "2 de março de 2027"),
+        ("2027-03-10T10:00:00-03:00", "10 de março de 2027"),
+        ("2027-03-21T10:00:00-03:00", "21 de março de 2027"),
+        ("2027-03-31T10:00:00-03:00", "31 de março de 2027"),
+    ])
+    func diaUmOrdinal(iso: String, esperado: String) throws {
+        let data = try Date(iso, strategy: .iso8601)
+        #expect(FormatoData.longa(data) == esperado)
+    }
+
+    @Test("Dia 1 depende do fuso: 1º em Brasília pode ser dia 2 em UTC")
+    func diaUmNoFuso() throws {
+        let data = try Date("2027-03-02T01:00:00Z", strategy: .iso8601)   // 22h do dia 1 em Brasília
+        #expect(FormatoData.longa(data) == "1º de março de 2027")
+        #expect(FormatoData.longa(data, timeZone: .gmt) == "2 de março de 2027")
+    }
+
     // MARK: - Dinheiro por extenso (leitor de tela)
 
     @Test("Por extenso, como pede o contrato", arguments: [

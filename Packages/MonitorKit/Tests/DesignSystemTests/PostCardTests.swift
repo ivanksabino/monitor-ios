@@ -96,15 +96,25 @@ struct PostCardTests {
             == "Placar da votação: 312 votos sim, 120 não e 4 abstenções")
         #expect(PostCardAccessibility.blocoLabel(.placar(sim: 1, nao: 1, abstencao: 1))
             == "Placar da votação: 1 voto sim, 1 não e 1 abstenção")
+        // B11 / D-19: no pt-BR o 0 cai na categoria "one" do CLDR; a variação "zero" do catálogo usa o plural.
+        #expect(PostCardAccessibility.blocoLabel(.placar(sim: 0, nao: 0, abstencao: 0))
+            == "Placar da votação: 0 votos sim, 0 não e 0 abstenções")
     }
 
-    @Test("Valor em destaque lido por extenso, com o rótulo")
+    @Test("Legenda visível do placar: 1 abstenção, 0 ou 2+ abstenções (B11)")
+    func legendaAbstencao() {
+        #expect(PlacarItem.abstencaoTitulo(0) == "abstenções")
+        #expect(PlacarItem.abstencaoTitulo(1) == "abstenção")
+        #expect(PlacarItem.abstencaoTitulo(4) == "abstenções")
+    }
+
+    @Test("Valor em destaque lido por extenso, vírgula e o rótulo (D-22)")
     func valorDestaque() {
         #expect(PostCardAccessibility.blocoLabel(.valorDestaque(centavos: 840_000_000, rotulo: "em emendas indicadas"))
-            == "8,4 milhões de reais em emendas indicadas")
+            == "8,4 milhões de reais, em emendas indicadas")
         // BUG-008: abaixo de R$ 100 mil o valor vai inteiro, sem "13 mil".
         #expect(PostCardAccessibility.blocoLabel(.valorDestaque(centavos: 1_290_000, rotulo: "gasto"))
-            == "12.900 reais gasto")
+            == "12.900 reais, gasto")
     }
 
     @Test("Fonte leva o prefixo Fonte:")
