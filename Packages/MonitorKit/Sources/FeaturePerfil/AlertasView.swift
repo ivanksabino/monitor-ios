@@ -30,7 +30,12 @@ public struct AlertasView: View {
             .background(Color.ds(DSColor.bgSurface))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(action: fechar) { Text(verbatim: L10n.tr("alertas.fechar")) }
+                    // Alvo mínimo de 44 × 44 pt (B8): o texto sozinho na barra fica menor que isso.
+                    Button(action: fechar) {
+                        Text(verbatim: L10n.tr("alertas.fechar"))
+                            .frame(minWidth: DSTouch.minimum, minHeight: DSTouch.minimum)
+                            .contentShape(Rectangle())
+                    }
                         .accessibilityIdentifier("alertas_fechar")
                 }
             }

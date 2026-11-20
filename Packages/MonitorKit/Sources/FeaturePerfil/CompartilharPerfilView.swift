@@ -52,7 +52,12 @@ public struct CompartilharPerfilView: View {
             .background(Color.ds(DSColor.bgSurface))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(action: fechar) { Text(verbatim: L10n.tr("compartilhar.fechar")) }
+                    // Alvo mínimo de 44 × 44 pt (B8): o texto sozinho na barra fica menor que isso.
+                    Button(action: fechar) {
+                        Text(verbatim: L10n.tr("compartilhar.fechar"))
+                            .frame(minWidth: DSTouch.minimum, minHeight: DSTouch.minimum)
+                            .contentShape(Rectangle())
+                    }
                         .accessibilityIdentifier("compartilhar_fechar")
                 }
             }
