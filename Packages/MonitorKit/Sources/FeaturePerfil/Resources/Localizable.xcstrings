@@ -85,6 +85,810 @@
         }
       }
     },
+    "dinheiro.aviso_cache %@" : {
+      "comment" : "Aviso de cache da seção Dinheiro com a data por extenso (D-25)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrando dados salvos de %@"
+          }
+        }
+      }
+    },
+    "dinheiro.carregando" : {
+      "comment" : "Esqueleto da seção Dinheiro (um elemento)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando dinheiro"
+          }
+        }
+      }
+    },
+    "dinheiro.categoria.label %@ %@ %lld" : {
+      "comment" : "Linha de categoria. Ex.: Passagens aéreas, 48,1 mil reais, 43% da cota",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$lld%% da cota"
+          }
+        }
+      }
+    },
+    "dinheiro.categorias.titulo" : {
+      "comment" : "h3 do card de categorias",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde foi"
+          }
+        }
+      }
+    },
+    "dinheiro.como_ler.camara" : {
+      "comment" : "Card Como ler (Câmara)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cota não é salário. É reembolso de despesa do mandato, sempre com nota fiscal. O salário é igual para todos os deputados e não entra nesta conta."
+          }
+        }
+      }
+    },
+    "dinheiro.como_ler.senado" : {
+      "comment" : "Card Como ler (Senado)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cota não é salário. É reembolso de despesa do mandato, sempre com nota fiscal. O salário é igual para todos os senadores e não entra nesta conta."
+          }
+        }
+      }
+    },
+    "dinheiro.como_ler.titulo" : {
+      "comment" : "Overline do card Como ler (não é cabeçalho)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como ler"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.detalhe.label %@ %@" : {
+      "comment" : "Painel do mês falado: título e resto",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.detalhe.maior_item %@" : {
+      "comment" : "Painel do mês. Ex.: Maior item: Passagens aéreas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maior item: %@."
+          }
+        }
+      }
+    },
+    "dinheiro.cota.detalhe.titulo %@ %@" : {
+      "comment" : "Título do painel do mês. Ex.: Outubro: R$ 12,7 mil",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.grafico.resumo %@ %@ %@ %@ %@ %@ %@" : {
+      "comment" : "Resumo do gráfico (imagem). Ex.: Gasto da cota por mês em 2027, de janeiro a outubro. Maior em março, 14,2 mil reais; menor em janeiro, 6,1 mil reais.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gasto da cota por mês em %1$@, de %2$@ a %3$@. Maior em %4$@, %5$@; menor em %6$@, %7$@."
+          }
+        }
+      }
+    },
+    "dinheiro.cota.grafico.resumo.um_mes %@ %@ %@" : {
+      "comment" : "Resumo do gráfico com um mês só. Ex.: Gasto da cota em 2027: só janeiro, 6,1 mil reais.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gasto da cota em %1$@: só %2$@, %3$@."
+          }
+        }
+      }
+    },
+    "dinheiro.cota.media %@ %@ %@" : {
+      "comment" : "Linha abaixo do total. Ex.: média de R$ 11,2 mil por mês, de janeiro a outubro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "média de %1$@ por mês, de %2$@ a %3$@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.mes.label %@ %@" : {
+      "comment" : "Nome acessível da barra de um mês. Ex.: Março, 14,2 mil reais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.meses.grupo" : {
+      "comment" : "Nome do grupo de meses (contrato de abas)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um mês"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.titulo %@" : {
+      "comment" : "h3 do card da cota (overline em maiúsculas). Ex.: Cota parlamentar em 2027",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cota parlamentar em %@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.total.label %@ %@ %@ %@" : {
+      "comment" : "Total + média num elemento. Ex.: 112,3 mil reais; média de 11,2 mil reais por mês, de janeiro a outubro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@; média de %2$@ por mês, de %3$@ a %4$@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.total.label.um_mes %@ %@" : {
+      "comment" : "Total falado com um mês só. Ex.: 6,1 mil reais; em janeiro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@; em %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.um_mes %@" : {
+      "comment" : "Linha abaixo do total com um mês só. Ex.: em janeiro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em %@"
+          }
+        }
+      }
+    },
+    "dinheiro.cota.vazio %@" : {
+      "comment" : "Card da cota sem meses",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum gasto da cota registrado em %@ até agora."
+          }
+        }
+      }
+    },
+    "dinheiro.emenda.label %@ %@ %@" : {
+      "comment" : "Linha de município falada (D-28, valor pago). Ex.: João Pessoa, saúde, 1,2 milhão de reais pagos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@ pagos"
+          }
+        }
+      }
+    },
+    "dinheiro.emenda.titulo %@ %@" : {
+      "comment" : "Linha de município. Ex.: João Pessoa · saúde",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.indicadas.label %@" : {
+      "comment" : "D-22. Ex.: 8,4 milhões de reais, indicados em emendas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, indicados em emendas"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.indicou" : {
+      "comment" : "Rótulo antes do valor indicado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indicou"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.legenda %lld" : {
+      "comment" : "Legenda da barra de emendas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% pago. O resto depende do governo federal liberar."
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.legenda.nada" : {
+      "comment" : "Legenda da barra de emendas com 0%",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada pago ainda. O pagamento depende do governo federal liberar."
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.legenda.tudo" : {
+      "comment" : "Legenda da barra de emendas com 100%",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo pago."
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.outros %lld" : {
+      "comment" : "Última linha de municípios",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Outro %lld município"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Outros %lld municípios"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Outros %lld municípios"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.outros.label %@ %@" : {
+      "comment" : "Última linha de municípios falada. Ex.: Outros 11 municípios, 400 mil reais pagos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@ pagos"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.pagas.label %@" : {
+      "comment" : "D-22. Ex.: 3,1 milhões de reais, já pagos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, já pagos"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.pago" : {
+      "comment" : "Rótulo antes do valor pago",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já pago"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.progresso.label %lld" : {
+      "comment" : "Barra de progresso das emendas (imagem)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% das emendas indicadas já foram pagas"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.titulo" : {
+      "comment" : "h3 do card de emendas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emendas"
+          }
+        }
+      }
+    },
+    "dinheiro.emendas.vazio %@" : {
+      "comment" : "Card de emendas sem nada indicado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma emenda indicada em %@."
+          }
+        }
+      }
+    },
+    "dinheiro.erro" : {
+      "comment" : "Erro sem cache da seção Dinheiro (também anunciado)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar os dados de dinheiro."
+          }
+        }
+      }
+    },
+    "dinheiro.fonte %@ %@" : {
+      "comment" : "Uma fonte. Ex.: TSE (patrimônio, a cada eleição)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "dinheiro.fonte.cobre.cota" : {
+      "comment" : "O que a fonte cobre",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cota"
+          }
+        }
+      }
+    },
+    "dinheiro.fonte.cobre.emendas" : {
+      "comment" : "O que a fonte cobre",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "emendas"
+          }
+        }
+      }
+    },
+    "dinheiro.fonte.cobre.patrimonio" : {
+      "comment" : "O que a fonte cobre",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "patrimônio"
+          }
+        }
+      }
+    },
+    "dinheiro.fonte.detalhe %@ %@" : {
+      "comment" : "O que cobre e frequência. Ex.: cota, atualizada em …",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.fonte.diaria %@" : {
+      "comment" : "Frequência diária com a data (D-25). Ex.: atualizada em 19 de novembro de 2027",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "atualizada em %@"
+          }
+        }
+      }
+    },
+    "dinheiro.fonte.por_eleicao" : {
+      "comment" : "Frequência da fonte",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a cada eleição"
+          }
+        }
+      }
+    },
+    "dinheiro.fonte.semanal" : {
+      "comment" : "Frequência da fonte",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "semanal"
+          }
+        }
+      }
+    },
+    "dinheiro.fontes %@" : {
+      "comment" : "Rodapé de fontes da seção Dinheiro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fontes: %@"
+          }
+        }
+      }
+    },
+    "dinheiro.fornecedor.detalhe %@ %@" : {
+      "comment" : "Linha de baixo do fornecedor. Ex.: Passagens · 31 notas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.fornecedor.label %@ %@ %@ %@" : {
+      "comment" : "Linha do fornecedor. Ex.: Agência Voa Mais Ltda, passagens, 31 notas, 29,7 mil reais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@, %4$@"
+          }
+        }
+      }
+    },
+    "dinheiro.fornecedores.titulo" : {
+      "comment" : "h3 do card de fornecedores",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem mais recebeu"
+          }
+        }
+      }
+    },
+    "dinheiro.frase_e_resto %@ %@" : {
+      "comment" : "Junta duas frases prontas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.notas %lld" : {
+      "comment" : "Quantidade de notas fiscais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nota"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notas"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.alta %lld" : {
+      "comment" : "Variação do patrimônio",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alta de %lld%%."
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.baixa %lld" : {
+      "comment" : "Variação do patrimônio",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baixa de %lld%%."
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.bloco.label %@ %@" : {
+      "comment" : "D-22. Ex.: 980 mil reais, declarado ao TSE na eleição de 2022",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, declarado ao TSE na eleição de %2$@"
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.eleicao %@" : {
+      "comment" : "Legenda do bloco de patrimônio. Ex.: Eleição 2022",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eleição %@"
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.quem_declara.feminino" : {
+      "comment" : "Nota do patrimônio (cargo feminino)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem declara é a própria candidata; o TSE publica, mas não confere os valores."
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.quem_declara.masculino" : {
+      "comment" : "Nota do patrimônio (deputado_federal, senador)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem declara é o próprio candidato; o TSE publica, mas não confere os valores."
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.sem_variacao" : {
+      "comment" : "Variação do patrimônio igual a 0",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem variação."
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.titulo" : {
+      "comment" : "h3 do card de patrimônio",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patrimônio declarado"
+          }
+        }
+      }
+    },
+    "dinheiro.patrimonio.vazio" : {
+      "comment" : "Card de patrimônio sem declaração",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma declaração de bens encontrada no TSE."
+          }
+        }
+      }
+    },
+    "dinheiro.vazio %@" : {
+      "comment" : "Seção Dinheiro sem nenhum dado. Ex.: … em 2027.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há dados de dinheiro desta pessoa em %@."
+          }
+        }
+      }
+    },
+    "dinheiro.ver_notas.camara %lld" : {
+      "comment" : "Link para as notas no site da Câmara",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver a %lld nota na Câmara"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver as %lld notas na Câmara"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver as %lld notas na Câmara"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dinheiro.ver_notas.senado %lld" : {
+      "comment" : "Link para as notas no site do Senado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver a %lld nota no Senado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver as %lld notas no Senado"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver as %lld notas no Senado"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "perfil.alertas" : {
       "comment" : "Botão que abre os alertas da pessoa",
       "extractionState" : "manual",

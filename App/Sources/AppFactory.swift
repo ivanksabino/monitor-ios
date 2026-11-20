@@ -38,7 +38,7 @@ final class AppFactory {
     /// Tela empilhada por uma `Route` (push ou deep link).
     func make(_ route: Route, router: Router) -> TelaDaRota {
         switch route {
-        case .perfil(let id): .perfil(makePerfil(id, router: router))
+        case .perfil(let id, let secao): .perfil(makePerfil(id, secao: secao, router: router))
         case .post(let id): .post(makePost(id, router: router))
         case .tema, .veiculos: .emConstrucao(EmConstrucaoView(titulo: String(localized: "tela.em_breve"), testID: "em_breve_titulo"))
         }
@@ -69,7 +69,7 @@ extension AppFactory: FeedFactory {
 }
 
 extension AppFactory: PerfilFactory {
-    func makePerfil(_ id: Pessoa.ID, router: Router) -> PerfilView {
+    func makePerfil(_ id: Pessoa.ID, secao: PerfilSecao, router: Router) -> PerfilView {
         PerfilView(viewModel: PerfilViewModel(
             pessoaID: id,
             obterPerfil: container.obterPerfil,
@@ -79,8 +79,19 @@ extension AppFactory: PerfilFactory {
             router: router,
             analytics: container.analytics,
             featureFlags: container.featureFlags,
-            announcer: container.announcer
+            announcer: container.announcer,
+            secaoInicial: secao,
+            makeDinheiro: { self.makeDinheiro($0) }   // forte: a factory não guarda a tela (sem ciclo)
         ))
+    }
+
+    func makeDinheiro(_ id: Pessoa.ID) -> DinheiroViewModel {
+        DinheiroViewModel(
+            pessoaID: id,
+            repository: container.dinheiroRepository,
+            analytics: container.analytics,
+            announcer: container.announcer
+        )
     }
 
     func makePost(_ id: Post.ID, router: Router) -> PostView {

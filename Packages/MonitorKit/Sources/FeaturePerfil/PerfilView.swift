@@ -11,6 +11,8 @@ import SwiftUI
 public struct PerfilView: View {
     /// Pessoa desta tela (a factory e os testes conferem o destino por aqui).
     public let pessoaID: Pessoa.ID
+    /// Seção com que a tela abriu (`.dinheiro` pelo deep link `…/perfil/{id}/dinheiro`).
+    public let secaoInicial: PerfilSecao
     @State private var viewModel: PerfilViewModel
     @AccessibilityFocusState private var foco: Gatilho?
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverLigado
@@ -33,6 +35,7 @@ public struct PerfilView: View {
 
     public init(viewModel: PerfilViewModel) {
         pessoaID = viewModel.pessoaID
+        secaoInicial = viewModel.state.secao
         _viewModel = State(initialValue: viewModel)
     }
 
@@ -225,6 +228,9 @@ public struct PerfilView: View {
             }
             // "Posts" é h2 só para o leitor de tela, como no protótipo (D-15).
             .visuallyHiddenHeading(PerfilTextos.titulo(PerfilViewModel.Secao.posts))
+        } else if state.secao == .dinheiro, state.mostraDinheiro, let dinheiro = viewModel.dinheiro {
+            // Seção Dinheiro (telas/02-dinheiro.md): dentro do Perfil, no lugar da lista.
+            DinheiroView(viewModel: dinheiro, cargo: state.pessoa?.cargo, avisoDoPerfilVisivel: state.mostrandoDadosSalvos)
         } else {
             VStack(alignment: .leading, spacing: DSSpace.sm) {
                 SectionHeader(PerfilTextos.titulo(state.secao), level: .h2)

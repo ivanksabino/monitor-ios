@@ -1,3 +1,4 @@
+import APIClient
 import Domain
 import Foundation
 @testable import MonitorCidadao
@@ -27,6 +28,49 @@ struct AppFactoryTests {
             return
         }
         #expect(tela.pessoaID == "cam-1002")
+    }
+
+    @Test("Deep link monitorcidadao://perfil/{id}/dinheiro: Perfil na aba Início já na seção Dinheiro")
+    func deepLinkDinheiro() throws {
+        let factory = try makeFactory()
+        let navigation = factory.container.navigation
+        navigation.select(.voce)
+
+        #expect(navigation.open(url: try #require(URL(string: "monitorcidadao://perfil/sen-2001/dinheiro"))))
+
+        #expect(navigation.selectedTab == .inicio)
+        let router = navigation.router(for: .inicio)
+        #expect(router.path == [.perfil("sen-2001", secao: .dinheiro)])
+        guard case .perfil(let tela) = factory.make(try #require(router.path.last), router: router) else {
+            Issue.record("a rota de perfil deveria montar o Perfil")
+            return
+        }
+        #expect(tela.pessoaID == "sen-2001")
+        #expect(tela.secaoInicial == .dinheiro)
+    }
+
+    @Test("Seção desconhecida no deep link abre o Perfil em Posts")
+    func deepLinkSecaoDesconhecida() throws {
+        let factory = try makeFactory()
+        let navigation = factory.container.navigation
+        navigation.open(url: try #require(URL(string: "monitorcidadao://perfil/cam-1001/xyz")))
+        let router = navigation.router(for: .inicio)
+        guard case .perfil(let tela) = factory.make(try #require(router.path.last), router: router) else {
+            Issue.record("a rota de perfil deveria montar o Perfil")
+            return
+        }
+        #expect(tela.secaoInicial == .posts)
+    }
+
+    @Test("Chave de Debug -fixtures_dinheiro chega ao resolver das fixtures")
+    func chaveFixturesDinheiro() throws {
+        let configuracao = try #require(AppContainer.fixtureConfiguration(
+            environment: .padrao, launchArguments: ["App", "-fixtures_dinheiro", "falha_1"], bundle: .main
+        ))
+        let resolver = try #require(configuracao.resolver as? APIFixtureResolver)
+        #expect(resolver.dinheiro == .falha1)
+        let padrao = try #require(AppContainer.fixtureConfiguration(environment: .padrao, launchArguments: ["App"], bundle: .main))
+        #expect((padrao.resolver as? APIFixtureResolver)?.dinheiro == .padrao)
     }
 
     @Test("Deep link troca a pilha da aba Início e fecha a sheet aberta nela")

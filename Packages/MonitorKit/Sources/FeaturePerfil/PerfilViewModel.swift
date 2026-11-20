@@ -24,15 +24,9 @@ public final class PerfilViewModel {
         case emNumeros = "numeros"
     }
 
-    /// Chips de seção do perfil. Só `posts` tem conteúdo nesta entrega.
-    public enum Secao: String, Sendable, Hashable, CaseIterable {
-        case posts
-        case sobre
-        case atuacao
-        case dinheiro
-        case votos
-        case imprensa
-    }
+    /// Chips de seção do perfil. `posts` e `dinheiro` (atrás da flag `mostraDinheiro`) têm conteúdo; as outras
+    /// mostram "Em breve". É o `PerfilSecao` do Routing (a rota e o deep link levam a seção inicial).
+    public typealias Secao = PerfilSecao
 
     public struct State: Equatable {
         public var pessoa: Pessoa?
@@ -56,6 +50,8 @@ public final class PerfilViewModel {
         public var mostraEmNumeros = true
         public var mostraAlertas = true
         public var mostraExplicacao = true
+        /// Seção Dinheiro (flag `mostraDinheiro`); desligada = chip Dinheiro em "Em breve".
+        public var mostraDinheiro = true
     }
 
     public enum Action: Sendable, Equatable {
@@ -88,6 +84,11 @@ public final class PerfilViewModel {
     @ObservationIgnored private let router: Router
     @ObservationIgnored private let analytics: Analytics
     @ObservationIgnored private let announcer: any A11yAnnouncing
+    @ObservationIgnored private let makeDinheiro: (@MainActor (Pessoa.ID) -> DinheiroViewModel)?
+
+    /// ViewModel filho da seção Dinheiro: criado na primeira seleção do chip (ou já no init, pelo deep link) e
+    /// mantido enquanto este Perfil existir (trocar de seção e voltar não recarrega).
+    public private(set) var dinheiro: DinheiroViewModel?
 
     /// Parte do estado que não vem da lista paginada.
     private var base = State()
@@ -114,7 +115,9 @@ public final class PerfilViewModel {
         router: Router,
         analytics: Analytics,
         featureFlags: any FeatureFlags,
-        announcer: any A11yAnnouncing
+        announcer: any A11yAnnouncing,
+        secaoInicial: Secao = .posts,
+        makeDinheiro: (@MainActor (Pessoa.ID) -> DinheiroViewModel)? = nil
     ) {
         self.pessoaID = pessoaID
         self.obterPerfil = obterPerfil
@@ -124,9 +127,14 @@ public final class PerfilViewModel {
         self.router = router
         self.analytics = analytics
         self.announcer = announcer
+        self.makeDinheiro = makeDinheiro
         base.mostraEmNumeros = featureFlags.isEnabled(.perfilEmNumeros)
         base.mostraAlertas = featureFlags.isEnabled(.alertas)
         base.mostraExplicacao = featureFlags.isEnabled(.explicacaoDoPost)
+        base.mostraDinheiro = featureFlags.isEnabled(.mostraDinheiro) && makeDinheiro != nil
+        // Deep link `…/perfil/{id}/dinheiro`: abre já na seção (sem anúncio, sem foco forçado, sem `trocou_secao`).
+        base.secao = secaoInicial
+        criarDinheiroSePreciso()
     }
 
     /// Estado da tela: o do perfil mais o da lista paginada (lido ao vivo, então a View acompanha os dois).
@@ -168,7 +176,14 @@ public final class PerfilViewModel {
 
         case .puxouParaAtualizar:
             base.atualizando = true
-            await carregar(forcarRede: true)
+            if base.secao == .dinheiro, let dinheiro {
+                // Com Dinheiro selecionado: revalida pessoa e dinheiro, não os posts.
+                async let secao: Void = dinheiro.send(.puxouParaAtualizar)
+                await carregar(forcarRede: true, incluirPosts: false)
+                await secao
+            } else {
+                await carregar(forcarRede: true)
+            }
             base.atualizando = false
 
         case .tocouTentarDeNovo:
@@ -186,6 +201,7 @@ public final class PerfilViewModel {
         case .tocouSecao(let secao):
             guard let nova = TabSelection.change(from: base.secao, to: secao) else { return }
             base.secao = nova
+            criarDinheiroSePreciso()
             analytics.track(.trocouSecao(tela: .perfil, secao: nova.rawValue))
 
         case .tocouAlertas:
@@ -203,11 +219,17 @@ public final class PerfilViewModel {
 
     // MARK: - Carga
 
+    /// Lazy: nada da seção Dinheiro é criado (nem pedido) antes de ela abrir.
+    private func criarDinheiroSePreciso() {
+        guard base.secao == .dinheiro, base.mostraDinheiro, dinheiro == nil, let makeDinheiro else { return }
+        dinheiro = makeDinheiro(pessoaID)
+    }
+
     /// Perfil, posts e "estou seguindo?" em paralelo.
-    private func carregar(forcarRede: Bool) async {
+    private func carregar(forcarRede: Bool, incluirPosts: Bool = true) async {
         geracaoCarga += 1
         let minhaGeracao = geracaoCarga
-        async let lista: Void = carregarLista(forcarRede: forcarRede)
+        async let lista: Void = incluirPosts ? carregarLista(forcarRede: forcarRede) : ()
         async let seguindo: Void = carregarSeguindo()
         for await resultado in obterPerfil(pessoaID, forcarRede: forcarRede) {
             // Uma carga mais nova começou: o resultado desta ficou velho (sair do laço cancela a revalidação).
