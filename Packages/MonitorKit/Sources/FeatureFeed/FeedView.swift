@@ -6,10 +6,10 @@ import SwiftUI
 ///
 /// Acessibilidade (a11y-nativo.md): o título é h1 sem foco forçado; cada linha é **um** botão com o nome
 /// completo ("Ana Ribeiro, Deputada federal, PEX, Paraíba"); avatar e chevron são decorativos.
-public struct QuemVoceSegueView: View {
-    @State private var viewModel: QuemVoceSegueViewModel
+public struct FeedView: View {
+    @State private var viewModel: FeedViewModel
 
-    public init(viewModel: QuemVoceSegueViewModel) {
+    public init(viewModel: FeedViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 
@@ -62,7 +62,7 @@ public struct QuemVoceSegueView: View {
 
     private func erroSemLista(_ erro: AppError) -> some View {
         VStack(alignment: .leading, spacing: DSSpace.md) {
-            Text(verbatim: QuemVoceSegueViewModel.mensagem(erro))
+            Text(verbatim: FeedViewModel.mensagem(erro))
                 .dsFont(.body)
                 .foregroundStyle(Color.ds(DSColor.textInk))
                 .fixedSize(horizontal: false, vertical: true)

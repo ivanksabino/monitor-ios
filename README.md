@@ -253,7 +253,7 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   A aba é `Routing.Tab` (no App, qualificada: `Tab` sozinho colide com `SwiftUI.Tab`).
 - **Deep link** `monitorcidadao://perfil/{id}` (`.onOpenURL` → `AppNavigation.open(url:)`): seleciona Início, fecha a
   sheet da aba e troca a pilha por `[.perfil(id)]`. O Compartilhar do Perfil envia esse mesmo link.
-- **Início** (`FeatureFeed`): "Quem você segue" (h1) observando a tabela `seguido`; cada linha é um botão
+- **Início** (`FeatureFeed`, `FeedView` + `FeedViewModel`): "Quem você segue" (h1) observando a tabela `seguido`; cada linha é um botão
   ("Ana Ribeiro, Deputada federal, PEX, Paraíba", id `inicio_pessoa_<id>`) que empilha o Perfil.
 - **Perfil** (`FeaturePerfil`): `PerfilViewModel` (`state` + `send(action)`, mesmas ações do Android) e `PerfilView`
   seguindo `contracts/telas/01-perfil.md`: capa com Voltar/Compartilhar, h1, chips, Seguir otimista (reversão anunciada),

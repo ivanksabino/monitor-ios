@@ -7,7 +7,7 @@ import Routing
 @MainActor
 public protocol FeedFactory {
     /// Raiz da aba Início: "Quem você segue".
-    func makeFeed(router: Router) -> QuemVoceSegueView
+    func makeFeed(router: Router) -> FeedView
 }
 
 /// Strings do FeatureFeed, no String Catalog do módulo (`Resources/Localizable.xcstrings`, base pt-BR).

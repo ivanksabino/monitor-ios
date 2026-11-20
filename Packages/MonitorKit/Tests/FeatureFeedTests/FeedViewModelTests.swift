@@ -8,7 +8,7 @@ import TestSupport
 
 @MainActor
 @Suite("Início — Quem você segue")
-struct QuemVoceSegueViewModelTests {
+struct FeedViewModelTests {
     private static let caio = PessoaResumo(
         id: "sen-2001", nome: "Caio Martins", cargo: .senador, partido: "PLV", uf: "RN", iniciais: "CM"
     )
@@ -19,8 +19,8 @@ struct QuemVoceSegueViewModelTests {
         router: Router = Router(),
         analytics: Analytics = .disabled,
         announcer: SpyAnnouncer = SpyAnnouncer()
-    ) -> QuemVoceSegueViewModel {
-        QuemVoceSegueViewModel(seguindo: seguindo, importacao: importacao, router: router, analytics: analytics, announcer: announcer)
+    ) -> FeedViewModel {
+        FeedViewModel(seguindo: seguindo, importacao: importacao, router: router, analytics: analytics, announcer: announcer)
     }
 
     @Test("Mostra a lista do aparelho e acompanha mudanças (importação inicial, Seguir no Perfil)")
@@ -83,7 +83,7 @@ struct QuemVoceSegueViewModelTests {
         try await aguardar { vm.state.erro != nil }
         #expect(vm.state.erro == .semConexao)
         #expect(!vm.state.carregando)
-        #expect(announcer.mensagens == [QuemVoceSegueViewModel.mensagem(.semConexao)])
+        #expect(announcer.mensagens == [FeedViewModel.mensagem(.semConexao)])
 
         await repositorio.definirSeguidos([ExemplosDeDominio.ana])
         await vm.send(.tocouTentarDeNovo)
@@ -108,8 +108,8 @@ struct QuemVoceSegueViewModelTests {
 
     @Test("Mensagens de erro do Início em pt-BR")
     func mensagens() {
-        #expect(QuemVoceSegueViewModel.mensagem(.semConexao) == "Sem conexão com a internet. Não foi possível carregar quem você segue.")
-        #expect(QuemVoceSegueViewModel.mensagem(.servidorIndisponivel) == "Não foi possível carregar quem você segue.")
+        #expect(FeedViewModel.mensagem(.semConexao) == "Sem conexão com a internet. Não foi possível carregar quem você segue.")
+        #expect(FeedViewModel.mensagem(.servidorIndisponivel) == "Não foi possível carregar quem você segue.")
     }
 
     @Test("Tocar numa pessoa empilha o Perfil dela na aba")

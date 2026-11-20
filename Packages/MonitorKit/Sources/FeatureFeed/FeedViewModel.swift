@@ -12,7 +12,7 @@ import Routing
 /// "você não segue ninguém" antes da hora); se ela falha com a lista vazia, mostra o erro com "Tentar de novo".
 /// Sem regra de negócio, sem use case: a tela fala com as interfaces do Domain.
 @MainActor @Observable
-public final class QuemVoceSegueViewModel {
+public final class FeedViewModel {
     public struct State: Equatable {
         public var pessoas: [PessoaResumo] = []
         /// Esqueleto "Carregando quem você segue".

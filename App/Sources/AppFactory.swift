@@ -57,8 +57,8 @@ final class AppFactory {
 // MARK: - Factories das features
 
 extension AppFactory: FeedFactory {
-    func makeFeed(router: Router) -> QuemVoceSegueView {
-        QuemVoceSegueView(viewModel: QuemVoceSegueViewModel(
+    func makeFeed(router: Router) -> FeedView {
+        FeedView(viewModel: FeedViewModel(
             seguindo: container.seguindoRepository,
             importacao: container.importacaoDeSeguidos,
             router: router,
@@ -106,7 +106,7 @@ extension AppFactory: ExplorarFactory, EntendaFactory, ParticipeFactory, VoceFac
 // MARK: - Telas devolvidas pelos switches
 
 enum RaizDaAba: View {
-    case inicio(QuemVoceSegueView)
+    case inicio(FeedView)
     case explorar(ExplorarView)
     case entenda(EntendaView)
     case participe(ParticipeView)
