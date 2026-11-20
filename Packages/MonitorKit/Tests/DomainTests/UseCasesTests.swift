@@ -41,9 +41,9 @@ struct SeguirPessoaTests {
         let repo = FakeSeguindoRepository(respostas: [.semConexao])
         let seguir = SeguirPessoa(repository: repo, agora: { Date(timeIntervalSince1970: 10) })
 
-        #expect(await seguir(anaRibeiro, seguir: true) == .enfileirado(seguindo: true))
+        #expect(await seguir(anaRibeiro, seguir: true) == .pendente(seguindo: true))
         #expect(await repo.seguidos[anaRibeiro.id] != nil)
-        #expect(await repo.fila[anaRibeiro.id] == EnvioPendente(pessoa: anaRibeiro, seguir: true, tentativas: 1, criadoEm: Date(timeIntervalSince1970: 10)))
+        #expect(await repo.fila[anaRibeiro.id] == EnvioSeguir(pessoa: anaRibeiro, seguir: true, tentativas: 1, criadoEm: Date(timeIntervalSince1970: 10)))
 
         let resultados = await seguir.reenviarPendentes()
         #expect(resultados.map(\.1) == [.confirmado(seguindo: true)])
@@ -68,8 +68,8 @@ struct SeguirPessoaTests {
         let repo = FakeSeguindoRepository(respostas: [.semConexao, .semConexao, .semConexao])
         let seguir = SeguirPessoa(repository: repo, maxTentativas: 3)
 
-        #expect(await seguir(anaRibeiro, seguir: true) == .enfileirado(seguindo: true))
-        #expect(await seguir.reenviarPendentes().map(\.1) == [.enfileirado(seguindo: true)])
+        #expect(await seguir(anaRibeiro, seguir: true) == .pendente(seguindo: true))
+        #expect(await seguir.reenviarPendentes().map(\.1) == [.pendente(seguindo: true)])
         #expect(await repo.fila[anaRibeiro.id]?.tentativas == 2)
         #expect(await seguir.reenviarPendentes().map(\.1) == [.revertido(seguindo: false, erro: .semConexao)])
         #expect(await repo.fila.isEmpty)
@@ -81,7 +81,7 @@ struct SeguirPessoaTests {
         let repo = FakeSeguindoRepository(respostas: [.semConexao, .semConexao])
         let seguir = SeguirPessoa(repository: repo)
         _ = await seguir(anaRibeiro, seguir: true)
-        #expect(await seguir.alternar(anaRibeiro) == .enfileirado(seguindo: false))
+        #expect(await seguir.alternar(anaRibeiro) == .pendente(seguindo: false))
         #expect(await repo.fila.count == 1)
         #expect(await repo.fila[anaRibeiro.id]?.seguir == false)
     }
@@ -90,11 +90,11 @@ struct SeguirPessoaTests {
     func opostoPendenteRecusado() async {
         let repo = FakeSeguindoRepository(respostas: [.semConexao, .servidorIndisponivel])
         let seguir = SeguirPessoa(repository: repo, agora: { Date(timeIntervalSince1970: 10) })
-        #expect(await seguir(anaRibeiro, seguir: true) == .enfileirado(seguindo: true))
+        #expect(await seguir(anaRibeiro, seguir: true) == .pendente(seguindo: true))
 
         #expect(await seguir(anaRibeiro, seguir: false) == .revertido(seguindo: true, erro: .servidorIndisponivel))
         #expect(await repo.seguidos[anaRibeiro.id] != nil)
-        #expect(await repo.fila[anaRibeiro.id] == EnvioPendente(pessoa: anaRibeiro, seguir: true, tentativas: 1, criadoEm: Date(timeIntervalSince1970: 10)))
+        #expect(await repo.fila[anaRibeiro.id] == EnvioSeguir(pessoa: anaRibeiro, seguir: true, tentativas: 1, criadoEm: Date(timeIntervalSince1970: 10)))
     }
 
     @Test("Fila primeiro: durante o envio a intenção já está na fila; com sucesso sai")

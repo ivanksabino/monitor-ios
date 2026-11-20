@@ -5,14 +5,14 @@ public enum ResultadoSeguir: Sendable, Hashable {
     /// O servidor confirmou; o aparelho já mostrava o estado novo.
     case confirmado(seguindo: Bool)
     /// Sem conexão: o estado novo fica no aparelho e o envio vai para a fila de reenvio.
-    case enfileirado(seguindo: Bool)
+    case pendente(seguindo: Bool)
     /// O servidor recusou: o estado voltou ao anterior. A tela anuncia o erro (a11y §10).
     case revertido(seguindo: Bool, erro: AppError)
 
     /// Estado final no aparelho.
     public var seguindo: Bool {
         switch self {
-        case .confirmado(let seguindo), .enfileirado(let seguindo), .revertido(let seguindo, _): seguindo
+        case .confirmado(let seguindo), .pendente(let seguindo), .revertido(let seguindo, _): seguindo
         }
     }
 }
@@ -146,7 +146,7 @@ public actor SeguirPessoa {
 
     private func definir(_ pessoa: PessoaResumo, seguir: Bool) async -> ResultadoSeguir {
         let anterior: Bool
-        let pendente: EnvioPendente?
+        let pendente: EnvioSeguir?
         do {
             anterior = try await repository.estaSeguindo(pessoa.id)
             pendente = try await self.pendente(pessoa.id)
@@ -156,12 +156,12 @@ public actor SeguirPessoa {
         } catch {
             return .revertido(seguindo: !seguir, erro: AppError.from(error) ?? .desconhecido)
         }
-        let envio: EnvioPendente
+        let envio: EnvioSeguir
         if let pendente, pendente.seguir == seguir {
             // Mesma intenção já na fila: reenvia com o histórico dela.
-            envio = EnvioPendente(pessoa: pessoa, seguir: seguir, tentativas: pendente.tentativas, criadoEm: pendente.criadoEm)
+            envio = EnvioSeguir(pessoa: pessoa, seguir: seguir, tentativas: pendente.tentativas, criadoEm: pendente.criadoEm)
         } else {
-            envio = EnvioPendente(pessoa: pessoa, seguir: seguir, tentativas: 0, criadoEm: agora())
+            envio = EnvioSeguir(pessoa: pessoa, seguir: seguir, tentativas: 0, criadoEm: agora())
         }
         let oposto = pendente.flatMap { $0.seguir != seguir ? $0 : nil }
         return await enviar(envio, pendenteAnterior: oposto)
@@ -170,7 +170,7 @@ public actor SeguirPessoa {
     /// Fila primeiro, depois a rede.
     /// - Parameter pendenteAnterior: envio de intenção oposta que este substitui na fila; volta para a fila se o
     ///   servidor recusar este.
-    private func enviar(_ envio: EnvioPendente, pendenteAnterior: EnvioPendente?) async -> ResultadoSeguir {
+    private func enviar(_ envio: EnvioSeguir, pendenteAnterior: EnvioSeguir?) async -> ResultadoSeguir {
         try? await repository.enfileirar(envio)
         do {
             try await repository.enviar(envio.pessoa.id, seguindo: envio.seguir)
@@ -181,16 +181,16 @@ public actor SeguirPessoa {
             let falhaDeConexao = erro == nil || erro == .semConexao
             let tentativas = envio.tentativas + 1
             if falhaDeConexao, tentativas < maxTentativas {
-                let proximo = EnvioPendente(pessoa: envio.pessoa, seguir: envio.seguir, tentativas: tentativas, criadoEm: envio.criadoEm)
+                let proximo = EnvioSeguir(pessoa: envio.pessoa, seguir: envio.seguir, tentativas: tentativas, criadoEm: envio.criadoEm)
                 if (try? await repository.enfileirar(proximo)) != nil {
-                    return .enfileirado(seguindo: envio.seguir)
+                    return .pendente(seguindo: envio.seguir)
                 }
             }
             return await reverter(envio, erro: erro ?? .semConexao, pendenteAnterior: pendenteAnterior)
         }
     }
 
-    private func reverter(_ envio: EnvioPendente, erro: AppError, pendenteAnterior: EnvioPendente?) async -> ResultadoSeguir {
+    private func reverter(_ envio: EnvioSeguir, erro: AppError, pendenteAnterior: EnvioSeguir?) async -> ResultadoSeguir {
         try? await repository.marcar(envio.pessoa, seguindo: !envio.seguir)
         if let pendenteAnterior {
             try? await repository.enfileirar(pendenteAnterior)
@@ -200,7 +200,7 @@ public actor SeguirPessoa {
         return .revertido(seguindo: !envio.seguir, erro: erro)
     }
 
-    private func pendente(_ id: Pessoa.ID) async throws -> EnvioPendente? {
+    private func pendente(_ id: Pessoa.ID) async throws -> EnvioSeguir? {
         try await repository.pendentes().first { $0.pessoa.id == id }
     }
 }

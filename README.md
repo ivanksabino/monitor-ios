@@ -154,7 +154,7 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
   `NumerosMandato`, `Patrimonio`), `PessoaResumo`, `Post` polimórfico (`Post.Tipo` com `.desconhecido(String)`,
   `Post.Bloco` placar / valor em destaque / fonte), `Pagina<Item>` (`PaginaPosts`), `Dinheiro` em centavos.
   Protocolos `PessoaRepository`, `PostsRepository`, `SeguindoRepository`. Use cases só onde há regra:
-  - `ObterPerfil`: cache primeiro (`pessoaSalva`), revalida na rede; emite `ResultadoPerfil`
+  - `ObterPerfil`: cache primeiro (`pessoaSalva`), revalida na rede; emite `PerfilCarregado`
     (`mostrandoDadosSalvos` quando há cache e a rede falhou).
   - `SeguirPessoa` (`actor`): otimista (grava no aparelho antes da rede); sem conexão/cancelado → `fila_envio`
     (uma entrada por pessoa, vale a intenção mais recente; `reenviarPendentes()` no launch; desiste e reverte

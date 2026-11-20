@@ -41,7 +41,7 @@ public struct DefaultSeguindoRepository: SeguindoRepository {
         }
     }
 
-    public func enfileirar(_ envio: EnvioPendente) async throws {
+    public func enfileirar(_ envio: EnvioSeguir) async throws {
         let payload = try CacheJSON.encode(EnvioSeguirPayload(pessoa: PessoaResumoDTO(envio.pessoa), seguir: envio.seguir))
         let registro = FilaEnvioRecord(
             tipo: Self.tipoFila, alvoId: envio.pessoa.id.rawValue, payload: payload,
@@ -54,13 +54,13 @@ public struct DefaultSeguindoRepository: SeguindoRepository {
         try await noBanco { try await database.removerDaFila(tipo: Self.tipoFila, alvoId: id.rawValue) }
     }
 
-    public func pendentes() async throws -> [EnvioPendente] {
+    public func pendentes() async throws -> [EnvioSeguir] {
         let registros = try await noBanco { try await database.fila(tipo: Self.tipoFila) }
         return registros.compactMap { registro in
             guard let payload = try? CacheJSON.decode(EnvioSeguirPayload.self, from: registro.payload),
                   let pessoa = try? PessoaResumo(dto: payload.pessoa)
             else { return nil }
-            return EnvioPendente(pessoa: pessoa, seguir: payload.seguir, tentativas: registro.tentativas, criadoEm: registro.criadoEm)
+            return EnvioSeguir(pessoa: pessoa, seguir: payload.seguir, tentativas: registro.tentativas, criadoEm: registro.criadoEm)
         }
     }
 

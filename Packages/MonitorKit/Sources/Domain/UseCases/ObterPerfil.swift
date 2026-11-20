@@ -1,7 +1,7 @@
 import Foundation
 
 /// Um momento do carregamento de um perfil.
-public struct ResultadoPerfil: Sendable, Hashable {
+public struct PerfilCarregado: Sendable, Hashable {
     public enum Origem: Sendable, Hashable {
         /// Dado salvo no aparelho.
         case cache
@@ -42,20 +42,20 @@ public struct ObterPerfil: Sendable {
         self.repository = repository
     }
 
-    public func callAsFunction(_ id: Pessoa.ID, forcarRede: Bool = false) -> AsyncStream<ResultadoPerfil> {
+    public func callAsFunction(_ id: Pessoa.ID, forcarRede: Bool = false) -> AsyncStream<PerfilCarregado> {
         let repository = repository
         return AsyncStream { continuation in
             let tarefa = Task {
                 let salvo = await repository.pessoaSalva(id)
-                continuation.yield(ResultadoPerfil(
+                continuation.yield(PerfilCarregado(
                     pessoa: salvo, origem: salvo == nil ? nil : .cache, revalidando: true, erro: nil
                 ))
                 do {
                     let nova = try await repository.revalidarPessoa(id, politica: forcarRede ? .ignorarCache : .padrao)
-                    continuation.yield(ResultadoPerfil(pessoa: nova, origem: .rede, revalidando: false, erro: nil))
+                    continuation.yield(PerfilCarregado(pessoa: nova, origem: .rede, revalidando: false, erro: nil))
                 } catch {
                     if let erro = AppError.from(error) {
-                        continuation.yield(ResultadoPerfil(
+                        continuation.yield(PerfilCarregado(
                             pessoa: salvo, origem: salvo == nil ? nil : .cache, revalidando: false, erro: erro
                         ))
                     }

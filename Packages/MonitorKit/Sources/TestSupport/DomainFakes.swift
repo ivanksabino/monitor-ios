@@ -185,7 +185,7 @@ public actor FakePostsRepository: PostsRepository {
 /// lista vazia = sucesso). Com `portao`, cada envio espera o teste abrir antes de responder.
 public actor FakeSeguindoRepository: SeguindoRepository {
     public private(set) var seguidos: [PessoaResumo]
-    private var fila: [Pessoa.ID: EnvioPendente] = [:]
+    private var fila: [Pessoa.ID: EnvioSeguir] = [:]
     private var respostas: [AppError?]
     private let portao: Portao?
     public private(set) var envios: [(id: Pessoa.ID, seguindo: Bool)] = []
@@ -220,9 +220,9 @@ public actor FakeSeguindoRepository: SeguindoRepository {
         if let resposta { throw resposta }
     }
 
-    public func enfileirar(_ envio: EnvioPendente) async throws { fila[envio.pessoa.id] = envio }
+    public func enfileirar(_ envio: EnvioSeguir) async throws { fila[envio.pessoa.id] = envio }
     public func removerDaFila(_ id: Pessoa.ID) async throws { fila[id] = nil }
-    public func pendentes() async throws -> [EnvioPendente] { fila.values.sorted { $0.criadoEm < $1.criadoEm } }
+    public func pendentes() async throws -> [EnvioSeguir] { fila.values.sorted { $0.criadoEm < $1.criadoEm } }
 
     public nonisolated func observarSeguidos() -> AsyncStream<[PessoaResumo]> {
         let (stream, continuation) = AsyncStream.makeStream(of: [PessoaResumo].self)

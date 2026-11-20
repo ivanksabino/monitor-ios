@@ -211,9 +211,9 @@ struct RepositoriosTests {
         let seguir = SeguirPessoa(repository: repo, agora: { Date(timeIntervalSince1970: 100) })
         let ana = try PessoaResumo(dto: PessoaResumoDTO(id: "cam-1001", nome: "Ana Ribeiro", cargo: "deputada_federal", partido: "PEX", uf: "PB", iniciais: "AR"))
 
-        #expect(await seguir(ana, seguir: true) == .enfileirado(seguindo: true))
+        #expect(await seguir(ana, seguir: true) == .pendente(seguindo: true))
         #expect(try await repo.estaSeguindo(ana.id))
-        #expect(try await repo.pendentes() == [EnvioPendente(pessoa: ana, seguir: true, tentativas: 1, criadoEm: Date(timeIntervalSince1970: 100))])
+        #expect(try await repo.pendentes() == [EnvioSeguir(pessoa: ana, seguir: true, tentativas: 1, criadoEm: Date(timeIntervalSince1970: 100))])
         #expect(try await database.fila(tipo: "seguir").map(\.alvoId) == ["cam-1001"])
 
         semRede.withLock { $0 = false }

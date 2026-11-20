@@ -38,7 +38,7 @@ public protocol PostsRepository: Sendable {
 }
 
 /// Envio de "seguir"/"deixar de seguir" ainda não confirmado pelo servidor (tabela `fila_envio`).
-public struct EnvioPendente: Sendable, Hashable {
+public struct EnvioSeguir: Sendable, Hashable {
     public let pessoa: PessoaResumo
     /// Intenção mais recente: `true` = seguir, `false` = deixar de seguir.
     public let seguir: Bool
@@ -62,10 +62,10 @@ public protocol SeguindoRepository: Sendable {
     /// Envia ao servidor (`POST`/`DELETE /v1/seguindo/{id}`).
     func enviar(_ id: Pessoa.ID, seguindo: Bool) async throws
     /// Guarda (ou substitui, por pessoa) um envio para reenviar depois.
-    func enfileirar(_ envio: EnvioPendente) async throws
+    func enfileirar(_ envio: EnvioSeguir) async throws
     func removerDaFila(_ id: Pessoa.ID) async throws
     /// Envios pendentes, do mais antigo para o mais novo.
-    func pendentes() async throws -> [EnvioPendente]
+    func pendentes() async throws -> [EnvioSeguir]
     /// Fluxo reativo da lista de seguidos (ordem: quem foi seguido primeiro).
     func observarSeguidos() -> AsyncStream<[PessoaResumo]>
     /// Fluxo reativo de "estou seguindo esta pessoa?".

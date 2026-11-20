@@ -78,7 +78,7 @@ struct AppContainerTests {
     func dadosPontaAPonta() async throws {
         let container = AppContainer(launchArguments: ["-fixtures_latencia_ms", "0"], database: try .inMemory())
 
-        var eventos: [ResultadoPerfil] = []
+        var eventos: [PerfilCarregado] = []
         for await evento in container.obterPerfil("cam-1001") { eventos.append(evento) }
         #expect(eventos.last?.origem == .rede)
         #expect(eventos.last?.pessoa?.nome == "Ana Ribeiro")

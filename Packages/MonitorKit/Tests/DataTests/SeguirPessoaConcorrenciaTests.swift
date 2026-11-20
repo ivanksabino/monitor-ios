@@ -58,7 +58,7 @@ struct SeguirPessoaConcorrenciaTests {
         tarefa.cancel()
 
         await transporte.fail(post.id, with: .notConnectedToInternet)
-        #expect(await tarefa.value == .enfileirado(seguindo: true))
+        #expect(await tarefa.value == .pendente(seguindo: true))
         #expect(try await repo.estaSeguindo(ana.id))
         #expect(try await repo.pendentes().map(\.seguir) == [true])
     }
@@ -73,7 +73,7 @@ struct SeguirPessoaConcorrenciaTests {
         #expect(await transporte.calls.count == 1)   // o DELETE não sai antes de o POST terminar
 
         await transporte.fail(post.id, with: .notConnectedToInternet)
-        #expect(await primeira.value == .enfileirado(seguindo: true))
+        #expect(await primeira.value == .pendente(seguindo: true))
 
         let delete = try await chamadaPendente()
         #expect(delete.request.httpMethod == "DELETE")
@@ -87,7 +87,7 @@ struct SeguirPessoaConcorrenciaTests {
     func reenvioConcorrenteComUsuario() async throws {
         let offline = Task { await seguir(ana, seguir: true) }
         await transporte.fail(try await chamadaPendente().id, with: .notConnectedToInternet)
-        #expect(await offline.value == .enfileirado(seguindo: true))
+        #expect(await offline.value == .pendente(seguindo: true))
 
         let reenvio = Task { await seguir.reenviarPendentes() }
         let post = try await chamadaPendente()

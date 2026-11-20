@@ -226,7 +226,7 @@ public final class PerfilViewModel {
         base.seguindo = seguindo
     }
 
-    private func aplicar(_ resultado: ResultadoPerfil) {
+    private func aplicar(_ resultado: PerfilCarregado) {
         let estavaCarregando = base.carregando
         if let pessoa = resultado.pessoa { base.pessoa = pessoa }
         let temPessoa = base.pessoa != nil
@@ -258,7 +258,7 @@ public final class PerfilViewModel {
         base.seguindo = resultado.seguindo
 
         switch resultado {
-        case .confirmado(let seguindo), .enfileirado(let seguindo):
+        case .confirmado(let seguindo), .pendente(let seguindo):
             analytics.track(seguindo ? .seguiu(pessoaID: pessoaID.rawValue) : .deixouDeSeguir(pessoaID: pessoaID.rawValue))
         case .revertido:
             analytics.track(.falhaAoSeguir(pessoaID: pessoaID.rawValue))

@@ -28,7 +28,7 @@ func pessoaDeTeste(_ id: Pessoa.ID = "cam-1001", nome: String = "Ana Ribeiro") -
 /// (em ordem; acabou a lista, responde sucesso). Guarda o estado local no momento de cada envio.
 actor FakeSeguindoRepository: SeguindoRepository {
     private(set) var seguidos: [PessoaResumo.ID: PessoaResumo] = [:]
-    private(set) var fila: [PessoaResumo.ID: EnvioPendente] = [:]
+    private(set) var fila: [PessoaResumo.ID: EnvioSeguir] = [:]
     private(set) var envios: [(id: Pessoa.ID, seguindo: Bool, localNaHora: Bool, naFilaNaHora: Bool)] = []
     private var respostas: [AppError?]
 
@@ -51,9 +51,9 @@ actor FakeSeguindoRepository: SeguindoRepository {
         if let resposta { throw resposta }
     }
 
-    func enfileirar(_ envio: EnvioPendente) async throws { fila[envio.pessoa.id] = envio }
+    func enfileirar(_ envio: EnvioSeguir) async throws { fila[envio.pessoa.id] = envio }
     func removerDaFila(_ id: Pessoa.ID) async throws { fila[id] = nil }
-    func pendentes() async throws -> [EnvioPendente] { fila.values.sorted { $0.criadoEm < $1.criadoEm } }
+    func pendentes() async throws -> [EnvioSeguir] { fila.values.sorted { $0.criadoEm < $1.criadoEm } }
 
     nonisolated func observarSeguidos() -> AsyncStream<[PessoaResumo]> { AsyncStream { $0.finish() } }
     nonisolated func observarSeguindo(_ id: Pessoa.ID) -> AsyncStream<Bool> { AsyncStream { $0.finish() } }
