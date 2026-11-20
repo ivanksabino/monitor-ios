@@ -46,13 +46,18 @@ public struct PerfilView: View {
                         conteudo(pessoa, state)
                     } else if let erro = state.erro {
                         capa(state, topo: proxy.safeAreaInsets.top)
+                        tituloOculto
                         erroSemCache(erro)
                     } else {
                         capa(state, topo: proxy.safeAreaInsets.top)
+                        tituloOculto
                         esqueleto
                     }
                 }
             }
+            // Contêiner com id próprio (D-16); os filhos mantêm os ids deles.
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("perfil_lista")
             .ignoresSafeArea(edges: .top)
             .onScrollGeometryChange(for: Bool.self) { geometria in
                 Self.capaSaiuDaTela(deslocamento: geometria.contentOffset.y + geometria.contentInsets.top)
@@ -87,7 +92,7 @@ public struct PerfilView: View {
 
     private func capa(_ state: PerfilViewModel.State, topo: CGFloat) -> some View {
         ZStack(alignment: .top) {
-            CapaListrada()
+            CapaListrada(topo: topo)
                 .frame(height: Self.alturaCapa + topo)
             HStack {
                 CircleIconButton(systemImage: "arrow.left", accessibilityLabel: L10n.tr("perfil.voltar")) {
@@ -95,11 +100,14 @@ public struct PerfilView: View {
                 }
                 .accessibilityIdentifier("perfil_voltar")
                 Spacer(minLength: DSSpace.md)
-                CircleIconButton(systemImage: "square.and.arrow.up", accessibilityLabel: PerfilTextos.compartilharLabel(state.pessoa)) {
-                    enviar(.tocouCompartilhar)
+                // Sem pessoa (carregando, erro) não há o que compartilhar (D-16).
+                if state.pessoa != nil {
+                    CircleIconButton(systemImage: "square.and.arrow.up", accessibilityLabel: PerfilTextos.compartilharLabel(state.pessoa)) {
+                        enviar(.tocouCompartilhar)
+                    }
+                    .accessibilityIdentifier("perfil_compartilhar")
+                    .accessibilityFocused($foco, equals: .compartilhar)
                 }
-                .accessibilityIdentifier("perfil_compartilhar")
-                .accessibilityFocused($foco, equals: .compartilhar)
             }
             .padding(.horizontal, DSSpace.md)
             .padding(.top, topo + DSSpace.sm)
@@ -207,7 +215,6 @@ public struct PerfilView: View {
         if state.secao == .posts {
             // Preguiçosa: cada card só aparece (e pede a próxima página) quando chega perto da tela.
             LazyVStack(alignment: .leading, spacing: DSSpace.sm) {
-                SectionHeader(PerfilTextos.titulo(PerfilViewModel.Secao.posts), level: .h2, style: .overline)
                 ForEach(state.posts) { post in
                     PostCard(PostCardModel(post, mostraExplicacao: state.mostraExplicacao)) {
                         enviar(.tocouPost(post.id))
@@ -216,6 +223,8 @@ public struct PerfilView: View {
                 }
                 ListFooter(Self.rodape(state.paginacao)) { enviar(.tocouTentarDeNovoPagina) }
             }
+            // "Posts" é h2 só para o leitor de tela, como no protótipo (D-15).
+            .visuallyHiddenHeading(PerfilTextos.titulo(PerfilViewModel.Secao.posts))
         } else {
             VStack(alignment: .leading, spacing: DSSpace.sm) {
                 SectionHeader(PerfilTextos.titulo(state.secao), level: .h2)
@@ -245,6 +254,12 @@ public struct PerfilView: View {
 
     // MARK: - Estados sem perfil
 
+    /// h1 "Perfil" só para o leitor nos estados sem nome (carregando, erro): a tela diz o que é (D-16).
+    private var tituloOculto: some View {
+        VisuallyHiddenHeading(L10n.tr("perfil.titulo_tela"), level: .h1)
+            .accessibilityIdentifier("perfil_titulo")
+    }
+
     private var esqueleto: some View {
         SkeletonView(accessibilityLabel: L10n.tr("perfil.carregando")) {
             VStack(alignment: .leading, spacing: DSSpace.md) {
@@ -267,8 +282,7 @@ public struct PerfilView: View {
                 .dsFont(.body)
                 .foregroundStyle(Color.ds(DSColor.textInk))
                 .fixedSize(horizontal: false, vertical: true)
-                // Única coisa da tela de erro com título: o rotor de cabeçalhos acha o motivo.
-                .heading(.h1)
+                // O h1 da tela é o "Perfil" oculto logo acima; o motivo é texto (e é anunciado na transição).
                 .accessibilityIdentifier("perfil_erro")
             if erro.permiteTentarDeNovo {
                 PrimaryButton(L10n.tr("perfil.tentar_de_novo"), systemImage: "arrow.clockwise") { enviar(.tocouTentarDeNovo) }
@@ -322,8 +336,37 @@ public struct PerfilView: View {
 // MARK: - Partes
 
 /// Capa `accent` com listras diagonais sutis. Decorativa.
+///
+/// B5: no tema escuro o `accent` é claro (#7B9BFF) e os ícones da status bar são brancos; uma faixa escura em
+/// degradê atrás da status bar (só no escuro) devolve o contraste. O resto da capa, onde o avatar encosta, não muda.
 struct CapaListrada: View {
+    /// Altura da área da status bar (topo seguro).
+    var topo: CGFloat = 0
+    @Environment(\.colorScheme) private var esquema
+
+    /// Opacidade do preto no alto da capa, no tema escuro.
+    static let opacidadeFaixaEscura = 0.5
+
     var body: some View {
+        listras
+            .overlay(alignment: .top) {
+                if esquema == .dark, topo > 0 {
+                    LinearGradient(
+                        stops: [
+                            .init(color: .black.opacity(Self.opacidadeFaixaEscura), location: 0),
+                            .init(color: .black.opacity(Self.opacidadeFaixaEscura), location: 0.6),
+                            .init(color: .clear, location: 1),
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: topo + DSSpace.lg)
+                }
+            }
+            .accessibilityHidden(true)
+    }
+
+    private var listras: some View {
         Canvas { context, size in
             let passo: CGFloat = 18
             var caminho = Path()
@@ -345,15 +388,14 @@ struct PerfilResumo: View {
     let resumo: ResumoMandato
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DSSpace.sm) {
-            SectionHeader(PerfilTextos.tituloResumo(resumo), level: .h2, style: .overline)
-            AdaptiveGrid {
-                ForEach(PerfilTextos.stats(resumo), id: \.chave) { stat in
-                    StatCard(value: stat.valor, caption: stat.legenda, accessibilityLabel: stat.label)
-                        .accessibilityIdentifier("perfil_stat_\(stat.chave)")
-                }
+        // h2 só para o leitor de tela, como no protótipo (D-15).
+        AdaptiveGrid {
+            ForEach(PerfilTextos.stats(resumo), id: \.chave) { stat in
+                StatCard(value: stat.valor, caption: stat.legenda, accessibilityLabel: stat.label)
+                    .accessibilityIdentifier("perfil_stat_\(stat.chave)")
             }
         }
+        .visuallyHiddenHeading(PerfilTextos.tituloResumo(resumo))
     }
 }
 
@@ -362,8 +404,9 @@ struct PerfilEmNumeros: View {
     let pessoa: Pessoa
 
     var body: some View {
+        // h2 só para o leitor de tela (D-15). O overline da presença é visual e fica dentro da imagem da
+        // grade: não é cabeçalho.
         VStack(alignment: .leading, spacing: DSSpace.sm) {
-            SectionHeader(PerfilTextos.tituloNumeros, level: .h2, style: .overline)
             DataCard {
                 PresenceGrid(pessoa.numeros.presencaUltimas, titulo: PerfilTextos.tituloPresenca(pessoa.numeros.presencaUltimas))
                     .accessibilityIdentifier("perfil_presenca")
@@ -378,5 +421,6 @@ struct PerfilEmNumeros: View {
                     .padding(.top, DSSpace.sm)
             }
         }
+        .visuallyHiddenHeading(PerfilTextos.tituloNumeros)
     }
 }

@@ -349,18 +349,6 @@
         }
       }
     },
-    "perfil.numeros.fontes.separador.falado" : {
-      "comment" : "Separador falado entre as fontes (pausa na fala, sem ler o ponto médio)",
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ", "
-          }
-        }
-      }
-    },
     "perfil.numeros.partido.chave" : {
       "comment" : "Chave técnica visual (mono) do alinhamento com o partido",
       "extractionState" : "manual",
@@ -410,13 +398,31 @@
       }
     },
     "perfil.numeros.presenca.titulo %lld" : {
-      "comment" : "Overline da grade de presença (aparece em maiúsculas)",
+      "comment" : "Overline da grade de presença (aparece em maiúsculas). Plural: 1 → \"última 1 sessão\"; 0 e 2+ → \"últimas N sessões\"",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Presença · últimas %lld sessões"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Presença · última %lld sessão"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Presença · últimas %lld sessões"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Presença · últimas %lld sessões"
+                }
+              }
+            }
           }
         }
       }
@@ -531,6 +537,12 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projetos apresentados"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld projetos apresentados"
@@ -717,6 +729,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
+    "perfil.titulo_tela" : {
+      "comment" : "h1 visualmente oculto do Perfil nos estados carregando e erro (sem nome da pessoa)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil"
           }
         }
       }

@@ -60,6 +60,41 @@ public struct SectionHeader: View {
     }
 }
 
+/// Cabeçalho só para o leitor de tela (visualmente oculto): a seção não tem título visível no protótipo,
+/// mas continua no rotor de títulos (a11y-nativo §2). Mesmo nome do Android (`VisuallyHiddenHeading`).
+/// Ocupa 1×1 pt, sem cor; o nome vem do `title`.
+public struct VisuallyHiddenHeading: View {
+    private let title: String
+    private let level: HeadingLevel
+
+    public init(_ title: String, level: HeadingLevel = .h2) {
+        self.title = title
+        self.level = level
+    }
+
+    public var body: some View {
+        Text(verbatim: title)
+            .font(.caption2)
+            .foregroundStyle(.clear)
+            .lineLimit(1)
+            .frame(width: 1, height: 1, alignment: .topLeading)
+            .clipped()
+            .accessibilityLabel(Text(verbatim: title))
+            .heading(level)
+            .allowsHitTesting(false)
+    }
+}
+
+extension View {
+    /// Põe um `VisuallyHiddenHeading` antes deste conteúdo, sem ocupar espaço no layout.
+    public func visuallyHiddenHeading(_ title: String, level: HeadingLevel = .h2) -> some View {
+        ZStack(alignment: .topLeading) {
+            VisuallyHiddenHeading(title, level: level)
+            self
+        }
+    }
+}
+
 #Preview("Cabeçalhos") {
     VStack(spacing: DSSpace.md) {
         SectionHeader("Ana Ribeiro", level: .h1)
