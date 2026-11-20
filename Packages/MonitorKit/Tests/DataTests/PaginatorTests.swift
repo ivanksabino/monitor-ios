@@ -41,8 +41,8 @@ actor FonteDeTeste {
         return pagina
     }
 
-    nonisolated func fonte(salvo: PaginaPosts? = nil) -> FontePaginada<Post> {
-        FontePaginada(salvo: { salvo }, buscar: { try await self.buscar($0, $1) })
+    nonisolated func fonte(salvo: PaginaPosts? = nil) -> PageSource<Post> {
+        PageSource(cached: { salvo }, fetch: { try await self.buscar($0, $1) })
     }
 
     func esperarPedidosEmEspera(_ n: Int) async {
@@ -51,7 +51,7 @@ actor FonteDeTeste {
 }
 
 @MainActor
-@Suite("Paginator<Item>")
+@Suite("CursorPaginator<Item>")
 struct PaginatorTests {
     private let p1: PaginaPosts
     private let p2: PaginaPosts
@@ -68,7 +68,7 @@ struct PaginatorTests {
     @Test("Até o fim com erro e retry no meio")
     func ateOFimComErroERetry() async {
         let fonte = FonteDeTeste(paginas: paginas, falhas: ["p2": [.semConexao]])
-        let paginator = Paginator(fonte: fonte.fonte(), limiar: 1)
+        let paginator = CursorPaginator(source: fonte.fonte(), limiar: 1)
 
         await paginator.loadFirst()
         #expect(paginator.state.itens.count == 4)
@@ -80,7 +80,7 @@ struct PaginatorTests {
 
         // Perto do fim: pede p2, que falha.
         await paginator.loadNextIfNeeded(atual: paginator.state.itens[2].id)
-        #expect(paginator.state.status == .erro(.semConexao))
+        #expect(paginator.state.status == .erro(.semConexao, primeiraPagina: false))
         #expect(paginator.state.erro == .semConexao)
         #expect(paginator.state.itens.count == 4)
 
@@ -95,7 +95,7 @@ struct PaginatorTests {
         await paginator.loadNextIfNeeded(atual: paginator.state.itens[7].id)
         #expect(paginator.state.itens.count == 12)
         #expect(paginator.state.status == .fim)
-        #expect(paginator.state.noFim)
+        #expect(paginator.state.fim)
 
         // No fim, nada mais é pedido.
         await paginator.loadNextIfNeeded(atual: paginator.state.itens[11].id)
@@ -107,11 +107,11 @@ struct PaginatorTests {
     @Test("Erro na primeira página e retry")
     func erroNaPrimeira() async {
         let fonte = FonteDeTeste(paginas: paginas, falhas: ["": [.servidorIndisponivel]])
-        let paginator = Paginator(fonte: fonte.fonte())
+        let paginator = CursorPaginator(source: fonte.fonte())
 
         await paginator.loadFirst()
         #expect(paginator.state.itens.isEmpty)
-        #expect(paginator.state.status == .erro(.servidorIndisponivel))
+        #expect(paginator.state.status == .erro(.servidorIndisponivel, primeiraPagina: true))
 
         await paginator.loadFirst()   // idempotente: não repete sozinho
         #expect(await fonte.pedidos.count == 1)
@@ -124,14 +124,14 @@ struct PaginatorTests {
     @Test("Trava: duas chamadas ao mesmo tempo pedem a página uma vez só")
     func travaDePaginaDuplicada() async {
         let fonte = FonteDeTeste(paginas: paginas)
-        let paginator = Paginator(fonte: fonte.fonte(), limiar: 2)
+        let paginator = CursorPaginator(source: fonte.fonte(), limiar: 2)
         await paginator.loadFirst()
 
         await fonte.segurar()
         let ultimo = paginator.state.itens[3].id
         let primeira = Task { await paginator.loadNextIfNeeded(atual: ultimo) }
         await fonte.esperarPedidosEmEspera(1)
-        #expect(paginator.state.status == .carregando)
+        #expect(paginator.state.status == .carregandoMais)
         await paginator.loadNextIfNeeded(atual: ultimo)
         await paginator.loadNextIfNeeded(atual: paginator.state.itens[2].id)
         await fonte.soltar()
@@ -145,7 +145,7 @@ struct PaginatorTests {
     func dedupPorID() async {
         let repetida = PaginaPosts(itens: [p1.itens[3]] + p2.itens, proximoCursor: nil)
         let fonte = FonteDeTeste(paginas: ["": p1, "p2": repetida])
-        let paginator = Paginator(fonte: fonte.fonte())
+        let paginator = CursorPaginator(source: fonte.fonte())
 
         await paginator.loadFirst()
         await paginator.loadNextIfNeeded(atual: paginator.state.itens[3].id)
@@ -158,7 +158,7 @@ struct PaginatorTests {
     func cursorRepetido() async {
         let laco = PaginaPosts(itens: p2.itens, proximoCursor: "p2")
         let fonte = FonteDeTeste(paginas: ["": p1, "p2": laco])
-        let paginator = Paginator(fonte: fonte.fonte())
+        let paginator = CursorPaginator(source: fonte.fonte())
 
         await paginator.loadFirst()
         await paginator.loadNextIfNeeded(atual: paginator.state.itens[3].id)
@@ -171,36 +171,113 @@ struct PaginatorTests {
     func salvoDepoisRede() async {
         let salvo = PaginaPosts(itens: Array(p1.itens.prefix(2)) + p2.itens, proximoCursor: "p3")
         let fonte = FonteDeTeste(paginas: paginas)
-        let paginator = Paginator(fonte: fonte.fonte(salvo: salvo))
+        let paginator = CursorPaginator(source: fonte.fonte(salvo: salvo))
 
         await fonte.segurar()
         let carga = Task { await paginator.loadFirst() }
         await fonte.esperarPedidosEmEspera(1)
         #expect(paginator.state.itens.count == 6)
-        #expect(paginator.state.deCache)
-        #expect(paginator.state.status == .carregando)
+        #expect(paginator.state.doCache)
+        // Com o salvo na tela, o rodapé não fica em "carregando": a revalidação é silenciosa.
+        #expect(paginator.state.status == .ocioso)
 
         await fonte.soltar()
         await carga.value
         #expect(paginator.state.itens == p1.itens)
-        #expect(!paginator.state.deCache)
+        #expect(!paginator.state.doCache)
         #expect(paginator.state.status == .ocioso)
     }
 
-    @Test("Rede fora com salvo: mantém o salvo e mostra o erro")
+    @Test("Rede fora com salvo: mantém o salvo e o erro vai para erroRevalidacao, não para o rodapé (D-05)")
     func salvoComErro() async {
         let fonte = FonteDeTeste(paginas: paginas, falhas: ["": [.semConexao]])
-        let paginator = Paginator(fonte: fonte.fonte(salvo: p1))
+        let paginator = CursorPaginator(source: fonte.fonte(salvo: p1))
         await paginator.loadFirst()
         #expect(paginator.state.itens == p1.itens)
-        #expect(paginator.state.deCache)
-        #expect(paginator.state.erro == .semConexao)
+        #expect(paginator.state.doCache)
+        #expect(paginator.state.erroRevalidacao == .semConexao)
+        #expect(paginator.state.erro == nil)
+        #expect(paginator.state.status == .ocioso)
+
+        await paginator.retry()   // repete a revalidação
+        #expect(paginator.state.itens == p1.itens)
+        #expect(!paginator.state.doCache)
+        #expect(paginator.state.erroRevalidacao == nil)
+    }
+
+    @Test("Primeira carga sem salvo: carregandoPrimeira enquanto a rede responde (D-05)")
+    func carregandoPrimeira() async {
+        let fonte = FonteDeTeste(paginas: paginas)
+        let paginator = CursorPaginator(source: fonte.fonte())
+        await fonte.segurar()
+        let carga = Task { await paginator.loadFirst() }
+        await fonte.esperarPedidosEmEspera(1)
+        #expect(paginator.state.status == .carregandoPrimeira)
+        await fonte.soltar()
+        await carga.value
+        #expect(paginator.state.status == .ocioso)
+    }
+
+    @Test("Erro no refresh com itens na tela vai para erroRevalidacao; o rodapé continua como estava (D-05)")
+    func erroNoRefresh() async {
+        let fonte = FonteDeTeste(paginas: paginas)
+        let falhando = FonteDeTeste(paginas: paginas, falhas: ["": [.semConexao]])
+        let outro = CursorPaginator(source: PageSource(fetch: { cursor, politica in
+            if politica == .ignorarCache { return try await falhando.buscar(cursor, politica) }
+            return try await fonte.buscar(cursor, politica)
+        }))
+        await outro.loadFirst()
+        #expect(outro.state.itens == p1.itens)
+        await outro.refresh()
+        #expect(outro.state.itens == p1.itens)
+        #expect(outro.state.status == .ocioso)
+        #expect(outro.state.erroRevalidacao == .semConexao)
+        #expect(!outro.state.atualizando)
+    }
+
+    @Test("Pedido de página durante a revalidação fica guardado e é reavaliado ao fim dela (D-06)")
+    func pedidoAdiado() async {
+        // Salvo: p1 + p2 (cursor p3). A rede devolve p1 com 2 itens só, então o último item do salvo
+        // não está mais na lista nova: o pedido guardado é reavaliado e descartado.
+        let salvo = PaginaPosts(itens: p1.itens + p2.itens, proximoCursor: "p3")
+        let fonte = FonteDeTeste(paginas: paginas)
+        let paginator = CursorPaginator(source: fonte.fonte(salvo: salvo), limiar: 1)
+
+        await fonte.segurar()
+        let carga = Task { await paginator.loadFirst() }
+        await fonte.esperarPedidosEmEspera(1)
+        // Chegou ao fim da lista do salvo enquanto a primeira página ainda vinha da rede: nada sai agora.
+        await paginator.loadNextIfNeeded(atual: paginator.state.itens[7].id)
+        #expect(await fonte.pedidos.map(\.cursor) == [nil])
+        await fonte.soltar()
+        await carga.value
+        // A lista nova é p1 (4 itens); o item que pediu não está nela: nada a pedir.
+        #expect(paginator.state.itens == p1.itens)
+        #expect(await fonte.pedidos.map(\.cursor) == [nil])
+    }
+
+    @Test("Pedido adiado de um item que continua perto do fim dispara a próxima página ao fim da carga (D-06)")
+    func pedidoAdiadoAtendido() async {
+        let salvo = PaginaPosts(itens: p1.itens, proximoCursor: "p2")
+        let fonte = FonteDeTeste(paginas: paginas)
+        let paginator = CursorPaginator(source: fonte.fonte(salvo: salvo), limiar: 1)
+
+        await fonte.segurar()
+        let carga = Task { await paginator.loadFirst() }
+        await fonte.esperarPedidosEmEspera(1)
+        await paginator.loadNextIfNeeded(atual: paginator.state.itens[3].id)
+        #expect(await fonte.pedidos.map(\.cursor) == [nil])
+        await fonte.soltar()
+        await carga.value
+        // p1 voltou da rede e o item 4 continua no fim: a carga atende o pedido e traz p2.
+        #expect(await fonte.pedidos.map(\.cursor) == [nil, "p2"])
+        #expect(paginator.state.itens.count == 8)
     }
 
     @Test("Refresh: primeira página ignorando cache, substitui a lista e libera os cursores")
     func refresh() async {
         let fonte = FonteDeTeste(paginas: paginas)
-        let paginator = Paginator(fonte: fonte.fonte())
+        let paginator = CursorPaginator(source: fonte.fonte())
         await paginator.loadFirst()
         await paginator.loadNextIfNeeded(atual: paginator.state.itens[3].id)
         #expect(paginator.state.itens.count == 8)
@@ -216,7 +293,7 @@ struct PaginatorTests {
     @Test("Refresh no meio de uma próxima página descarta a resposta velha")
     func refreshDescartaVelha() async {
         let fonte = FonteDeTeste(paginas: paginas)
-        let paginator = Paginator(fonte: fonte.fonte())
+        let paginator = CursorPaginator(source: fonte.fonte())
         await paginator.loadFirst()
 
         await fonte.segurar()
@@ -241,7 +318,7 @@ struct PaginatorTests {
         let chamadas = Contador()
         let canceladas = Contador()
         let p1 = p1
-        let paginator = Paginator(fonte: FontePaginada<Post>(buscar: { _, _ in
+        let paginator = CursorPaginator(source: PageSource<Post>(fetch: { _, _ in
             chamadas.somar()
             if chamadas.valor == 1 {
                 do { try await Task.sleep(for: .seconds(30)) } catch { canceladas.somar(); throw error }
@@ -264,7 +341,7 @@ struct PaginatorTests {
     func cancelamentoRestauraStatus() async {
         let cancelar = Mutex(false)
         let unica = Pagina(itens: p1.itens, proximoCursor: nil)
-        let paginator = Paginator(fonte: FontePaginada<Post>(buscar: { _, _ in
+        let paginator = CursorPaginator(source: PageSource<Post>(fetch: { _, _ in
             if cancelar.withLock({ $0 }) { throw CancellationError() }
             return unica
         }))
@@ -281,7 +358,7 @@ struct PaginatorTests {
     @Test("Cancelamento (a tela saiu) não vira erro e a próxima aparição tenta de novo")
     func cancelamento() async {
         let chamadas = Contador()
-        let paginator = Paginator(fonte: FontePaginada<Post>(buscar: { _, _ in
+        let paginator = CursorPaginator(source: PageSource<Post>(fetch: { _, _ in
             chamadas.somar()
             throw CancellationError()
         }))

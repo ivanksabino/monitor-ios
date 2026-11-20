@@ -19,7 +19,7 @@ final class SpyAnnouncer: A11yAnnouncing {
 struct Cenario {
     let pessoas: FakePessoaRepository
     let seguindo: FakeSeguindoRepository
-    let lista: FakeListaPaginada<Post>
+    let lista: FakePaginator<Post>
     let router = Router()
     let analytics = SpyAnalyticsSink()
     let announcer = SpyAnnouncer()
@@ -41,7 +41,7 @@ struct Cenario {
     ) {
         pessoas = FakePessoaRepository(salva: salva, rede: rede)
         self.seguindo = seguindo
-        lista = FakeListaPaginada(paginas: paginas)
+        lista = FakePaginator(paginas: paginas)
         viewModel = PerfilViewModel(
             pessoaID: Cenario.ana.id,
             obterPerfil: ObterPerfil(repository: pessoas),

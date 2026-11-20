@@ -122,22 +122,22 @@ struct RepositoriosTests {
         let ambiente = try AmbienteDeTeste()
         let repo = DefaultPostsRepository(client: ambiente.client, database: ambiente.database)
 
-        let primeira = Paginator(fonte: .posts(de: "cam-1002", repository: repo))
+        let primeira = CursorPaginator(source: .posts(de: "cam-1002", repository: repo))
         await primeira.loadFirst()
         await primeira.loadNextIfNeeded(atual: primeira.state.itens[3].id)
         #expect(primeira.state.itens.count == 8)
 
         ambiente.falhar(true)
-        let segunda = Paginator(fonte: .posts(de: "cam-1002", repository: repo))
+        let segunda = CursorPaginator(source: .posts(de: "cam-1002", repository: repo))
         await segunda.loadFirst()
         #expect(segunda.state.itens == primeira.state.itens)
-        #expect(segunda.state.deCache)
-        #expect(segunda.state.erro == .servidorIndisponivel)
+        #expect(segunda.state.doCache)
+        #expect(segunda.state.erroRevalidacao == .servidorIndisponivel)
 
         ambiente.falhar(false)
         await segunda.retry()
         #expect(segunda.state.itens == Array(primeira.state.itens.prefix(4)))
-        #expect(!segunda.state.deCache)
+        #expect(!segunda.state.doCache)
         #expect(segunda.state.status == .ocioso)
     }
 

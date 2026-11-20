@@ -43,17 +43,17 @@ struct PerfilIntegracaoTests {
         let container = AppContainer(launchArguments: ["-fixtures_latencia_ms", "0"], database: try .inMemory())
         let portaPessoa = PrimeiraChamadaPresa()
         let portaPosts = PrimeiraChamadaPresa()
-        let real = FontePaginada<Post>.posts(de: "cam-1001", repository: container.postsRepository)
-        let fonte = FontePaginada<Post>(salvo: real.salvo) { cursor, politica in
+        let real = PageSource<Post>.posts(de: "cam-1001", repository: container.postsRepository)
+        let fonte = PageSource<Post>(cached: real.cached) { cursor, politica in
             try await portaPosts.passar()
-            return try await real.buscar(cursor, politica)
+            return try await real.fetch(cursor, politica)
         }
         let vm = PerfilViewModel(
             pessoaID: "cam-1001",
             obterPerfil: ObterPerfil(repository: PessoaRepositoryPresa(real: container.pessoaRepository, porta: portaPessoa)),
             seguir: container.seguirPessoa,
             seguindoRepository: container.seguindoRepository,
-            posts: Paginator(fonte: fonte),
+            posts: CursorPaginator(source: fonte),
             router: Router(),
             analytics: .disabled,
             featureFlags: LocalFeatureFlags(),

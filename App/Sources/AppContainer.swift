@@ -114,8 +114,8 @@ final class AppContainer {
     var routers: [AppTab: Router] { navigation.routers }
 
     /// Lista paginada dos posts de uma pessoa (cache em `feed_pagina` + rede). Uma por tela de Perfil.
-    func makePaginatorPosts(_ pessoa: Pessoa.ID) -> Paginator<Post> {
-        Paginator(fonte: .posts(de: pessoa, repository: postsRepository))
+    func makePaginatorPosts(_ pessoa: Pessoa.ID) -> CursorPaginator<Post> {
+        CursorPaginator(source: .posts(de: pessoa, repository: postsRepository))
     }
 
     /// Tarefas de abertura do app: traz os seguidos iniciais (uma vez só) e reenvia a fila de "seguir".

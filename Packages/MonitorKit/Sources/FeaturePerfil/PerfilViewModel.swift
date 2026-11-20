@@ -9,7 +9,7 @@ import Routing
 /// Tela de Perfil: fluxo em mão única (`state` + `send(action)`), mesmas ações no Android.
 ///
 /// - Perfil: `ObterPerfil` (cache primeiro, revalida na rede).
-/// - Posts: `ListaPaginada<Post>` (o `Paginator` do Data, recebido pela factory).
+/// - Posts: `Paginator<Post>` (o `CursorPaginator` do Data, recebido pela factory).
 /// - Seguir: `SeguirPessoa` (otimista; reversão com anúncio, a11y-nativo §10).
 /// - Navegação: só pelo `Router` da aba.
 ///
@@ -83,7 +83,7 @@ public final class PerfilViewModel {
     @ObservationIgnored private let obterPerfil: ObterPerfil
     @ObservationIgnored private let seguir: SeguirPessoa
     @ObservationIgnored private let seguindoRepository: any SeguindoRepository
-    @ObservationIgnored private let posts: any ListaPaginada<Post>
+    @ObservationIgnored private let posts: any Paginator<Post>
     @ObservationIgnored private let router: Router
     @ObservationIgnored private let analytics: Analytics
     @ObservationIgnored private let announcer: any A11yAnnouncing
@@ -104,7 +104,7 @@ public final class PerfilViewModel {
         obterPerfil: ObterPerfil,
         seguir: SeguirPessoa,
         seguindoRepository: any SeguindoRepository,
-        posts: any ListaPaginada<Post>,
+        posts: any Paginator<Post>,
         router: Router,
         analytics: Analytics,
         featureFlags: any FeatureFlags,
@@ -213,7 +213,7 @@ public final class PerfilViewModel {
     private func carregarLista(forcarRede: Bool) async {
         if forcarRede {
             await posts.refresh()
-        } else if posts.state.erro != nil {
+        } else if posts.state.erro != nil || posts.state.erroRevalidacao != nil {
             await posts.retry()
         } else {
             await posts.loadFirst()
@@ -266,10 +266,10 @@ public final class PerfilViewModel {
         }
     }
 
-    private static func rodape(_ status: PageState<Post>.Status) -> ListFooterState {
+    private static func rodape(_ status: StatusPagina) -> ListFooterState {
         switch status {
         case .ocioso: .ocioso
-        case .carregando: .carregando
+        case .carregandoPrimeira, .carregandoMais: .carregando
         case .erro: .erro
         case .fim: .fim
         }

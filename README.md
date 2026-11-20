@@ -173,11 +173,14 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
   `AsyncThrowingStream`. Primeira página salva de novo recomeça a lista; posts órfãos são apagados.
 - **Data**: mapeamento DTO → entidade e entidade/DTO ↔ registro (fica aqui porque o APIClient não pode
   importar o Domain), `DefaultPessoaRepository`, `DefaultPostsRepository`, `DefaultSeguindoRepository` e o
-  `Paginator<Item>` (`@MainActor @Observable`): `loadFirst()` mostra o salvo e revalida a primeira página
-  (*stale-while-revalidate*), `loadNextIfNeeded(atual:)` com `limiar`, `refresh()` (ignora cache HTTP),
-  `retry()` (repete exatamente o que falhou), trava contra carga simultânea e cursor repetido, dedup por id,
-  resposta velha descartada por geração, `PageState` com `ocioso` / `carregando` / `erro` / `fim`.
-  O contrato do Paginator (`ListaPaginada` + `PageState`) fica no Domain, para a feature recebê-lo pela
+  `CursorPaginator<Item>` (`@MainActor @Observable`, lê de um `PageSource` com `cached`/`fetch`): `loadFirst()`
+  mostra o salvo e revalida a primeira página (*stale-while-revalidate*), `loadNextIfNeeded(atual:)` (id do item)
+  com `limiar`, `refresh()` (ignora cache HTTP), `retry()` (repete exatamente o que falhou), trava contra carga
+  simultânea e cursor repetido, pedido feito durante uma carga guardado e reavaliado ao fim dela (`pedidoAdiado`),
+  dedup por id, resposta velha descartada por geração. `PageState` com `StatusPagina` (`ocioso` /
+  `carregandoPrimeira` / `carregandoMais` / `erro(_, primeiraPagina:)` / `fim`), `doCache` e `erroRevalidacao`
+  (falha de revalidação ou refresh com itens na tela não vai para o rodapé).
+  O contrato (protocolo `Paginator<Item>` + `PageState`) fica no Domain, para a feature recebê-lo pela
   factory sem importar o Data.
 - **Seguidos só no aparelho** (LGPD): a lista vive na tabela `seguido`; `GET /v1/seguindo` só é importado
   **uma vez**, na primeira abertura (`importarSeguidosIniciais`), e a API só recebe o POST/DELETE.
@@ -263,7 +266,7 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   catálogo do app.
 - Testes: `FeaturePerfilTests` (carregar, paginar até o fim, erro de página + retry, seguir otimista + reversão com
   anúncio, troca idempotente de segmento, estados, navegação), `FeatureFeedTests` e `App/Tests/AppFactoryTests`
-  (deep link → Router → factory). `TestSupport` traz `FakeListaPaginada` e os dublês de repositório.
+  (deep link → Router → factory). `TestSupport` traz `FakePaginator` e os dublês de repositório.
 
 ## Acessibilidade
 

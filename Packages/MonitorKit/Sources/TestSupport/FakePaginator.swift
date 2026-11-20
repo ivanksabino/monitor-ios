@@ -1,13 +1,13 @@
 import Domain
 import Observation
 
-/// `ListaPaginada` em memória para testes de feature (a feature não conhece o `Paginator` do Data).
+/// `Paginator` em memória para testes de feature (a feature não conhece o `CursorPaginator` do Data).
 ///
 /// Cumpre o contrato que a tela usa: primeira carga idempotente, próxima página só perto do fim e com a
 /// lista ociosa, `fim` depois da última página, `retry()` repetindo exatamente a página que falhou e
 /// `refresh()` recomeçando da primeira. `falharUmaVez(pagina:com:)` injeta o erro de uma página.
 @MainActor @Observable
-public final class FakeListaPaginada<Item: Identifiable & Sendable>: ListaPaginada where Item.ID: Sendable {
+public final class FakePaginator<Item: Identifiable & Sendable>: Paginator where Item.ID: Sendable {
     public private(set) var state = PageState<Item>()
 
     @ObservationIgnored private let paginas: [[Item]]
@@ -59,13 +59,25 @@ public final class FakeListaPaginada<Item: Identifiable & Sendable>: ListaPagina
             return
         }
         pedidos.append(pagina)
-        state.status = .carregando
+        let primeira = pagina == 0
+        if primeira, state.itens.isEmpty {
+            state.status = .carregandoPrimeira
+        } else if !primeira {
+            state.status = .carregandoMais
+        }
         await Task.yield()
         if let erro = falhas.removeValue(forKey: pagina) {
+            if primeira, !state.itens.isEmpty {
+                // Com itens na tela, a falha da primeira página é de revalidação: não vai para o rodapé.
+                state.erroRevalidacao = erro
+                paginaQueFalhou = pagina
+                return
+            }
             paginaQueFalhou = pagina
-            state.status = .erro(erro)
+            state.status = .erro(erro, primeiraPagina: primeira)
             return
         }
+        state.erroRevalidacao = nil
         paginaQueFalhou = nil
         state.itens = pagina == 0 ? paginas[0] : state.itens + paginas[pagina]
         proxima = pagina + 1
