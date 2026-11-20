@@ -1,9 +1,22 @@
 import Domain
 import Foundation
 
+/// Seção (chip) do Perfil com que a tela abre. Fica no Routing porque a rota e o deep link a carregam e o
+/// Routing não importa a feature; o `PerfilViewModel.Secao` é este mesmo tipo.
+public enum PerfilSecao: String, Hashable, Sendable, CaseIterable {
+    case posts
+    case sobre
+    case atuacao
+    case dinheiro
+    case votos
+    case imprensa
+}
+
 /// Destino empilhável numa aba. Features navegam só por aqui (nunca importam outra feature).
 public enum Route: Hashable, Sendable {
-    case perfil(Pessoa.ID)
+    /// Perfil aberto na seção `secao` (deep link `monitorcidadao://perfil/{id}/dinheiro`). O dedupe do push
+    /// (D-10) compara a rota inteira, seção inclusive.
+    case perfil(Pessoa.ID, secao: PerfilSecao = .posts)
     case post(Post.ID)
     case tema(Tema.ID)
     case veiculos

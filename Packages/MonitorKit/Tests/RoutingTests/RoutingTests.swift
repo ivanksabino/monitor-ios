@@ -33,6 +33,16 @@ struct RouterTests {
         #expect(router.path == [.perfil("cam-1001"), .post("post-1"), .perfil("cam-1001")])
     }
 
+    @Test("push compara a rota inteira: o mesmo Perfil em outra seção empilha")
+    func pushComSecao() {
+        let router = Router()
+        router.push(.perfil("cam-1001"))
+        router.push(.perfil("cam-1001", secao: .posts))
+        #expect(router.path == [.perfil("cam-1001")])
+        router.push(.perfil("cam-1001", secao: .dinheiro))
+        #expect(router.path == [.perfil("cam-1001"), .perfil("cam-1001", secao: .dinheiro)])
+    }
+
     @Test("reset troca a pilha inteira (deep link)")
     func reset() {
         let router = Router(path: [.perfil("cam-1001"), .post("post-1")])
@@ -68,6 +78,21 @@ struct DeepLinkTests {
         #expect(link.stack == [.perfil(Pessoa.ID("cam-1001"))])
     }
 
+    @Test("monitorcidadao://perfil/{id}/dinheiro abre o Perfil já na seção Dinheiro")
+    func perfilDinheiro() throws {
+        let link = try #require(DeepLink(url: URL(string: "monitorcidadao://perfil/sen-2001/dinheiro")!))
+        #expect(link.tab == .inicio)
+        #expect(link.stack == [.perfil("sen-2001", secao: .dinheiro)])
+        #expect(link.stack != [.perfil("sen-2001")])   // a rota inteira conta (dedupe D-10)
+    }
+
+    @Test("Seção desconhecida no deep link abre o Perfil em Posts")
+    func perfilSecaoDesconhecida() throws {
+        let link = try #require(DeepLink(url: URL(string: "monitorcidadao://perfil/cam-1001/xyz")!))
+        #expect(link.stack == [.perfil("cam-1001", secao: .posts)])
+        #expect(link.stack == [.perfil("cam-1001")])
+    }
+
     @Test("monitorcidadao://post/{id} abre o Post")
     func post() throws {
         let link = try #require(DeepLink(url: URL(string: "monitorcidadao://post/post-cam-1001-02")!))
@@ -75,7 +100,7 @@ struct DeepLinkTests {
     }
 
     @Test("Links inválidos são ignorados", arguments: [
-        "https://perfil/cam-1001", "monitorcidadao://perfil", "monitorcidadao://perfil/a/b",
+        "https://perfil/cam-1001", "monitorcidadao://perfil", "monitorcidadao://perfil/a/b/c", "monitorcidadao://post/a/b",
         "monitorcidadao://desconhecido/1", "monitorcidadao:///cam-1001",
     ])
     func invalidos(url: String) {
