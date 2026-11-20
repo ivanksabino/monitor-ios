@@ -1,0 +1,12 @@
+{
+  "host": "api.monitorcidadao.test",
+  "senha_p12": "teste-monitor",
+  "verificar_em_epoch": 1795144220,
+  "spki_sha256": {
+    "ca": "byzoqqewSOGMI9YERdLECPoZDOku/iu5/jZVKs9DBDc=",
+    "servidor-rsa": "UlHpn+0uMvN56XWKknH1gHU54aM90eCBBK4UQexcbkU=",
+    "servidor-ec": "JzMTdlk5cO+1ghk8j3amu+mM0zCrXhvejJVcBLQ/gPM=",
+    "intermediaria-cliente": "ltLlyjpIUvBeo3g+OxDJC4kWC0kHsQ0IeBEs4cIX9Ds=",
+    "cliente": "hwNBpp9HfHNCXgU/VwwcBEx+lkJc+ydMfh7+Y/ufvCY="
+  }
+}

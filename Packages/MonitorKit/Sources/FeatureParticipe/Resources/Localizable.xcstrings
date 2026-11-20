@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "participe.titulo" : {
+      "comment" : "Título (h1) da aba Participe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participe"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "explorar.titulo" : {
+      "comment" : "Título (h1) da aba Explorar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explorar"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

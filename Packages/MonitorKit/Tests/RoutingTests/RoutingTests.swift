@@ -1,0 +1,119 @@
+import Domain
+import Foundation
+import Routing
+import Testing
+
+@MainActor
+@Suite("Router por aba")
+struct RouterTests {
+    @Test("push, pop e popToRoot mexem só na pilha da aba")
+    func pilha() {
+        let router = Router()
+        router.push(.perfil("cam-1001"))
+        router.push(.post("post-1"))
+        #expect(router.path == [.perfil("cam-1001"), .post("post-1")])
+
+        router.pop()
+        #expect(router.path == [.perfil("cam-1001")])
+
+        router.popToRoot()
+        #expect(router.path.isEmpty)
+        router.pop()                       // pop na raiz não quebra
+        #expect(router.path.isEmpty)
+    }
+
+    @Test("Sheet apresenta e fecha")
+    func sheet() {
+        let router = Router()
+        router.present(.alertas("cam-1001"))
+        #expect(router.sheet == .alertas("cam-1001"))
+        #expect(router.sheet?.id == "alertas/cam-1001")
+        router.dismissSheet()
+        #expect(router.sheet == nil)
+    }
+
+    @Test("Routers de abas diferentes são independentes")
+    func independentes() {
+        let inicio = Router()
+        let explorar = Router()
+        inicio.push(.perfil("cam-1001"))
+        #expect(explorar.path.isEmpty)
+    }
+}
+
+@Suite("Deep link")
+struct DeepLinkTests {
+    @Test("monitorcidadao://perfil/{id} abre o Perfil na aba Início")
+    func perfil() throws {
+        let link = try #require(DeepLink(url: URL(string: "monitorcidadao://perfil/cam-1001")!))
+        #expect(link.tab == .inicio)
+        #expect(link.stack == [.perfil(Pessoa.ID("cam-1001"))])
+    }
+
+    @Test("monitorcidadao://post/{id} abre o Post")
+    func post() throws {
+        let link = try #require(DeepLink(url: URL(string: "monitorcidadao://post/post-cam-1001-02")!))
+        #expect(link.stack == [.post("post-cam-1001-02")])
+    }
+
+    @Test("Links inválidos são ignorados", arguments: [
+        "https://perfil/cam-1001", "monitorcidadao://perfil", "monitorcidadao://perfil/a/b",
+        "monitorcidadao://desconhecido/1", "monitorcidadao:///cam-1001",
+    ])
+    func invalidos(url: String) {
+        #expect(DeepLink(url: URL(string: url)!) == nil)
+    }
+
+    @Test("Identificadores de teste das abas")
+    func testIDs() {
+        #expect(AppTab.allCases.map(\.testID) == ["tab_inicio", "tab_explorar", "tab_entenda", "tab_participe", "tab_voce"])
+    }
+}
+
+@MainActor
+@Suite("Navegação da casca (abas + deep link)")
+struct AppNavigationTests {
+    @Test("Um Router por aba; começa na aba Início")
+    func routersPorAba() {
+        let navigation = AppNavigation()
+        #expect(navigation.selectedTab == .inicio)
+        #expect(Set(navigation.routers.keys) == Set(AppTab.allCases))
+        #expect(navigation.router(for: .inicio) !== navigation.router(for: .explorar))
+    }
+
+    @Test("Deep link de perfil abre o Perfil na aba Início, sem mexer nas outras abas")
+    func deepLinkPerfil() throws {
+        let navigation = AppNavigation(selectedTab: .entenda)
+        navigation.router(for: .entenda).push(.tema("t-1"))
+        navigation.router(for: .inicio).push(.perfil("cam-1002"))
+        navigation.router(for: .inicio).present(.alertas("cam-1002"))
+
+        #expect(navigation.open(url: try #require(URL(string: "monitorcidadao://perfil/cam-1001"))))
+        #expect(navigation.selectedTab == .inicio)
+        #expect(navigation.router(for: .inicio).path == [.perfil("cam-1001")])
+        #expect(navigation.router(for: .inicio).sheet == nil)
+        #expect(navigation.router(for: .entenda).path == [.tema("t-1")])
+    }
+
+    @Test("URL que não é do app não muda nada")
+    func urlInvalida() throws {
+        let navigation = AppNavigation(selectedTab: .voce)
+        #expect(!navigation.open(url: try #require(URL(string: "https://monitorcidadao.invalid/perfil/cam-1001"))))
+        #expect(!navigation.open(url: try #require(URL(string: "monitorcidadao://perfil"))))
+        #expect(navigation.selectedTab == .voce)
+        #expect(navigation.router(for: .inicio).path.isEmpty)
+    }
+
+    @Test("Trocar de aba não mexe na pilha de nenhuma aba")
+    func trocarDeAba() {
+        let navigation = AppNavigation()
+        navigation.router(for: .inicio).push(.perfil("cam-1001"))
+        navigation.select(.explorar)
+        #expect(navigation.selectedTab == .explorar)
+        #expect(navigation.router(for: .inicio).path == [.perfil("cam-1001")])
+
+        navigation.select(.inicio)
+        #expect(navigation.selectedTab == .inicio)
+        #expect(navigation.router(for: .inicio).path == [.perfil("cam-1001")])
+    }
+}

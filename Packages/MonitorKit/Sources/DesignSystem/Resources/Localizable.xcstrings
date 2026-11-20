@@ -1,0 +1,1146 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "acao.tentar_de_novo" : {
+      "comment" : "Botão de nova tentativa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
+    "cargo.deputada_federal" : {
+      "comment" : "Cargo (contrato: deputada_federal)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputada federal"
+          }
+        }
+      }
+    },
+    "cargo.deputado_federal" : {
+      "comment" : "Cargo (contrato: deputado_federal)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputado federal"
+          }
+        }
+      }
+    },
+    "cargo.senador" : {
+      "comment" : "Cargo (contrato: senador)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senador"
+          }
+        }
+      }
+    },
+    "cargo.senadora" : {
+      "comment" : "Cargo (contrato: senadora)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senadora"
+          }
+        }
+      }
+    },
+    "dinheiro.compacto.bilhao %@" : {
+      "comment" : "Valor em bilhões, visual. Ex.: R$ 1,2 bi",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "R$ %@ bi"
+          }
+        }
+      }
+    },
+    "dinheiro.compacto.mil %@" : {
+      "comment" : "Valor em milhares, visual. Ex.: R$ 112 mil",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "R$ %@ mil"
+          }
+        }
+      }
+    },
+    "dinheiro.compacto.milhao %@" : {
+      "comment" : "Valor em milhões, visual. Ex.: R$ 8,4 mi",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "R$ %@ mi"
+          }
+        }
+      }
+    },
+    "dinheiro.compacto.unidade %@" : {
+      "comment" : "Valor em reais, visual. Ex.: R$ 950",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "R$ %@"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.bilhao.um %@" : {
+      "comment" : "Leitor de tela, valor menor que 2",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bilhão de reais"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.bilhao.varios %@" : {
+      "comment" : "Leitor de tela",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bilhões de reais"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.centavos %lld" : {
+      "comment" : "Leitor de tela: valor menor que 1 real",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld centavo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld centavos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.mil %@" : {
+      "comment" : "Leitor de tela: 112 mil reais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mil reais"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.milhao.um %@" : {
+      "comment" : "Leitor de tela, valor menor que 2: 1,2 milhão de reais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ milhão de reais"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.milhao.varios %@" : {
+      "comment" : "Leitor de tela: 8,4 milhões de reais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ milhões de reais"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.negativo %@" : {
+      "comment" : "Leitor de tela: valor negativo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "menos %@"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.real.um %@" : {
+      "comment" : "Leitor de tela: 1 real",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ real"
+          }
+        }
+      }
+    },
+    "dinheiro.extenso.real.varios %@" : {
+      "comment" : "Leitor de tela: 950 reais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ reais"
+          }
+        }
+      }
+    },
+    "dinheiro.negativo %@" : {
+      "comment" : "Valor negativo, visual",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "-%@"
+          }
+        }
+      }
+    },
+    "em_construcao.mensagem" : {
+      "comment" : "Texto das telas que ainda não existem",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em construção"
+          }
+        }
+      }
+    },
+    "lista.posts.carregando" : {
+      "comment" : "Rodapé da lista: próxima página a caminho",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando mais posts"
+          }
+        }
+      }
+    },
+    "lista.posts.erro" : {
+      "comment" : "Rodapé da lista: erro de página",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar mais posts."
+          }
+        }
+      }
+    },
+    "lista.posts.fim" : {
+      "comment" : "Rodapé da lista: fim",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você viu todos os posts"
+          }
+        }
+      }
+    },
+    "lista.separador" : {
+      "comment" : "Separador entre itens lidos em sequência (pausa na fala)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        }
+      }
+    },
+    "parlamentar.label %@ %@" : {
+      "comment" : "Nome acessível de uma linha de parlamentar. Ex.: Ana Ribeiro, Deputada federal, PEX, Paraíba",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "parlamentar.subtitulo %@ %@ %@" : {
+      "comment" : "Subtítulo visível: cargo · partido · estado. Ex.: Deputada federal · PEX · Paraíba",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "parlamentar.subtitulo.label %@ %@ %@" : {
+      "comment" : "Subtítulo falado (vírgula = pausa). Ex.: Deputada federal, PEX, Paraíba",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "post.explicacao.label %@" : {
+      "comment" : "Nome acessível do link, com o título do post",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver explicação: %@"
+          }
+        }
+      }
+    },
+    "post.explicacao.titulo" : {
+      "comment" : "Link do post (visível)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver explicação"
+          }
+        }
+      }
+    },
+    "post.fonte.label %@" : {
+      "comment" : "Bloco fonte",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonte: %@"
+          }
+        }
+      }
+    },
+    "post.placar.abstencao %lld" : {
+      "comment" : "Bloco placar, leitor de tela",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld abstenção"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld abstenções"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "post.placar.abstencao.titulo" : {
+      "comment" : "Bloco placar, legenda visível (o número vem formatado ao lado); 0 ou mais de 1",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "abstenções"
+          }
+        }
+      }
+    },
+    "post.placar.abstencao.titulo.um" : {
+      "comment" : "Bloco placar, legenda visível (o número vem formatado ao lado); singular, para exatamente 1",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "abstenção"
+          }
+        }
+      }
+    },
+    "post.placar.label %@" : {
+      "comment" : "Bloco placar, leitor de tela",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placar da votação: %@"
+          }
+        }
+      }
+    },
+    "post.placar.nao %lld" : {
+      "comment" : "Bloco placar, leitor de tela",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld não"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld não"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "post.placar.nao.titulo" : {
+      "comment" : "Bloco placar, legenda visível (o número vem formatado ao lado)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "não"
+          }
+        }
+      }
+    },
+    "post.placar.sim %lld" : {
+      "comment" : "Bloco placar, leitor de tela",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld voto sim"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld votos sim"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "post.placar.sim.titulo" : {
+      "comment" : "Bloco placar, legenda visível (o número vem formatado ao lado)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sim"
+          }
+        }
+      }
+    },
+    "post.tipo.apresentou" : {
+      "comment" : "Chip do tipo de post",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apresentou projeto"
+          }
+        }
+      }
+    },
+    "post.tipo.discursou" : {
+      "comment" : "Chip do tipo de post",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discursou"
+          }
+        }
+      }
+    },
+    "post.tipo.gastou" : {
+      "comment" : "Chip do tipo de post",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gastou"
+          }
+        }
+      }
+    },
+    "post.tipo.votou" : {
+      "comment" : "Chip do tipo de post",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votou"
+          }
+        }
+      }
+    },
+    "post.titulo.label %@ %@ %@" : {
+      "comment" : "Nome do título do post: tipo, data longa. título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. %3$@"
+          }
+        }
+      }
+    },
+    "post.titulo.label.generico %@ %@" : {
+      "comment" : "Nome do título do post de tipo desconhecido: data longa. título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@"
+          }
+        }
+      }
+    },
+    "post.valor.label %@ %@" : {
+      "comment" : "Bloco valor em destaque: valor por extenso + rótulo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ %1$@"
+          }
+        }
+      }
+    },
+    "presenca.falta.sessao %lld" : {
+      "comment" : "Sessão em que faltou, ordinal feminino. Ex.: na 6ª",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na %lldª"
+          }
+        }
+      }
+    },
+    "presenca.resumo.composto %@ %@" : {
+      "comment" : "Junta as duas partes do resumo de presença",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@; %2$@"
+          }
+        }
+      }
+    },
+    "presenca.resumo.faltou.contagem %lld" : {
+      "comment" : "Muitas faltas: diz quantas, não quais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "faltou em %lld sessão"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "faltou em %lld sessões"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "presenca.resumo.faltou.lista %@" : {
+      "comment" : "Ex.: faltou na 6ª e na 15ª",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "faltou %@"
+          }
+        }
+      }
+    },
+    "presenca.resumo.nenhuma %lld" : {
+      "comment" : "Resumo da grade sem presenças",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Faltou na última sessão"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Faltou em todas as últimas %lld sessões"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "presenca.resumo.parcial %lld %lld" : {
+      "comment" : "Resumo da grade de presença (primeira parte)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presente em %1$lld das últimas %2$lld sessões"
+          }
+        }
+      }
+    },
+    "presenca.resumo.todas %lld" : {
+      "comment" : "Resumo da grade sem faltas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Presente na última sessão"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Presente em todas as últimas %lld sessões"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "presenca.resumo.vazio" : {
+      "comment" : "Grade de presença sem sessões",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma sessão registrada"
+          }
+        }
+      }
+    },
+    "seguir.estado.ativo" : {
+      "comment" : "Estado falado do botão Seguir ligado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seguindo"
+          }
+        }
+      }
+    },
+    "seguir.estado.inativo" : {
+      "comment" : "Estado falado do botão Seguir desligado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "não seguindo"
+          }
+        }
+      }
+    },
+    "seguir.label %@" : {
+      "comment" : "Nome acessível fixo do botão Seguir. Ex.: Seguir Ana Ribeiro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir %@"
+          }
+        }
+      }
+    },
+    "seguir.reversao.deixar_de_seguir %@" : {
+      "comment" : "Anúncio quando Deixar de seguir é recusado pelo servidor (toque no Perfil ou reenvio da fila)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível deixar de seguir %@. Tente de novo."
+          }
+        }
+      }
+    },
+    "seguir.reversao.seguir %@" : {
+      "comment" : "Anúncio quando Seguir é recusado pelo servidor (toque no Perfil ou reenvio da fila). Ex.: Não foi possível seguir Ana Ribeiro. Tente de novo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível seguir %@. Tente de novo."
+          }
+        }
+      }
+    },
+    "seguir.titulo" : {
+      "comment" : "Botão Seguir, desligado (visível)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir"
+          }
+        }
+      }
+    },
+    "seguir.titulo.ativo" : {
+      "comment" : "Botão Seguir, ligado (visível)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguindo"
+          }
+        }
+      }
+    },
+    "stat.label %@ %@" : {
+      "comment" : "Nome acessível padrão de um card de número: valor + legenda",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "uf.ac" : {
+      "comment" : "Nome da unidade da federação AC",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acre"
+          }
+        }
+      }
+    },
+    "uf.al" : {
+      "comment" : "Nome da unidade da federação AL",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alagoas"
+          }
+        }
+      }
+    },
+    "uf.am" : {
+      "comment" : "Nome da unidade da federação AM",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amazonas"
+          }
+        }
+      }
+    },
+    "uf.ap" : {
+      "comment" : "Nome da unidade da federação AP",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amapá"
+          }
+        }
+      }
+    },
+    "uf.ba" : {
+      "comment" : "Nome da unidade da federação BA",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahia"
+          }
+        }
+      }
+    },
+    "uf.ce" : {
+      "comment" : "Nome da unidade da federação CE",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceará"
+          }
+        }
+      }
+    },
+    "uf.df" : {
+      "comment" : "Nome da unidade da federação DF",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distrito Federal"
+          }
+        }
+      }
+    },
+    "uf.es" : {
+      "comment" : "Nome da unidade da federação ES",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espírito Santo"
+          }
+        }
+      }
+    },
+    "uf.go" : {
+      "comment" : "Nome da unidade da federação GO",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goiás"
+          }
+        }
+      }
+    },
+    "uf.ma" : {
+      "comment" : "Nome da unidade da federação MA",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maranhão"
+          }
+        }
+      }
+    },
+    "uf.mg" : {
+      "comment" : "Nome da unidade da federação MG",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minas Gerais"
+          }
+        }
+      }
+    },
+    "uf.ms" : {
+      "comment" : "Nome da unidade da federação MS",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mato Grosso do Sul"
+          }
+        }
+      }
+    },
+    "uf.mt" : {
+      "comment" : "Nome da unidade da federação MT",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mato Grosso"
+          }
+        }
+      }
+    },
+    "uf.pa" : {
+      "comment" : "Nome da unidade da federação PA",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pará"
+          }
+        }
+      }
+    },
+    "uf.pb" : {
+      "comment" : "Nome da unidade da federação PB",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paraíba"
+          }
+        }
+      }
+    },
+    "uf.pe" : {
+      "comment" : "Nome da unidade da federação PE",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pernambuco"
+          }
+        }
+      }
+    },
+    "uf.pi" : {
+      "comment" : "Nome da unidade da federação PI",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piauí"
+          }
+        }
+      }
+    },
+    "uf.pr" : {
+      "comment" : "Nome da unidade da federação PR",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paraná"
+          }
+        }
+      }
+    },
+    "uf.rj" : {
+      "comment" : "Nome da unidade da federação RJ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rio de Janeiro"
+          }
+        }
+      }
+    },
+    "uf.rn" : {
+      "comment" : "Nome da unidade da federação RN",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rio Grande do Norte"
+          }
+        }
+      }
+    },
+    "uf.ro" : {
+      "comment" : "Nome da unidade da federação RO",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rondônia"
+          }
+        }
+      }
+    },
+    "uf.rr" : {
+      "comment" : "Nome da unidade da federação RR",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roraima"
+          }
+        }
+      }
+    },
+    "uf.rs" : {
+      "comment" : "Nome da unidade da federação RS",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rio Grande do Sul"
+          }
+        }
+      }
+    },
+    "uf.sc" : {
+      "comment" : "Nome da unidade da federação SC",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Santa Catarina"
+          }
+        }
+      }
+    },
+    "uf.se" : {
+      "comment" : "Nome da unidade da federação SE",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sergipe"
+          }
+        }
+      }
+    },
+    "uf.sp" : {
+      "comment" : "Nome da unidade da federação SP",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "São Paulo"
+          }
+        }
+      }
+    },
+    "uf.to" : {
+      "comment" : "Nome da unidade da federação TO",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocantins"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

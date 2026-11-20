@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "aba.entenda" : {
+      "comment" : "Rótulo da aba Entenda na barra de abas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entenda"
+          }
+        }
+      }
+    },
+    "aba.explorar" : {
+      "comment" : "Rótulo da aba Explorar na barra de abas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explorar"
+          }
+        }
+      }
+    },
+    "aba.inicio" : {
+      "comment" : "Rótulo da aba Início na barra de abas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Início"
+          }
+        }
+      }
+    },
+    "aba.participe" : {
+      "comment" : "Rótulo da aba Participe na barra de abas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participe"
+          }
+        }
+      }
+    },
+    "aba.voce" : {
+      "comment" : "Rótulo da aba Você na barra de abas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você"
+          }
+        }
+      }
+    },
+    "tela.em_breve" : {
+      "comment" : "Título (h1) de destino que ainda não existe (tema, veículos, filtro)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

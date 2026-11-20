@@ -1,0 +1,23 @@
+# Projeto gerado pelo XcodeGen (rode `xcodegen generate`), inteiro fora do git.
+# As versões dos pacotes NÃO se perdem: o Package.resolved versionado é Packages/MonitorKit/Package.resolved,
+# e o `xcodegen generate` o copia para dentro do .xcodeproj (scripts/sincronizar-package-resolved.sh),
+# que é o arquivo que o build do app usa.
+/MonitorCidadao.xcodeproj/
+/*.xcworkspace/
+
+# Xcode / SwiftPM
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+.build/
+.swiftpm/
+*.xcresult
+
+# macOS
+.DS_Store
+
+# Segredos locais (nunca versionar)
+*.mobileprovision
+*.p8
+*.env

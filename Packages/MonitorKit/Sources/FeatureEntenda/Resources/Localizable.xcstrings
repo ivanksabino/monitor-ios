@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "entenda.titulo" : {
+      "comment" : "Título (h1) da aba Entenda",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entenda"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

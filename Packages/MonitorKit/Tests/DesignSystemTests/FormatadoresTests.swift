@@ -1,0 +1,129 @@
+@testable import DesignSystem
+import Foundation
+import Testing
+
+/// Espaço não separável usado entre "R$" e o número (não quebra linha no meio do valor).
+private let nbsp = "\u{00A0}"
+
+@Suite("Formatadores pt-BR: datas, dinheiro e presença")
+struct FormatadoresTests {
+    // MARK: - Datas
+
+    @Test("Data longa para o leitor e curta para o card, no fuso de Brasília")
+    func datas() throws {
+        let data = try Date("2027-03-08T10:00:00-03:00", strategy: .iso8601)
+        #expect(FormatoData.longa(data) == "8 de março de 2027")
+        #expect(FormatoData.curta(data) == "08/03")
+    }
+
+    @Test("O fuso decide o dia: 23h30 em Brasília ainda é dia 8")
+    func fusoDecideODia() throws {
+        let data = try Date("2027-03-09T02:30:00Z", strategy: .iso8601)
+        #expect(FormatoData.longa(data) == "8 de março de 2027")
+        #expect(FormatoData.longa(data, timeZone: .gmt) == "9 de março de 2027")
+    }
+
+    // MARK: - Dinheiro por extenso (leitor de tela)
+
+    @Test("Por extenso, como pede o contrato", arguments: [
+        (11_234_018, "112 mil reais"),
+        (840_000_000, "8,4 milhões de reais"),
+        (310_000_000, "3,1 milhões de reais"),
+        (100_000_000, "1 milhão de reais"),
+        (124_000_000, "1,2 milhão de reais"),
+        (199_000_000, "2 milhões de reais"),
+        (95_000, "950 reais"),
+        (100, "1 real"),
+        (0, "0 reais"),
+        (1, "1 centavo"),
+        (50, "50 centavos"),
+        (482_000, "4,8 mil reais"),
+        (250_000_000_000, "2,5 bilhões de reais"),
+        (150_000_000_000, "1,5 bilhão de reais"),
+    ])
+    func porExtenso(centavos: Int, esperado: String) {
+        #expect(FormatoDinheiro.porExtenso(centavos: centavos) == esperado)
+    }
+
+    @Test("Arredondar até 1000 sobe de escala (nunca \"1.000 mil\")")
+    func promoveEscala() {
+        #expect(FormatoDinheiro.porExtenso(centavos: 99_999_000) == "1 milhão de reais")
+        #expect(FormatoDinheiro.porExtenso(centavos: 99_970) == "1 mil reais")
+        #expect(FormatoDinheiro.compacto(centavos: 99_999_000) == "R$\(nbsp)1 mi")
+    }
+
+    @Test("Negativo por extenso")
+    func negativoPorExtenso() {
+        #expect(FormatoDinheiro.porExtenso(centavos: -840_000_000) == "menos 8,4 milhões de reais")
+    }
+
+    // MARK: - Dinheiro visual
+
+    @Test("Compacto visual", arguments: [
+        (11_234_018, "R$\(nbsp)112 mil"),
+        (840_000_000, "R$\(nbsp)8,4 mi"),
+        (310_000_000, "R$\(nbsp)3,1 mi"),
+        (95_000, "R$\(nbsp)950"),
+        (250_000_000_000, "R$\(nbsp)2,5 bi"),
+        (-482_000, "-R$\(nbsp)4,8 mil"),
+    ])
+    func compacto(centavos: Int, esperado: String) {
+        #expect(FormatoDinheiro.compacto(centavos: centavos) == esperado)
+    }
+
+    @Test("Completo com centavos e separador de milhar")
+    func completo() {
+        #expect(FormatoDinheiro.completo(centavos: 11_234_018) == "R$\(nbsp)112.340,18")
+        #expect(FormatoDinheiro.completo(centavos: 124_000_000) == "R$\(nbsp)1.240.000,00")
+    }
+
+    // MARK: - Destaque do post (BUG-008)
+
+    @Test("Destaque: inteiro abaixo de R$ 100 mil, compacto a partir daí", arguments: [
+        (1_290_000, "R$\(nbsp)12.900", "12.900 reais"),
+        (3_842_000, "R$\(nbsp)38.420", "38.420 reais"),
+        (9_999_900, "R$\(nbsp)99.999", "99.999 reais"),
+        (1_290_050, "R$\(nbsp)12.900,50", "12.900,50 reais"),
+        (95_000, "R$\(nbsp)950", "950 reais"),
+        (100, "R$\(nbsp)1", "1 real"),
+        (10_000_000, "R$\(nbsp)100 mil", "100 mil reais"),
+        (11_234_018, "R$\(nbsp)112 mil", "112 mil reais"),
+        (840_000_000, "R$\(nbsp)8,4 mi", "8,4 milhões de reais"),
+        (-1_290_000, "-R$\(nbsp)12.900", "menos 12.900 reais"),
+    ])
+    func destaque(centavos: Int, visual: String, falado: String) {
+        #expect(FormatoDinheiro.destaque(centavos: centavos) == visual)
+        #expect(FormatoDinheiro.destaquePorExtenso(centavos: centavos) == falado)
+    }
+
+    @Test("Stat cards seguem compactos (o destaque não muda o compacto)")
+    func compactoInalterado() {
+        #expect(FormatoDinheiro.compacto(centavos: 1_290_000) == "R$\(nbsp)13 mil")
+    }
+
+    // MARK: - Presença
+
+    @Test("Resumo de presença do contrato: 18 de 20, faltas na 6ª e na 15ª")
+    func resumoDoContrato() {
+        let presencas = (1...20).map { $0 != 6 && $0 != 15 }
+        #expect(FormatoPresenca.resumo(presencas) == "Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª")
+        #expect(FormatoPresenca.fracao(presencas) == "18/20")
+    }
+
+    @Test("Uma, três e muitas faltas")
+    func variasFaltas() {
+        #expect(FormatoPresenca.resumo([true, false, true]) == "Presente em 2 das últimas 3 sessões; faltou na 2ª")
+        #expect(FormatoPresenca.resumo([false, true, false, true, false])
+            == "Presente em 2 das últimas 5 sessões; faltou na 1ª, na 3ª e na 5ª")
+        let muitas = (1...20).map { $0 % 3 == 0 }   // presente em 6, faltou em 14
+        #expect(FormatoPresenca.resumo(muitas) == "Presente em 6 das últimas 20 sessões; faltou em 14 sessões")
+    }
+
+    @Test("Sem faltas, sem presenças e sem sessões (plural correto)")
+    func extremos() {
+        #expect(FormatoPresenca.resumo(Array(repeating: true, count: 20)) == "Presente em todas as últimas 20 sessões")
+        #expect(FormatoPresenca.resumo([true]) == "Presente na última sessão")
+        #expect(FormatoPresenca.resumo(Array(repeating: false, count: 4)) == "Faltou em todas as últimas 4 sessões")
+        #expect(FormatoPresenca.resumo([]) == "Nenhuma sessão registrada")
+    }
+}

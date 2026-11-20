@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "inicio.carregando" : {
+      "comment" : "Nome acessível do esqueleto da lista de seguidos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando quem você segue"
+          }
+        }
+      }
+    },
+    "inicio.erro.generico" : {
+      "comment" : "Início: importação de quem você segue falhou e não há ninguém salvo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar quem você segue."
+          }
+        }
+      }
+    },
+    "inicio.erro.sem_conexao" : {
+      "comment" : "Início: importação de quem você segue falhou sem conexão e não há ninguém salvo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conexão com a internet. Não foi possível carregar quem você segue."
+          }
+        }
+      }
+    },
+    "inicio.tentar_de_novo" : {
+      "comment" : "Botão da tela de erro do Início: refaz a importação de quem você segue",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
+    "inicio.titulo" : {
+      "comment" : "Título (h1) da aba Início",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem você segue"
+          }
+        }
+      }
+    },
+    "inicio.vazio" : {
+      "comment" : "Lista de seguidos vazia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você ainda não segue ninguém. Quando seguir um parlamentar, ele aparece aqui."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

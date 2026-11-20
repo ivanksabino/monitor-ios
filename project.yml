@@ -1,0 +1,131 @@
+# Gera MonitorCidadao.xcodeproj (não versionado). Rode `xcodegen generate` na raiz do repo.
+name: MonitorCidadao
+
+options:
+  bundleIdPrefix: dev.monitorcidadao
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: pt-BR
+  createIntermediateGroups: true
+  groupSortPosition: top
+  # Fixa as versões do build do app no Package.resolved versionado do pacote (ver scripts/).
+  postGenCommand: scripts/sincronizar-package-resolved.sh
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+packages:
+  MonitorKit:
+    path: Packages/MonitorKit
+
+targets:
+  MonitorCidadao:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Monitor Cidadão
+        CFBundleDevelopmentRegion: pt-BR
+        CFBundleLocalizations: [pt-BR]
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # WCAG 2.1 SC 1.3.4 (Orientation): nunca travar em retrato. As telas se adaptam por size class e Dynamic Type.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.monitorcidadao.app
+            CFBundleURLSchemes: [monitorcidadao]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.monitorcidadao.app
+        PRODUCT_NAME: MonitorCidadao
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: MonitorKit
+        product: MonitorKit
+    preBuildScripts:
+      - name: Verificar regras de dependência
+        script: "\"${SRCROOT}/scripts/verificar-dependencias.py\""
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+    postBuildScripts:
+      - name: Garantir pacote estático (sem Network.framework próprio)
+        script: |
+          if [ -e "${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Network.framework" ]; then
+            echo "error: Network.framework do MonitorKit embutido no app: ele encobre o Network.framework do sistema. Mantenha os produtos do pacote estáticos."
+            exit 1
+          fi
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+      - name: Copiar fixtures (só Debug)
+        script: "\"${SRCROOT}/scripts/copiar-fixtures.sh\""
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+
+  MonitorCidadaoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: App/Tests
+    # Sem produtos do pacote aqui: os símbolos vêm do app hospedeiro (BUNDLE_LOADER).
+    # Linkar um produto também no teste faz o Xcode promover os targets a frameworks dinâmicos.
+    dependencies:
+      - target: MonitorCidadao
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.monitorcidadao.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MonitorCidadao.app/MonitorCidadao"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  MonitorCidadao:
+    build:
+      targets:
+        MonitorCidadao: all
+        MonitorCidadaoTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - MonitorCidadaoTests
+        - package: MonitorKit/NetworkTests
+        - package: MonitorKit/APIClientTests
+        - package: MonitorKit/StorageTests
+        - package: MonitorKit/DatabaseTests
+        - package: MonitorKit/AnalyticsTests
+        - package: MonitorKit/FeatureFlagsTests
+        - package: MonitorKit/RoutingTests
+        - package: MonitorKit/DomainTests
+        - package: MonitorKit/DataTests
+        - package: MonitorKit/ImageLoaderTests
+        - package: MonitorKit/DesignSystemTests
+        - package: MonitorKit/FeaturePerfilTests
+        - package: MonitorKit/FeatureFeedTests
+    archive:
+      config: Release

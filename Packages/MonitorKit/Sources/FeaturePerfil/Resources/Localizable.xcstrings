@@ -1,0 +1,762 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "alertas.descricao" : {
+      "comment" : "Texto da sheet de alertas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logo você vai poder receber um aviso quando houver novidade sobre esta pessoa."
+          }
+        }
+      }
+    },
+    "alertas.fechar" : {
+      "comment" : "Botão que fecha a sheet de alertas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "alertas.titulo" : {
+      "comment" : "Título (h1) da sheet de alertas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertas — em breve"
+          }
+        }
+      }
+    },
+    "compartilhar.descricao" : {
+      "comment" : "Texto da sheet de compartilhar perfil",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envie o link deste perfil para quem você quiser."
+          }
+        }
+      }
+    },
+    "compartilhar.enviar" : {
+      "comment" : "Botão que abre o compartilhamento do sistema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar link"
+          }
+        }
+      }
+    },
+    "compartilhar.fechar" : {
+      "comment" : "Botão que fecha a sheet de compartilhar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "compartilhar.titulo" : {
+      "comment" : "Título (h1) da sheet de compartilhar perfil",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar perfil"
+          }
+        }
+      }
+    },
+    "perfil.alertas" : {
+      "comment" : "Botão que abre os alertas da pessoa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertas"
+          }
+        }
+      }
+    },
+    "perfil.carregando" : {
+      "comment" : "Nome acessível do esqueleto de carregamento",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando perfil"
+          }
+        }
+      }
+    },
+    "perfil.chip.em_exercicio" : {
+      "comment" : "Chip de status do mandato",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em exercício"
+          }
+        }
+      }
+    },
+    "perfil.chip.fora_de_exercicio" : {
+      "comment" : "Chip de status do mandato",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fora de exercício"
+          }
+        }
+      }
+    },
+    "perfil.chip.mandato %@ %@" : {
+      "comment" : "Chip com os anos do mandato. Ex.: Mandato 2027–2031",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mandato %1$@–%2$@"
+          }
+        }
+      }
+    },
+    "perfil.chip.numero_mandato %lld" : {
+      "comment" : "Chip com o número do mandato. Ex.: 1º mandato",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldº mandato"
+          }
+        }
+      }
+    },
+    "perfil.compartilhar.label %@" : {
+      "comment" : "Nome acessível do botão Compartilhar. Ex.: Compartilhar perfil de Ana Ribeiro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar perfil de %@"
+          }
+        }
+      }
+    },
+    "perfil.compartilhar.label.generico" : {
+      "comment" : "Nome do botão Compartilhar antes do perfil carregar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar perfil"
+          }
+        }
+      }
+    },
+    "perfil.dados_salvos" : {
+      "comment" : "Aviso quando a rede falhou e a tela mostra o cache",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrando dados salvos"
+          }
+        }
+      }
+    },
+    "perfil.erro.generico" : {
+      "comment" : "Erro sem cache: outros",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o perfil."
+          }
+        }
+      }
+    },
+    "perfil.erro.muitas_requisicoes" : {
+      "comment" : "Erro sem cache: 429",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muitas tentativas seguidas. Espere um pouco e tente de novo."
+          }
+        }
+      }
+    },
+    "perfil.erro.nao_encontrado" : {
+      "comment" : "Erro sem cache: 404",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não encontramos este perfil."
+          }
+        }
+      }
+    },
+    "perfil.erro.sem_conexao" : {
+      "comment" : "Erro sem cache: sem conexão",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conexão com a internet. Confira a rede e tente de novo."
+          }
+        }
+      }
+    },
+    "perfil.erro.servidor" : {
+      "comment" : "Erro sem cache: 5xx",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O serviço está fora do ar agora. Tente de novo em instantes."
+          }
+        }
+      }
+    },
+    "perfil.numeros.cota.chave %@" : {
+      "comment" : "Chave técnica visual (mono) da cota. Ex.: cota_2027 (ano como texto, sem separador de milhar)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cota_%@"
+          }
+        }
+      }
+    },
+    "perfil.numeros.cota.label %@ %@" : {
+      "comment" : "Nome acessível da linha da cota. Ex.: Cota parlamentar em 2027: 112 mil reais (ano como texto, sem separador de milhar)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cota parlamentar em %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "perfil.numeros.emendas.chave" : {
+      "comment" : "Chave técnica visual (mono) das emendas pagas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "emendas_pagas"
+          }
+        }
+      }
+    },
+    "perfil.numeros.emendas.label %@ %@" : {
+      "comment" : "Nome acessível da linha de emendas. Ex.: Emendas pagas: 3,1 milhões de reais de 8,4 milhões de reais indicados",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emendas pagas: %1$@ de %2$@ indicados"
+          }
+        }
+      }
+    },
+    "perfil.numeros.emendas.valor %@ %@" : {
+      "comment" : "Valor visual: pagas / indicadas. Ex.: R$ 3,1 mi / R$ 8,4 mi",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "perfil.numeros.fontes %@" : {
+      "comment" : "Rodapé do card Em números. Ex.: fontes: câmara dos deputados · tse",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fontes: %@"
+          }
+        }
+      }
+    },
+    "perfil.numeros.fontes.label %@" : {
+      "comment" : "Rodapé de fontes do card Em números, falado. Ex.: Fontes: câmara dos deputados, tse, portal da transparência",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fontes: %@"
+          }
+        }
+      }
+    },
+    "perfil.numeros.fontes.separador" : {
+      "comment" : "Separador visual entre as fontes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · "
+          }
+        }
+      }
+    },
+    "perfil.numeros.fontes.separador.falado" : {
+      "comment" : "Separador falado entre as fontes (pausa na fala, sem ler o ponto médio)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        }
+      }
+    },
+    "perfil.numeros.partido.chave" : {
+      "comment" : "Chave técnica visual (mono) do alinhamento com o partido",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "votou_com_partido"
+          }
+        }
+      }
+    },
+    "perfil.numeros.partido.label %lld" : {
+      "comment" : "Nome acessível da linha de alinhamento com o partido",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votou com o partido em %lld%% das votações"
+          }
+        }
+      }
+    },
+    "perfil.numeros.patrimonio.chave %@" : {
+      "comment" : "Chave técnica visual (mono) do patrimônio. Ex.: patrimonio_tse_2026 (ano como texto, sem separador de milhar)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "patrimonio_tse_%@"
+          }
+        }
+      }
+    },
+    "perfil.numeros.patrimonio.label %@ %@" : {
+      "comment" : "Nome acessível da linha de patrimônio (ano como texto, sem separador de milhar)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patrimônio declarado ao TSE em %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "perfil.numeros.presenca.titulo %lld" : {
+      "comment" : "Overline da grade de presença (aparece em maiúsculas)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presença · últimas %lld sessões"
+          }
+        }
+      }
+    },
+    "perfil.numeros.titulo" : {
+      "comment" : "Título (h2) do segmento Em números",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Números do mandato"
+          }
+        }
+      }
+    },
+    "perfil.resumo.cota.label %@ %@" : {
+      "comment" : "Nome acessível do card da cota. Ex.: 112 mil reais da cota em 2027 (ano como texto, sem separador de milhar)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ da cota em %2$@"
+          }
+        }
+      }
+    },
+    "perfil.resumo.cota.legenda %@" : {
+      "comment" : "Legenda do card da cota. Ex.: da cota em 2027 (ano como texto, sem separador de milhar)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da cota em %@"
+          }
+        }
+      }
+    },
+    "perfil.resumo.emendas.label %@" : {
+      "comment" : "Nome acessível do card de emendas. Ex.: 8,4 milhões de reais em emendas indicadas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ em emendas indicadas"
+          }
+        }
+      }
+    },
+    "perfil.resumo.emendas.legenda" : {
+      "comment" : "Legenda do card de emendas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em emendas indicadas"
+          }
+        }
+      }
+    },
+    "perfil.resumo.presenca.label %lld" : {
+      "comment" : "Nome acessível do card de presença. Ex.: 92% de presença",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% de presença"
+          }
+        }
+      }
+    },
+    "perfil.resumo.presenca.legenda" : {
+      "comment" : "Legenda do card de presença",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de presença"
+          }
+        }
+      }
+    },
+    "perfil.resumo.presenca.valor %lld" : {
+      "comment" : "Percentual visual. Ex.: 92%",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
+    },
+    "perfil.resumo.projetos.label %lld" : {
+      "comment" : "Nome acessível do card de projetos. Ex.: 14 projetos apresentados",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projeto apresentado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projetos apresentados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perfil.resumo.projetos.legenda" : {
+      "comment" : "Legenda do card de projetos (plural)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "projetos apresentados"
+          }
+        }
+      }
+    },
+    "perfil.resumo.projetos.legenda.um" : {
+      "comment" : "Legenda do card de projetos (exatamente 1)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "projeto apresentado"
+          }
+        }
+      }
+    },
+    "perfil.resumo.titulo %@" : {
+      "comment" : "Título (h2) do segmento Resumo. Ex.: Resumo do mandato em 2027 (ano como texto, sem separador de milhar)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo do mandato em %@"
+          }
+        }
+      }
+    },
+    "perfil.secao.atuacao" : {
+      "comment" : "Seção Atuação",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atuação"
+          }
+        }
+      }
+    },
+    "perfil.secao.dinheiro" : {
+      "comment" : "Seção Dinheiro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dinheiro"
+          }
+        }
+      }
+    },
+    "perfil.secao.em_breve" : {
+      "comment" : "Conteúdo das seções que ainda não existem",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve"
+          }
+        }
+      }
+    },
+    "perfil.secao.grupo" : {
+      "comment" : "Nome do grupo de chips de seção",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seções do perfil"
+          }
+        }
+      }
+    },
+    "perfil.secao.imprensa" : {
+      "comment" : "Seção Imprensa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprensa"
+          }
+        }
+      }
+    },
+    "perfil.secao.posts" : {
+      "comment" : "Seção Posts",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posts"
+          }
+        }
+      }
+    },
+    "perfil.secao.sobre" : {
+      "comment" : "Seção Sobre",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre"
+          }
+        }
+      }
+    },
+    "perfil.secao.votos" : {
+      "comment" : "Seção Votos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votos"
+          }
+        }
+      }
+    },
+    "perfil.segmento.grupo" : {
+      "comment" : "Nome do grupo do segmentado Resumo | Em números",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forma de ver o mandato"
+          }
+        }
+      }
+    },
+    "perfil.segmento.numeros" : {
+      "comment" : "Segmento Em números",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em números"
+          }
+        }
+      }
+    },
+    "perfil.segmento.resumo" : {
+      "comment" : "Segmento Resumo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo"
+          }
+        }
+      }
+    },
+    "perfil.tentar_de_novo" : {
+      "comment" : "Botão da tela de erro do Perfil",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
+    "perfil.voltar" : {
+      "comment" : "Botão de voltar sobre a capa do Perfil",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
+          }
+        }
+      }
+    },
+    "post.em_breve" : {
+      "comment" : "Texto da tela placeholder do post",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A explicação deste post chega em breve."
+          }
+        }
+      }
+    },
+    "post.titulo.padrao" : {
+      "comment" : "Título da tela do post (barra) e h1 quando o post não está salvo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
