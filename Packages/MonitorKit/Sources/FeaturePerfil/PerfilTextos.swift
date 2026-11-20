@@ -126,10 +126,12 @@ enum PerfilTextos {
         return L10n.tr("perfil.numeros.fontes \(lista)")
     }
 
-    /// Falado: "Fontes: câmara dos deputados, tse, portal da transparência" (sem o ponto médio).
+    /// Falado com o texto original (B4): "Fontes: Câmara dos Deputados, TSE e Portal da Transparência".
+    /// A minúscula é só do visual mono; sem o ponto médio.
     static func fontesFaladas(_ fontes: [String]) -> String {
-        let lista = fontes.map { $0.lowercased(with: Locale(identifier: "pt_BR")) }
-            .joined(separator: L10n.tr("perfil.numeros.fontes.separador.falado"))
+        let formatter = ListFormatter()
+        formatter.locale = Locale(identifier: "pt_BR")
+        let lista = formatter.string(from: fontes) ?? fontes.joined(separator: ", ")
         return L10n.tr("perfil.numeros.fontes.label \(lista)")
     }
 

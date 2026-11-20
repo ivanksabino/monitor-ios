@@ -199,7 +199,10 @@ struct PerfilViewModelTests {
     func fontesFaladas() {
         let fontes = ["Câmara dos Deputados", "TSE"]
         #expect(PerfilTextos.fontes(fontes) == "fontes: câmara dos deputados · tse")
-        #expect(PerfilTextos.fontesFaladas(fontes) == "Fontes: câmara dos deputados, tse")
+        // B4: o nome acessível leva o texto original; a minúscula é só visual.
+        #expect(PerfilTextos.fontesFaladas(fontes) == "Fontes: Câmara dos Deputados e TSE")
+        #expect(PerfilTextos.fontesFaladas(["Câmara dos Deputados", "TSE", "Portal da Transparência"])
+            == "Fontes: Câmara dos Deputados, TSE e Portal da Transparência")
     }
 
     @Test("Pull-to-refresh revalida a pessoa ignorando o cache e recomeça a lista")
