@@ -38,6 +38,7 @@ final class AppContainer {
     // Dados (concretos só aqui; as features recebem os protocolos do Domain pela factory)
     let pessoaRepository: any PessoaRepository
     let postsRepository: any PostsRepository
+    let dinheiroRepository: any DinheiroRepository
     let seguindoRepository: DefaultSeguindoRepository
     /// Importação inicial de `GET /v1/seguindo`, com status observável (o Início mostra carregando/erro).
     let importacaoDeSeguidos: DefaultImportacaoDeSeguidos
@@ -103,6 +104,7 @@ final class AppContainer {
         let pessoaRepository = DefaultPessoaRepository(client: httpClient, database: database)
         self.pessoaRepository = pessoaRepository
         postsRepository = DefaultPostsRepository(client: httpClient, database: database)
+        dinheiroRepository = DefaultDinheiroRepository(client: httpClient, database: database)
         let seguindoRepository = DefaultSeguindoRepository(client: httpClient, database: database)
         self.seguindoRepository = seguindoRepository
         importacaoDeSeguidos = DefaultImportacaoDeSeguidos(repository: seguindoRepository)
@@ -172,6 +174,7 @@ final class AppContainer {
     /// - `-fixtures_falha YES`: toda chamada responde 503;
     /// - `-fixtures_latencia_ms <n>`: latência fixa em vez de 400–900 ms.
     /// - `-fixtures NO`: desliga as fixtures (vai à rede de verdade).
+    /// - `-fixtures_dinheiro vazio|falha_1`: variante da seção Dinheiro (D-31; `api.md` § Fixtures da seção Dinheiro).
     static func fixtureConfiguration(environment: APIEnvironment, launchArguments: [String], bundle: Bundle) -> FixtureConfiguration? {
         let arguments = LaunchArguments(launchArguments)
         guard arguments.bool("-fixtures") ?? true else { return nil }
@@ -180,7 +183,7 @@ final class AppContainer {
             return nil
         }
         var configuration = FixtureConfiguration(
-            resolver: APIFixtureResolver(),
+            resolver: APIFixtureResolver(dinheiro: .init(argumento: arguments.value("-fixtures_dinheiro"))),
             store: store,
             failAll: arguments.bool("-fixtures_falha") ?? false,
             hosts: environment.baseURL.host().map { [$0] }
