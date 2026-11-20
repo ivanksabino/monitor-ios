@@ -40,6 +40,22 @@ extension AppDatabase {
     }
 }
 
+// MARK: - dinheiro
+
+extension AppDatabase {
+    public func salvarDinheiro(_ dinheiro: DinheiroRecord) async throws {
+        try await writer.write { db in try dinheiro.upsert(db) }
+    }
+
+    public func dinheiro(pessoaId: String) async throws -> DinheiroRecord? {
+        try await writer.read { db in try DinheiroRecord.fetchOne(db, key: pessoaId) }
+    }
+
+    public func observarDinheiro(pessoaId: String) -> AsyncThrowingStream<DinheiroRecord?, any Error> {
+        observar { db in try DinheiroRecord.fetchOne(db, key: pessoaId) }
+    }
+}
+
 // MARK: - post + feed_pagina
 
 /// Páginas salvas de uma lista, juntas: posts em ordem (sem repetir id) e o cursor da página seguinte.

@@ -131,3 +131,23 @@ public struct FilaEnvioRecord: Codable, Sendable, Hashable, FetchableRecord, Per
         self.criadoEm = criadoEm
     }
 }
+
+/// Tabela `dinheiro`: seção Dinheiro do Perfil, uma linha por pessoa (ano corrente). `json` guarda o JSON do
+/// contrato inteiro, como os `blocos` do post.
+public struct DinheiroRecord: Codable, Sendable, Hashable, FetchableRecord, PersistableRecord {
+    public static let databaseTableName = "dinheiro"
+    public static let databaseColumnDecodingStrategy = DatabaseColumnDecodingStrategy.convertFromSnakeCase
+    public static let databaseColumnEncodingStrategy = DatabaseColumnEncodingStrategy.convertToSnakeCase
+
+    public var pessoaId: String
+    public var ano: Int
+    public var json: String
+    public var atualizadoEm: Date
+
+    public init(pessoaId: String, ano: Int, json: String, atualizadoEm: Date) {
+        self.pessoaId = pessoaId
+        self.ano = ano
+        self.json = json
+        self.atualizadoEm = atualizadoEm
+    }
+}

@@ -25,6 +25,17 @@ public protocol PessoaRepository: Sendable {
     func observarPessoa(_ id: Pessoa.ID) -> AsyncStream<Pessoa?>
 }
 
+/// Seção Dinheiro do Perfil (`GET /v1/pessoas/{id}/dinheiro`): cache local (tabela `dinheiro`) + rede, em
+/// *stale-while-revalidate*, com os mesmos nomes de método do `PessoaRepository` (D-12). Sem paginação.
+public protocol DinheiroRepository: Sendable {
+    /// O que está salvo no aparelho (`nil` = nunca carregado).
+    func dinheiroSalvo(_ id: Pessoa.ID) async -> DinheiroDaPessoa?
+    /// Busca na rede, grava no cache e devolve a versão nova.
+    func revalidarDinheiro(_ id: Pessoa.ID, politica: PoliticaRede) async throws -> DinheiroDaPessoa
+    /// Fluxo reativo do cache: emite o valor atual e cada gravação seguinte.
+    func observarDinheiro(_ id: Pessoa.ID) -> AsyncStream<DinheiroDaPessoa?>
+}
+
 /// Posts de um parlamentar, paginados por cursor, com as páginas guardadas em `feed_pagina`.
 public protocol PostsRepository: Sendable {
     /// Páginas salvas, juntas e em ordem, com o cursor da próxima página não salva (`nil` = nada salvo).

@@ -1,7 +1,7 @@
 import Foundation
 import GRDB
 
-/// Banco SQLite do app (cache de pessoa, posts, páginas do feed, seguidos e fila de envio).
+/// Banco SQLite do app (cache de pessoa, posts, páginas do feed, seguidos, fila de envio e dinheiro).
 ///
 /// Migrations numeradas no `DatabaseMigrator` (`v0`, `v1`, ...). As consultas ficam nas extensões
 /// `AppDatabase+<tabela>.swift` e as observações reativas (`ValueObservation`) saem como `AsyncThrowingStream`.
@@ -98,6 +98,14 @@ public final class AppDatabase: Sendable {
                 table.column("tentativas", .integer).notNull().defaults(to: 0)
                 table.column("criado_em", .datetime).notNull()
                 table.primaryKey(["tipo", "alvo_id"])
+            }
+        }
+        migrator.registerMigration("v6_dinheiro") { db in
+            try db.create(table: "dinheiro") { table in
+                table.primaryKey("pessoa_id", .text)
+                table.column("ano", .integer).notNull()
+                table.column("json", .jsonText).notNull()      // JSON do contrato (GET /v1/pessoas/{id}/dinheiro)
+                table.column("atualizado_em", .datetime).notNull()
             }
         }
         return migrator

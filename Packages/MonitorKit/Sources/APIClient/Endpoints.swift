@@ -41,3 +41,10 @@ extension Endpoint where Response == EmptyResponse {
     }
 }
 
+
+extension Endpoint where Response == DinheiroDTO {
+    /// `GET /v1/pessoas/{id}/dinheiro` (seção Dinheiro do Perfil; sem paginação).
+    public static func dinheiroDaPessoa(_ id: String, cachePolicy: EndpointCachePolicy = .padrao) -> Self {
+        Endpoint(path: "/v1/pessoas/\(segmento(id))/dinheiro", cachePolicy: cachePolicy)
+    }
+}
