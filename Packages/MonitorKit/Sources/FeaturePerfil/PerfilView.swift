@@ -174,21 +174,21 @@ public struct PerfilView: View {
                     PerfilViewModel.Segmento.allCases.map {
                         TabOption(id: $0, title: PerfilTextos.titulo($0), testID: Self.testID($0))
                     },
-                    selection: Binding(get: { state.segmento }, set: { enviar(.trocouSegmento($0)) }),
+                    selection: Binding(get: { state.segmento }, set: { enviar(.tocouSegmento($0)) }),
                     accessibilityLabel: L10n.tr("perfil.segmento.grupo")
                 )
             }
 
             switch state.mostraEmNumeros ? state.segmento : .resumo {
             case .resumo: PerfilResumo(resumo: pessoa.resumo)
-            case .numeros: PerfilEmNumeros(pessoa: pessoa)
+            case .emNumeros: PerfilEmNumeros(pessoa: pessoa)
             }
 
             SectionTabs(
                 PerfilViewModel.Secao.allCases.map {
                     TabOption(id: $0, title: PerfilTextos.titulo($0), testID: "perfil_secao_\($0.rawValue)")
                 },
-                selection: Binding(get: { state.secao }, set: { enviar(.trocouSecao($0)) }),
+                selection: Binding(get: { state.secao }, set: { enviar(.tocouSecao($0)) }),
                 accessibilityLabel: L10n.tr("perfil.secao.grupo")
             )
             .padding(.top, DSSpace.md)
@@ -214,7 +214,7 @@ public struct PerfilView: View {
                     }
                     .onAppear { enviar(.chegouPerto(post.id)) }
                 }
-                ListFooter(state.rodape) { enviar(.tocouTentarListaDeNovo) }
+                ListFooter(Self.rodape(state.paginacao)) { enviar(.tocouTentarDeNovoPagina) }
             }
         } else {
             VStack(alignment: .leading, spacing: DSSpace.sm) {
@@ -304,7 +304,17 @@ public struct PerfilView: View {
     static func testID(_ segmento: PerfilViewModel.Segmento) -> String {
         switch segmento {
         case .resumo: "perfil_segmento_resumo"
-        case .numeros: "perfil_segmento_numeros"
+        case .emNumeros: "perfil_segmento_numeros"
+        }
+    }
+
+    /// Rodapé da lista a partir da situação da paginação (mesmo mapeamento do Android).
+    static func rodape(_ status: StatusPagina) -> ListFooterState {
+        switch status {
+        case .ocioso: .ocioso
+        case .carregandoPrimeira, .carregandoMais: .carregando
+        case .erro: .erro
+        case .fim: .fim
         }
     }
 }

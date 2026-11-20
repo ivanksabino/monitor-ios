@@ -149,7 +149,7 @@ enum PerfilTextos {
     static func titulo(_ segmento: PerfilViewModel.Segmento) -> String {
         switch segmento {
         case .resumo: L10n.tr("perfil.segmento.resumo")
-        case .numeros: L10n.tr("perfil.segmento.numeros")
+        case .emNumeros: L10n.tr("perfil.segmento.numeros")
         }
     }
 

@@ -76,7 +76,7 @@ struct PerfilViewModelTests {
         #expect(!vm.state.revalidando)
         #expect(!vm.state.mostrandoDadosSalvos)
         #expect(vm.state.posts.map(\.id) == Cenario.paginas()[0].map(\.id))
-        #expect(vm.state.rodape == .ocioso)
+        #expect(vm.state.paginacao == .ocioso)
         #expect(vm.state.seguindo)
         #expect(cenario.analytics.events == [.telaVista(.perfil)])
     }
@@ -224,7 +224,7 @@ struct PerfilViewModelTests {
         let vm = cenario.viewModel
         await vm.send(.apareceu)
 
-        while vm.state.rodape != .fim {
+        while vm.state.paginacao != .fim {
             let tamanho = vm.state.posts.count
             await vm.send(.chegouPerto(vm.state.posts[tamanho - 1].id))
             #expect(vm.state.posts.count > tamanho)
@@ -235,7 +235,7 @@ struct PerfilViewModelTests {
 
         await vm.send(.chegouPerto(vm.state.posts[vm.state.posts.count - 1].id))
         #expect(cenario.lista.pedidos == [0, 1, 2])
-        #expect(vm.state.rodape == .fim)
+        #expect(vm.state.paginacao == .fim)
     }
 
     @Test("Item longe do fim não pede página")
@@ -254,13 +254,13 @@ struct PerfilViewModelTests {
         await vm.send(.apareceu)
 
         await vm.send(.chegouPerto(vm.state.posts[3].id))
-        #expect(vm.state.rodape == .erro)
+        #expect(vm.state.paginacao == .erro(.semConexao, primeiraPagina: false))
         #expect(vm.state.posts.count == 4)
         // Perfil continua na tela: o erro é só da lista.
         #expect(vm.state.erro == nil)
 
-        await vm.send(.tocouTentarListaDeNovo)
-        #expect(vm.state.rodape == .ocioso)
+        await vm.send(.tocouTentarDeNovoPagina)
+        #expect(vm.state.paginacao == .ocioso)
         #expect(vm.state.posts.count == 8)
         #expect(cenario.lista.pedidos == [0, 1, 1])
     }
@@ -314,6 +314,43 @@ struct PerfilViewModelTests {
         #expect(cenario.announcer.mensagens == ["Não foi possível deixar de seguir Ana Ribeiro. Tente de novo."])
     }
 
+    @Test("Seguir acompanha o banco: mudança feita fora da tela aparece no botão (D-09)")
+    func seguirObservaBanco() async throws {
+        let cenario = Cenario()
+        let vm = cenario.viewModel
+        await vm.send(.apareceu)
+        #expect(!vm.state.seguindo)
+
+        await cenario.seguindo.definirSeguidos([ExemplosDeDominio.ana])   // ex.: reenvio da fila, outra tela
+        try await aguardar { vm.state.seguindo }
+        await cenario.seguindo.definirSeguidos([])
+        try await aguardar { !vm.state.seguindo }
+    }
+
+    @Test("Toques rápidos: vale o mais recente; a emissão do banco não desfaz o otimista no meio (D-09)")
+    func seguirToqueMaisRecenteVence() async throws {
+        let portao = Portao()
+        let cenario = Cenario(seguindo: FakeSeguindoRepository(portao: portao))
+        let vm = cenario.viewModel
+        await vm.send(.apareceu)
+
+        let primeiro = Task { await vm.send(.tocouSeguir) }      // seguir
+        try await aguardar { vm.state.seguindo }
+        try await portao.aguardarChegadas(1)
+        let segundo = Task { await vm.send(.tocouSeguir) }       // deixar de seguir
+        try await aguardar { !vm.state.seguindo }
+        // O banco já disse "seguindo" (gravação otimista do primeiro toque), mas a tela fica no toque mais recente.
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(!vm.state.seguindo)
+
+        await portao.abrir()
+        await primeiro.value
+        await segundo.value
+        #expect(!vm.state.seguindo)
+        #expect(try await !cenario.seguindo.estaSeguindo(Cenario.ana.id))
+        #expect(cenario.announcer.mensagens.isEmpty)
+    }
+
     @Test("Seguir antes do perfil carregar não faz nada")
     func seguirSemPessoa() async {
         let cenario = Cenario()
@@ -331,13 +368,13 @@ struct PerfilViewModelTests {
         await vm.send(.apareceu)
         let eventosAntes = cenario.analytics.events
 
-        await vm.send(.trocouSegmento(.resumo))
+        await vm.send(.tocouSegmento(.resumo))
         #expect(vm.state.segmento == .resumo)
         #expect(cenario.analytics.events == eventosAntes)
 
-        await vm.send(.trocouSegmento(.numeros))
-        await vm.send(.trocouSegmento(.numeros))
-        #expect(vm.state.segmento == .numeros)
+        await vm.send(.tocouSegmento(.emNumeros))
+        await vm.send(.tocouSegmento(.emNumeros))
+        #expect(vm.state.segmento == .emNumeros)
         #expect(cenario.analytics.events == eventosAntes + [.trocouSegmento(tela: .perfil, segmento: "numeros")])
         // Trocar o segmento não recarrega nada.
         #expect(cenario.lista.pedidos == [0])
@@ -348,9 +385,9 @@ struct PerfilViewModelTests {
     func secaoIdempotente() async {
         let cenario = Cenario()
         let vm = cenario.viewModel
-        await vm.send(.trocouSecao(.posts))
+        await vm.send(.tocouSecao(.posts))
         #expect(cenario.analytics.events.isEmpty)
-        await vm.send(.trocouSecao(.sobre))
+        await vm.send(.tocouSecao(.sobre))
         #expect(vm.state.secao == .sobre)
         #expect(cenario.analytics.events == [.trocouSecao(tela: .perfil, secao: "sobre")])
     }

@@ -232,7 +232,24 @@ public actor FakeSeguindoRepository: SeguindoRepository {
         return stream
     }
 
-    public nonisolated func observarSeguindo(_ id: Pessoa.ID) -> AsyncStream<Bool> { AsyncStream { $0.finish() } }
+    /// Deriva de `observarSeguidos()`: emite o valor atual e cada mudança de "estou seguindo `id`?".
+    public nonisolated func observarSeguindo(_ id: Pessoa.ID) -> AsyncStream<Bool> {
+        let seguidos = observarSeguidos()
+        return AsyncStream { continuation in
+            let tarefa = Task {
+                var ultimo: Bool?
+                for await lista in seguidos {
+                    let seguindo = lista.contains { $0.id == id }
+                    if seguindo != ultimo {
+                        ultimo = seguindo
+                        continuation.yield(seguindo)
+                    }
+                }
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in tarefa.cancel() }
+        }
+    }
 
     private func registrar(_ id: UUID, _ continuation: AsyncStream<[PessoaResumo]>.Continuation) {
         observadores[id] = continuation

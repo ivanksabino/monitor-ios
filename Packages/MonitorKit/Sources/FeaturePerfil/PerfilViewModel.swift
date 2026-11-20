@@ -20,7 +20,8 @@ public final class PerfilViewModel {
     /// Segmentado "Resumo | Em números".
     public enum Segmento: String, Sendable, Hashable, CaseIterable {
         case resumo
-        case numeros
+        /// "Em números". O valor bruto continua `numeros` (parâmetro do evento `trocou_segmento`).
+        case emNumeros = "numeros"
     }
 
     /// Chips de seção do perfil. Só `posts` tem conteúdo nesta entrega.
@@ -47,8 +48,8 @@ public final class PerfilViewModel {
         public var seguindo = false
         public var segmento: Segmento = .resumo
         public var secao: Secao = .posts
-        /// Rodapé da lista de posts.
-        public var rodape: ListFooterState = .ocioso
+        /// Situação da lista de posts (a View converte no rodapé carregando / erro / fim).
+        public var paginacao: StatusPagina = .ocioso
         /// Pull-to-refresh em andamento.
         public var atualizando = false
         // Feature flags lidas na criação da tela.
@@ -70,9 +71,9 @@ public final class PerfilViewModel {
         /// "Tentar de novo" da tela de erro (sem cache).
         case tocouTentarDeNovo
         /// "Tentar de novo" do rodapé da lista (erro de página).
-        case tocouTentarListaDeNovo
-        case trocouSegmento(Segmento)
-        case trocouSecao(Secao)
+        case tocouTentarDeNovoPagina
+        case tocouSegmento(Segmento)
+        case tocouSecao(Secao)
         case tocouAlertas
         case tocouCompartilhar
         case tocouVoltar
@@ -98,6 +99,11 @@ public final class PerfilViewModel {
     @ObservationIgnored private var geracaoCarga = 0
     /// Sobe a cada toque em Seguir: só o resultado do toque mais recente vale na tela.
     @ObservationIgnored private var toqueSeguir = 0
+    /// Envios de Seguir em andamento: enquanto houver algum, a emissão do banco não sobrescreve a tela
+    /// (o botão já mostra o estado otimista do toque mais recente).
+    @ObservationIgnored private var enviosSeguir = 0
+    /// Observação de `observarSeguindo(id)` (D-09), viva enquanto o ViewModel existir.
+    @ObservationIgnored private let observacaoSeguindo = TarefaDaTela()
 
     public init(
         pessoaID: Pessoa.ID,
@@ -128,7 +134,7 @@ public final class PerfilViewModel {
         var state = base
         let lista = posts.state
         state.posts = lista.itens
-        state.rodape = Self.rodape(lista.status)
+        state.paginacao = lista.status
         state.atualizando = base.atualizando || lista.atualizando
         return state
     }
@@ -144,6 +150,7 @@ public final class PerfilViewModel {
                 telaVistaRegistrada = true
                 analytics.track(.telaVista(.perfil))
             }
+            observarSeguindo()
             await carregar(forcarRede: false)
             // Tela saiu antes da resposta (troca de aba, push): a `.task` foi cancelada e o fluxo terminou
             // sem resultado. A próxima aparição carrega de novo (o Paginator também volta a aceitar `loadFirst`).
@@ -167,16 +174,16 @@ public final class PerfilViewModel {
         case .tocouTentarDeNovo:
             await carregar(forcarRede: false)
 
-        case .tocouTentarListaDeNovo:
+        case .tocouTentarDeNovoPagina:
             await posts.retry()
 
-        case .trocouSegmento(let segmento):
+        case .tocouSegmento(let segmento):
             // Idempotente (a11y-nativo §5): tocar no segmento já selecionado não muda nada.
             guard let novo = TabSelection.change(from: base.segmento, to: segmento) else { return }
             base.segmento = novo
             analytics.track(.trocouSegmento(tela: .perfil, segmento: novo.rawValue))
 
-        case .trocouSecao(let secao):
+        case .tocouSecao(let secao):
             guard let nova = TabSelection.change(from: base.secao, to: secao) else { return }
             base.secao = nova
             analytics.track(.trocouSecao(tela: .perfil, secao: nova.rawValue))
@@ -222,8 +229,22 @@ public final class PerfilViewModel {
 
     private func carregarSeguindo() async {
         let toqueAntes = toqueSeguir
-        guard let seguindo = try? await seguindoRepository.estaSeguindo(pessoaID), toqueAntes == toqueSeguir else { return }
+        guard let seguindo = try? await seguindoRepository.estaSeguindo(pessoaID), toqueAntes == toqueSeguir,
+              enviosSeguir == 0 else { return }
         base.seguindo = seguindo
+    }
+
+    /// Acompanha "estou seguindo?" no banco (outra tela, reenvio da fila, reversão). Começa na primeira aparição.
+    private func observarSeguindo() {
+        guard observacaoSeguindo.tarefa == nil else { return }
+        let fluxo = seguindoRepository.observarSeguindo(pessoaID)
+        observacaoSeguindo.tarefa = Task { [weak self] in
+            for await seguindo in fluxo {
+                guard let self else { return }
+                // Toque em andamento: vale o estado otimista do toque mais recente até ele terminar.
+                if enviosSeguir == 0 { base.seguindo = seguindo }
+            }
+        }
     }
 
     private func aplicar(_ resultado: PerfilCarregado) {
@@ -251,9 +272,11 @@ public final class PerfilViewModel {
         let desejado = !base.seguindo
         base.seguindo = desejado
         toqueSeguir += 1
+        enviosSeguir += 1
         let meuToque = toqueSeguir
 
         let resultado = await seguir(pessoa.resumida, seguir: desejado)
+        enviosSeguir -= 1
         guard meuToque == toqueSeguir else { return }   // outro toque veio depois: vale o dele
         base.seguindo = resultado.seguindo
 
@@ -265,13 +288,13 @@ public final class PerfilViewModel {
             announcer.announce(FormatoSeguir.mensagemDeReversao(nome: pessoa.nome, queriaSeguir: desejado))
         }
     }
+}
 
-    private static func rodape(_ status: StatusPagina) -> ListFooterState {
-        switch status {
-        case .ocioso: .ocioso
-        case .carregandoPrimeira, .carregandoMais: .carregando
-        case .erro: .erro
-        case .fim: .fim
-        }
+/// Guarda uma `Task` e a cancela quando é liberado (junto com o ViewModel que a criou).
+final class TarefaDaTela {
+    var tarefa: Task<Void, Never>?
+
+    deinit {
+        tarefa?.cancel()
     }
 }

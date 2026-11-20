@@ -70,7 +70,7 @@ struct PerfilIntegracaoTests {
         await primeira.value
         #expect(vm.state.pessoa == nil)
         #expect(vm.state.posts.isEmpty)
-        #expect(vm.state.rodape == .ocioso)
+        #expect(vm.state.paginacao == .ocioso)
 
         await vm.send(.apareceu)
         #expect(vm.state.pessoa?.nome == "Ana Ribeiro")
