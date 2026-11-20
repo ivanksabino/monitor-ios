@@ -21,6 +21,30 @@ public enum FormatoData {
         return L10n.tr("data.longa.primeiro_dia \(mes) \(ano)")
     }
 
+    /// Nome do mês em minúscula, como no meio da frase: 3 → "março". Mês fora de 1...12 → "".
+    public static func nomeDoMes(_ mes: Int) -> String {
+        let nomes = calendarioPtBR.standaloneMonthSymbols
+        guard nomes.indices.contains(mes - 1) else { return "" }
+        return nomes[mes - 1].lowercased(with: .ptBR)
+    }
+
+    /// Nome do mês com inicial maiúscula, no começo de frase ou rótulo: 3 → "Março".
+    public static func nomeDoMesInicial(_ mes: Int) -> String {
+        let nome = nomeDoMes(mes)
+        return nome.prefix(1).uppercased(with: .ptBR) + nome.dropFirst()
+    }
+
+    /// Sigla de uma letra do mês (eixo de gráfico): 3 → "M". Visual; o leitor ouve o nome inteiro.
+    public static func siglaDoMes(_ mes: Int) -> String {
+        nomeDoMesInicial(mes).prefix(1).description
+    }
+
+    private static var calendarioPtBR: Calendar {
+        var calendario = Calendar(identifier: .gregorian)
+        calendario.locale = .ptBR
+        return calendario
+    }
+
     /// "08/03" (visual, em cards).
     public static func curta(_ date: Date, timeZone: TimeZone = fusoPadrao) -> String {
         date.formatted(style(timeZone).day(.twoDigits).month(.twoDigits))
@@ -35,7 +59,38 @@ public enum FormatoData {
 public enum FormatoDinheiro {
     /// Visual compacto: "R$ 950", "R$ 112 mil", "R$ 8,4 mi", "R$ 1,2 bi".
     public static func compacto(centavos: Int) -> String {
-        let escalado = escalar(centavos: centavos)
+        compacto(escalar(centavos: centavos, precisao: .padrao), centavos: centavos)
+    }
+
+    /// Para o leitor de tela: "950 reais", "112 mil reais", "1 milhão de reais", "8,4 milhões de reais".
+    public static func porExtenso(centavos: Int) -> String {
+        porExtenso(centavos: centavos, precisao: .padrao)
+    }
+
+    // MARK: - Detalhe (seção Dinheiro, telas/02-dinheiro.md)
+
+    /// Visual com uma casa em "mil" e até duas em milhão/bilhão, sem zeros finais: "R$ 950", "R$ 112,3 mil",
+    /// "R$ 154 mil", "R$ 900 mil", "R$ 8,4 mi", "R$ 1,24 mi". Mesma troca de escala do `compacto`
+    /// ("999,96 mil" → "R$ 1 mi"). Android: `MonitorFormat.moedaCompactaDetalhe`.
+    public static func compactoDetalhe(centavos: Int) -> String {
+        compacto(escalar(centavos: centavos, precisao: .detalhe), centavos: centavos)
+    }
+
+    /// Para o leitor de tela, no critério do `compactoDetalhe`: "950 reais", "112,3 mil reais",
+    /// "8,4 milhões de reais", "1,24 milhão de reais". Android: `MonitorFormat.moedaPorExtensoDetalhe`.
+    public static func porExtensoDetalhe(centavos: Int) -> String {
+        porExtenso(centavos: centavos, precisao: .detalhe)
+    }
+
+    /// Percentual inteiro de `parte` sobre `total`, arredondado meio para cima (`centavos × 100 / total`).
+    /// Total zero → 0.
+    public static func percentual(_ parte: Int, de total: Int) -> Int {
+        guard total > 0 else { return 0 }
+        let valor = Decimal(parte) * 100 / Decimal(total)
+        return NSDecimalNumber(decimal: arredondar(valor, casas: 0)).intValue
+    }
+
+    private static func compacto(_ escalado: Escalado, centavos: Int) -> String {
         let numero = numero(escalado.valor, casas: escalado.casas)
         let texto = switch escalado.escala {
         case .unidade: L10n.tr("dinheiro.compacto.unidade \(numero)")
@@ -46,15 +101,14 @@ public enum FormatoDinheiro {
         return centavos < 0 ? L10n.tr("dinheiro.negativo \(texto)") : texto
     }
 
-    /// Para o leitor de tela: "950 reais", "112 mil reais", "1 milhão de reais", "8,4 milhões de reais".
-    public static func porExtenso(centavos: Int) -> String {
+    private static func porExtenso(centavos: Int, precisao: Precisao) -> String {
         let magnitude = centavos.magnitude
         let texto: String
         if magnitude > 0, magnitude < 100 {
             let quantidade = Int(magnitude)
             texto = L10n.tr("dinheiro.extenso.centavos \(quantidade)")
         } else {
-            let escalado = escalar(centavos: centavos)
+            let escalado = escalar(centavos: centavos, precisao: precisao)
             let numero = numero(escalado.valor, casas: escalado.casas)
             let singular = escalado.valor < 2
             texto = switch escalado.escala {
@@ -116,31 +170,37 @@ public enum FormatoDinheiro {
 
     /// Escolhe a escala e arredonda (meio para cima). Se o arredondamento chega a 1000, sobe de escala
     /// ("999,96 mil" vira "1 milhão", nunca "1.000 mil").
-    static func escalar(centavos: Int) -> Escalado {
+    /// Casas decimais por escala: `padrao` (stat cards, posts) ou `detalhe` (seção Dinheiro).
+    enum Precisao: Sendable, Equatable { case padrao, detalhe }
+
+    static func escalar(centavos: Int, precisao: Precisao = .padrao) -> Escalado {
         let reais = Decimal(centavos.magnitude) / 100
         let degraus: [(Escala, Decimal)] = [(.bilhao, 1_000_000_000), (.milhao, 1_000_000), (.mil, 1_000), (.unidade, 1)]
         guard let inicio = degraus.firstIndex(where: { reais >= $0.1 }) else {
             return Escalado(valor: arredondar(reais, casas: 0), escala: .unidade, casas: 0)
         }
-        let escalado = escalar(reais, degrau: degraus[inicio])
+        let escalado = escalar(reais, degrau: degraus[inicio], precisao: precisao)
         if escalado.valor >= 1000, inicio > 0 {
-            return escalar(reais, degrau: degraus[inicio - 1])
+            return escalar(reais, degrau: degraus[inicio - 1], precisao: precisao)
         }
         return escalado
     }
 
-    private static func escalar(_ reais: Decimal, degrau: (escala: Escala, divisor: Decimal)) -> Escalado {
+    private static func escalar(_ reais: Decimal, degrau: (escala: Escala, divisor: Decimal), precisao: Precisao) -> Escalado {
         let bruto = reais / degrau.divisor
-        let casas = casasDecimais(degrau.escala, bruto)
+        let casas = casasDecimais(degrau.escala, bruto, precisao: precisao)
         return Escalado(valor: arredondar(bruto, casas: casas), escala: degrau.escala, casas: casas)
     }
 
-    /// Uma casa em milhão/bilhão e em "mil" abaixo de 10 mil ("8,4 mil"); inteiro no resto.
-    private static func casasDecimais(_ escala: Escala, _ valor: Decimal) -> Int {
-        switch escala {
-        case .unidade: 0
-        case .mil: valor < 10 ? 1 : 0
-        case .milhao, .bilhao: 1
+    /// `padrao`: uma casa em milhão/bilhão e em "mil" abaixo de 10 mil ("8,4 mil"); inteiro no resto.
+    /// `detalhe`: uma casa em "mil" ("112,3 mil") e duas em milhão/bilhão ("1,24 mi"). Zeros finais somem.
+    private static func casasDecimais(_ escala: Escala, _ valor: Decimal, precisao: Precisao) -> Int {
+        switch (escala, precisao) {
+        case (.unidade, _): 0
+        case (.mil, .padrao): valor < 10 ? 1 : 0
+        case (.mil, .detalhe): 1
+        case (.milhao, .padrao), (.bilhao, .padrao): 1
+        case (.milhao, .detalhe), (.bilhao, .detalhe): 2
         }
     }
 

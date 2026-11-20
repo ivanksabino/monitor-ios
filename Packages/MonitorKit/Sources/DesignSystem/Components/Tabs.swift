@@ -43,7 +43,7 @@ struct TabOptionAccessibility: ViewModifier {
 
 /// Contrato de abas aplicado ao contêiner: agrupa os itens (`.contain`), com nome de grupo e
 /// comportamento de barra de abas (`.isTabBar`), sem engolir os itens.
-private struct TabGroupAccessibility: ViewModifier {
+struct TabGroupAccessibility: ViewModifier {
     let label: String
 
     func body(content: Content) -> some View {

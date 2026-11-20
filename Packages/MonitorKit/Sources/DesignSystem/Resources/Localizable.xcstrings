@@ -265,6 +265,18 @@
         }
       }
     },
+    "link.externo.hint" : {
+      "comment" : "Dica do link que sai do app (ExternalLinkRow)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre no navegador"
+          }
+        }
+      }
+    },
     "lista.posts.carregando" : {
       "comment" : "Rodapé da lista: próxima página a caminho",
       "extractionState" : "manual",
@@ -309,6 +321,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : ", "
+          }
+        }
+      }
+    },
+    "nota.label %@ %@" : {
+      "comment" : "Nome acessível do NoteCard: overline e texto. Ex.: Como ler. Cota não é salário. …",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@"
           }
         }
       }
