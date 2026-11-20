@@ -32,7 +32,7 @@ struct TabBarIdentificadoresTests {
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 
-        let esperado = AppTab.allCases.map(\.testID)
+        let esperado = Routing.Tab.allCases.map(\.testID)
         var barra: UITabBar?
         for _ in 0..<100 {
             window.layoutIfNeeded()
@@ -48,8 +48,8 @@ struct TabBarIdentificadoresTests {
     @Test("Aplicar numa UITabBar avulsa grava os ids nos itens")
     func aplicarNosItens() {
         let tabBar = UITabBar()
-        tabBar.items = AppTab.allCases.map { UITabBarItem(title: $0.titulo, image: nil, tag: 0) }
+        tabBar.items = Routing.Tab.allCases.map { UITabBarItem(title: $0.titulo, image: nil, tag: 0) }
         IdentificadoresDaTabBar.Controlador.aplicar(em: tabBar)
-        #expect((tabBar.items ?? []).map(\.accessibilityIdentifier) == AppTab.allCases.map(\.testID))
+        #expect((tabBar.items ?? []).map(\.accessibilityIdentifier) == Routing.Tab.allCases.map(\.testID))
     }
 }

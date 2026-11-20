@@ -11,7 +11,7 @@ import SwiftUI
 
 /// Implementa as factories de todas as features com as dependências concretas do `AppContainer`.
 ///
-/// É o **único** lugar com o `switch` de `Route` → tela (e de `Sheet` → tela e `AppTab` → raiz).
+/// É o **único** lugar com o `switch` de `Route` → tela (e de `Sheet` → tela e `Routing.Tab` → raiz).
 /// As telas voltam como enums (`TelaDaRota`, `TelaDaSheet`, `RaizDaAba`) para os testes conferirem o destino
 /// sem renderizar nada.
 @MainActor
@@ -25,7 +25,7 @@ final class AppFactory {
     // MARK: - Switches
 
     /// Raiz de cada aba.
-    func makeRaiz(_ tab: AppTab, router: Router) -> RaizDaAba {
+    func makeRaiz(_ tab: Routing.Tab, router: Router) -> RaizDaAba {
         switch tab {
         case .inicio: .inicio(makeFeed(router: router))
         case .explorar: .explorar(makeExplorar(router: router))

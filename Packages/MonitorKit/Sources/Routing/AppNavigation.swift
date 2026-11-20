@@ -7,28 +7,30 @@ import Observation
 /// sem mexer nas outras.
 @MainActor @Observable
 public final class AppNavigation {
-    public var selectedTab: AppTab
-    public let routers: [AppTab: Router]
+    public var selectedTab: Tab
+    public let routers: [Tab: Router]
 
-    public init(selectedTab: AppTab = .inicio) {
+    public init(selectedTab: Tab = .inicio) {
         self.selectedTab = selectedTab
-        routers = Dictionary(uniqueKeysWithValues: AppTab.allCases.map { ($0, Router()) })
+        routers = Dictionary(uniqueKeysWithValues: Tab.allCases.map { ($0, Router()) })
     }
 
-    /// Router da aba (existe um para cada caso de `AppTab`).
-    public func router(for tab: AppTab) -> Router {
+    /// Router da aba (existe um para cada caso de `Tab`).
+    public func router(for tab: Tab) -> Router {
         guard let router = routers[tab] else {
             preconditionFailure("sem Router para a aba \(tab)")   // invariável: o init cria um por caso
         }
         return router
     }
 
-    /// Troca a aba selecionada (a pilha de cada aba fica como estava).
-    ///
-    /// Não há "tocar de novo na aba aberta volta ao topo" aqui: o `TabView(selection:)` não chama o setter
-    /// quando o valor não muda, então esse caminho nunca seria exercitado pela UI.
-    public func select(_ tab: AppTab) {
-        selectedTab = tab
+    /// Toque numa aba. Outra aba: seleciona (a pilha de cada aba fica como estava). A aba já selecionada:
+    /// volta à raiz dela (`popToRoot`), como no Android (D-10).
+    public func select(_ tab: Tab) {
+        if tab == selectedTab {
+            router(for: tab).popToRoot()
+        } else {
+            selectedTab = tab
+        }
     }
 
     /// Aplica um deep link já interpretado.
@@ -36,7 +38,7 @@ public final class AppNavigation {
         selectedTab = link.tab
         let router = router(for: link.tab)
         router.dismissSheet()
-        router.replace(with: link.stack)
+        router.reset(link.stack)
     }
 
     /// Interpreta e aplica `monitorcidadao://…`. Devolve `false` (e não muda nada) se a URL não é um link do app.

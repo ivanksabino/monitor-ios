@@ -28,7 +28,7 @@ public enum Sheet: Hashable, Sendable, Identifiable {
 }
 
 /// Abas da barra principal, na ordem visual.
-public enum AppTab: String, Hashable, Sendable, CaseIterable, Identifiable {
+public enum Tab: String, Hashable, Sendable, CaseIterable, Identifiable {
     case inicio
     case explorar
     case entenda

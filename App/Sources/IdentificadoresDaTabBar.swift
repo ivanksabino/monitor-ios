@@ -43,9 +43,9 @@ struct IdentificadoresDaTabBar: UIViewControllerRepresentable {
             Self.aplicar(em: tabBar)
         }
 
-        /// Item `i` da barra = `AppTab.allCases[i]` (a `TabView` cria os itens na ordem do `ForEach`).
+        /// Item `i` da barra = `Routing.Tab.allCases[i]` (a `TabView` cria os itens na ordem do `ForEach`).
         static func aplicar(em tabBar: UITabBar) {
-            let ids = AppTab.allCases.map(\.testID)
+            let ids = Routing.Tab.allCases.map(\.testID)
             for (item, id) in zip(tabBar.items ?? [], ids) where item.accessibilityIdentifier != id {
                 item.accessibilityIdentifier = id
             }

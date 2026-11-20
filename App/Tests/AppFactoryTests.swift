@@ -110,10 +110,10 @@ struct AppFactoryTests {
     func raizes() throws {
         let factory = try makeFactory()
         let router = Router()
-        let esperado: [AppTab: String] = [
+        let esperado: [Routing.Tab: String] = [
             .inicio: "inicio", .explorar: "explorar", .entenda: "entenda", .participe: "participe", .voce: "voce",
         ]
-        for tab in AppTab.allCases {
+        for tab in Routing.Tab.allCases {
             let raiz = factory.makeRaiz(tab, router: router)
             let nome = switch raiz {
             case .inicio: "inicio"
@@ -128,8 +128,8 @@ struct AppFactoryTests {
 
     @Test("Rótulos das abas em pt-BR e identificadores tab_<nome>")
     func abas() {
-        #expect(AppTab.allCases.map(\.titulo) == ["Início", "Explorar", "Entenda", "Participe", "Você"])
-        #expect(AppTab.allCases.map(\.testID) == ["tab_inicio", "tab_explorar", "tab_entenda", "tab_participe", "tab_voce"])
+        #expect(Routing.Tab.allCases.map(\.titulo) == ["Início", "Explorar", "Entenda", "Participe", "Você"])
+        #expect(Routing.Tab.allCases.map(\.testID) == ["tab_inicio", "tab_explorar", "tab_entenda", "tab_participe", "tab_voce"])
     }
 
     @Test("Reversão vinda da fila de reenvio vira anúncio com o nome")

@@ -69,7 +69,7 @@ struct AppContainerTests {
     @Test("Um Router por aba, independentes")
     func routersPorAba() throws {
         let container = AppContainer(launchArguments: ["-fixtures_latencia_ms", "0"], database: try .inMemory())
-        #expect(Set(container.routers.keys) == Set(AppTab.allCases))
+        #expect(Set(container.routers.keys) == Set(Routing.Tab.allCases))
         try #require(container.routers[.inicio]).push(.perfil("cam-1001"))
         #expect(container.routers[.explorar]?.path.isEmpty == true)
     }

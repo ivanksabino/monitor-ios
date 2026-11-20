@@ -111,7 +111,7 @@ final class AppContainer {
     }
 
     /// Router de cada aba.
-    var routers: [AppTab: Router] { navigation.routers }
+    var routers: [Routing.Tab: Router] { navigation.routers }
 
     /// Lista paginada dos posts de uma pessoa (cache em `feed_pagina` + rede). Uma por tela de Perfil.
     func makePaginatorPosts(_ pessoa: Pessoa.ID) -> CursorPaginator<Post> {

@@ -5,10 +5,10 @@ import Foundation
 public struct DeepLink: Hashable, Sendable {
     public static let scheme = "monitorcidadao"
 
-    public let tab: AppTab
+    public let tab: Tab
     public let stack: [Route]
 
-    public init(tab: AppTab, stack: [Route]) {
+    public init(tab: Tab, stack: [Route]) {
         self.tab = tab
         self.stack = stack
     }

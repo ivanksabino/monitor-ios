@@ -11,8 +11,8 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: Binding(get: { navigation.selectedTab }, set: { navigation.select($0) })) {
-            ForEach(AppTab.allCases) { tab in
-                Tab(value: tab) {
+            ForEach(Routing.Tab.allCases) { tab in
+                SwiftUI.Tab(value: tab) {
                     AbaView(tab: tab, factory: factory, router: navigation.router(for: tab))
                 } label: {
                     Label(tab.titulo, systemImage: tab.icone)
@@ -24,7 +24,7 @@ struct RootView: View {
 
 /// Uma aba: `NavigationStack` ligado ao `Router` dela, destinos e sheets montados pelo `AppFactory`.
 struct AbaView: View {
-    let tab: AppTab
+    let tab: Routing.Tab
     let factory: AppFactory
     @Bindable var router: Router
 
@@ -46,7 +46,7 @@ struct AbaView: View {
     }
 }
 
-extension AppTab {
+extension Routing.Tab {
     /// Rótulo visível da aba (String Catalog do app).
     var titulo: String {
         switch self {

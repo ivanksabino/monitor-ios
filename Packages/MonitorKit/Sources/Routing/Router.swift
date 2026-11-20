@@ -14,7 +14,10 @@ public final class Router {
         self.sheet = sheet
     }
 
+    /// Empilha `route`. Toque duplo rápido não empilha a mesma rota duas vezes: a rota igual à do topo é
+    /// ignorada (mesmo comportamento do Android, D-10).
     public func push(_ route: Route) {
+        guard path.last != route else { return }
         path.append(route)
     }
 
@@ -26,8 +29,8 @@ public final class Router {
         path.removeAll()
     }
 
-    /// Substitui a pilha (deep link).
-    public func replace(with routes: [Route]) {
+    /// Substitui a pilha (deep link). Mesmo nome do Android.
+    public func reset(_ routes: [Route]) {
         path = routes
     }
 

@@ -97,7 +97,6 @@ Desvios de forma em relação ao `arquitetura.md` (mesmo papel, mesmo nome):
 |---|---|---|---|
 | `Endpoint` | protocolo genérico `Endpoint<Response>` | `struct Endpoint<Response>` | um valor por chamada, com membros estáticos no `APIClient`: o uso fica `client.send(.postsDaPessoa(id, cursor: c))`, igual ao contrato, sem um tipo por endpoint |
 | `Router.path` | `NavigationPath` | `[Route]` | inspecionável em teste e o deep link monta a pilha inteira; o `NavigationStack` aceita os dois |
-| Abas | Android `Tab` | `AppTab` | `Tab` colide com `SwiftUI.Tab` (iOS 18) |
 | `DeepLink` | — | `DeepLink(tab:stack:)` | mesmo nome do Android (`stack`) |
 
 O Xcode compila todos os targets na mesma pasta, então um `import` não declarado **ainda compilaria**
@@ -246,10 +245,12 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   fixtures em Debug, repositórios, use cases, `AppNavigation` (aba selecionada + um `Router` por aba) e o
   `A11yAnnouncer` único. Anuncia também as reversões do reenvio da fila de "seguir" (`anunciarReversoesDaFila`).
 - **`AppFactory`**: implementa `FeedFactory`, `PerfilFactory`, `ExplorarFactory`, `EntendaFactory`,
-  `ParticipeFactory` e `VoceFactory`; é o único `switch` de `AppTab` → raiz, `Route` → tela e `Sheet` → tela.
+  `ParticipeFactory` e `VoceFactory`; é o único `switch` de `Tab` → raiz, `Route` → tela e `Sheet` → tela.
   Devolve enums (`RaizDaAba`, `TelaDaRota`, `TelaDaSheet`) para os testes conferirem o destino sem renderizar.
 - **`RootView`**: `TabView` nativa com 5 abas (Início, Explorar, Entenda, Participe, Você; ids `tab_<nome>`), cada uma
-  com `NavigationStack(path:)` ligado ao seu `Router` e `.sheet(item:)` montada pela factory.
+  com `NavigationStack(path:)` ligado ao seu `Router` e `.sheet(item:)` montada pela factory. Tocar na aba já
+  selecionada volta à raiz dela (`AppNavigation.select`); `Router.push` ignora a rota igual à do topo (D-10).
+  A aba é `Routing.Tab` (no App, qualificada: `Tab` sozinho colide com `SwiftUI.Tab`).
 - **Deep link** `monitorcidadao://perfil/{id}` (`.onOpenURL` → `AppNavigation.open(url:)`): seleciona Início, fecha a
   sheet da aba e troca a pilha por `[.perfil(id)]`. O Compartilhar do Perfil envia esse mesmo link.
 - **Início** (`FeatureFeed`): "Quem você segue" (h1) observando a tabela `seguido`; cada linha é um botão

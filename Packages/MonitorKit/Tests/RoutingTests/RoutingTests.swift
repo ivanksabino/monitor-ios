@@ -22,6 +22,24 @@ struct RouterTests {
         #expect(router.path.isEmpty)
     }
 
+    @Test("push ignora a mesma rota já no topo (toque duplo, D-10)")
+    func pushSemRepetir() {
+        let router = Router()
+        router.push(.perfil("cam-1001"))
+        router.push(.perfil("cam-1001"))
+        #expect(router.path == [.perfil("cam-1001")])
+        router.push(.post("post-1"))
+        router.push(.perfil("cam-1001"))   // igual a uma rota mais abaixo, mas não ao topo: empilha
+        #expect(router.path == [.perfil("cam-1001"), .post("post-1"), .perfil("cam-1001")])
+    }
+
+    @Test("reset troca a pilha inteira (deep link)")
+    func reset() {
+        let router = Router(path: [.perfil("cam-1001"), .post("post-1")])
+        router.reset([.perfil("sen-2001")])
+        #expect(router.path == [.perfil("sen-2001")])
+    }
+
     @Test("Sheet apresenta e fecha")
     func sheet() {
         let router = Router()
@@ -66,7 +84,7 @@ struct DeepLinkTests {
 
     @Test("Identificadores de teste das abas")
     func testIDs() {
-        #expect(AppTab.allCases.map(\.testID) == ["tab_inicio", "tab_explorar", "tab_entenda", "tab_participe", "tab_voce"])
+        #expect(Tab.allCases.map(\.testID) == ["tab_inicio", "tab_explorar", "tab_entenda", "tab_participe", "tab_voce"])
     }
 }
 
@@ -77,7 +95,7 @@ struct AppNavigationTests {
     func routersPorAba() {
         let navigation = AppNavigation()
         #expect(navigation.selectedTab == .inicio)
-        #expect(Set(navigation.routers.keys) == Set(AppTab.allCases))
+        #expect(Set(navigation.routers.keys) == Set(Tab.allCases))
         #expect(navigation.router(for: .inicio) !== navigation.router(for: .explorar))
     }
 
@@ -115,5 +133,21 @@ struct AppNavigationTests {
         navigation.select(.inicio)
         #expect(navigation.selectedTab == .inicio)
         #expect(navigation.router(for: .inicio).path == [.perfil("cam-1001")])
+    }
+
+    @Test("Tocar na aba já selecionada volta à raiz dela, sem mexer nas outras (D-10)")
+    func tocarNaAbaSelecionada() {
+        let navigation = AppNavigation()
+        navigation.router(for: .inicio).push(.perfil("cam-1001"))
+        navigation.router(for: .inicio).push(.post("post-1"))
+        navigation.router(for: .explorar).push(.tema("t-1"))
+
+        navigation.select(.inicio)
+        #expect(navigation.selectedTab == .inicio)
+        #expect(navigation.router(for: .inicio).path.isEmpty)
+        #expect(navigation.router(for: .explorar).path == [.tema("t-1")])
+
+        navigation.select(.inicio)   // já na raiz: nada muda
+        #expect(navigation.router(for: .inicio).path.isEmpty)
     }
 }
