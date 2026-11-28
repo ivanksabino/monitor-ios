@@ -89,6 +89,37 @@ struct DinheiroViewA11yTests {
         return nos
     }
 
+    /// BUG-012: os 10 meses em ordem, seguidos na leitura, e todos filhos do grupo "Escolha um mês".
+    private func conferirOrdemDosMeses(_ meses: [No], nos: [No], window: UIWindow) throws {
+        let esperados = (1...10).map { String(format: "dinheiro_cota_mes_2027-%02d", $0) }
+        #expect(meses.map(\.id) == esperados)
+        let indices = meses.compactMap { mes in nos.firstIndex { $0.objeto === mes.objeto } }
+        let inicio = indices.first ?? 0
+        #expect(indices == Array(inicio..<(inicio + 10)), "meses não contíguos: \(indices)")
+        let filhos = Self.filhosDoGrupo("dinheiro_cota_meses", em: window)
+        #expect(filhos == esperados, "filhos do grupo: \(filhos)")
+    }
+
+    /// Ids dos elementos que o contêiner `id` entrega pelo `accessibilityElements` (o que o VoiceOver percorre).
+    private static func filhosDoGrupo(_ id: String, em window: UIWindow) -> [String] {
+        var visitados = Set<ObjectIdentifier>()
+        func filhos(_ objeto: NSObject) -> [NSObject] {
+            if let elementos = objeto.accessibilityElements as? [NSObject] { return elementos }
+            let total = objeto.accessibilityElementCount()
+            guard total != NSNotFound, total > 0 else { return [] }
+            return (0..<total).compactMap { objeto.accessibilityElement(at: $0) as? NSObject }
+        }
+        func achar(_ objeto: NSObject) -> NSObject? {
+            guard visitados.insert(ObjectIdentifier(objeto)).inserted else { return nil }
+            if identificador(objeto) == id { return objeto }
+            for filho in filhos(objeto) { if let achado = achar(filho) { return achado } }
+            if let view = objeto as? UIView { for sub in view.subviews { if let achado = achar(sub) { return achado } } }
+            return nil
+        }
+        guard let grupo = achar(window) else { return [] }
+        return filhos(grupo).map(identificador)
+    }
+
     private static func identificador(_ objeto: NSObject) -> String {
         if let id = (objeto as? UIAccessibilityIdentification)?.accessibilityIdentifier, !id.isEmpty { return id }
         let seletor = NSSelectorFromString("accessibilityIdentifier")
@@ -152,6 +183,7 @@ struct DinheiroViewA11yTests {
 
         let meses = nos.filter { $0.id.hasPrefix("dinheiro_cota_mes_") }
         #expect(meses.count == 10)
+        try conferirOrdemDosMeses(meses, nos: nos, window: window)
         let outubro = try #require(no("dinheiro_cota_mes_2027-10", em: nos))
         #expect(outubro.label == "Outubro, 12,7 mil reais")
         #expect(outubro.traits.contains(.button) && outubro.traits.contains(.selected))
@@ -260,6 +292,7 @@ struct DinheiroViewA11yTests {
 
         let meses = nos.filter { $0.id.hasPrefix("dinheiro_cota_mes_") }
         #expect(meses.count == 10)
+        try conferirOrdemDosMeses(meses, nos: nos, window: window)
         let outubro = try #require(no("dinheiro_cota_mes_2027-10", em: nos))
         #expect(outubro.label == "Outubro, 12,7 mil reais")
         #expect(outubro.traits.contains(.button) && outubro.traits.contains(.selected))
