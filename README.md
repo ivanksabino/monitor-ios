@@ -171,7 +171,7 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
   (página seguinte em prioridade `utilidade`), `.seguir(id)`, `.deixarDeSeguir(id)`. Bloco desconhecido ou
   malformado vira `BlocoDTO.desconhecido`; post malformado é pulado (`itensDescartados`). `JSONEncoder.api` é o
   simétrico do `JSONDecoder.api` (snake_case + ISO 8601), usado para guardar DTOs no cache.
-- **Database** (GRDB): migrations numeradas `v0_fundacao` … `v6_dinheiro` com as tabelas `dinheiro` (`pessoa_id`, `ano`,
+- **Database** (GRDB): migrations numeradas `v0_fundacao` … `v7_bancada` com as tabelas `dinheiro` (`pessoa_id`, `ano`,
   `json` do contrato, `atualizado_em`), `pessoa` (JSON do
   contrato em `dados`), `post` (`tipo` em texto, `blocos` em JSON), `feed_pagina` (`dono` + `ordem`, `cursor`,
   `proximo_cursor`, ids em ordem), `seguido`, `fila_envio` (`tipo` + `alvo_id`, `payload` JSON). Registros são
@@ -281,7 +281,24 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   "Ver explicação" empilha `PostView` (placeholder com o título). A barra do sistema fica escondida no Perfil; o gesto de
   voltar continua só nessa pilha (modificador `.voltarComGesto()` do DesignSystem; não estende `UINavigationController`),
   e o gesto Z do VoiceOver (escape) também volta.
-- **Explorar, Entenda, Participe, Você**: placeholders (h1 + "Em construção"), um por módulo de feature.
+- **Explorar** (`FeatureExplorar`, `telas/03-explorar.md`): `ExplorarViewModel` (`state` + `send(action)`) e `ExplorarView`:
+  h1, campo de busca próprio (nome "Buscar", traço nativo `searchField` via `TracoDeCampoDeBusca`, "Limpar busca" devolve o
+  foco ao campo), "Seu estado" + "Mudar estado" (sheet `EscolherUFView` com as 27 UFs, seleção na semântica, foco devolvido ao
+  gatilho, anúncio "Mostrando a bancada de Pernambuco"; UF em `Preferences` `explorar_uf` pelo `PreferenciaDeUF`, PB na primeira
+  vez), "Sua bancada em Brasília" (h2) com o segmentado Câmara/Senado (contrato de abas, só na sessão), card com overline+total
+  num h3 só, 3 linhas de pessoa (um botão cada) e "Ver os 12 deputados da Paraíba"; card tracejado do Entenda (troca de aba via
+  `AppNavigation`), "Por tema" (grade 2 → 1 coluna em AX) e "Listas para fiscalizar" (abrem "Em breve"). Busca com debounce de
+  300 ms, mínimo de 2 caracteres, anúncio único de resultados; `explorar_busca` registra só o tamanho do termo.
+  Estados do card: esqueleto, erro com "Tentar de novo", cache + revalidando, offline com cache ("Mostrando dados salvos").
+  `BancadaView` + `BancadaViewModel` (lista completa pelo `CursorPaginator` sobre o `BancadaRepository`, rodapé `bancada_*`) e
+  `EmBreveView`. Rotas `.bancada(uf:casa:)` e `.emBreve(titulo:)`; deep links `monitorcidadao://explorar` e
+  `monitorcidadao://explorar/bancada/{uf}/{casa}` (UF/casa inválida só seleciona a aba).
+  Dados: `PessoaComPresenca`, `Bancada`, `BancadaRepository` (tabela `bancada`, migration `v7_bancada`, uma linha por página
+  como `feed_pagina`), `BuscaRepository` (só rede), fixtures `/v1/bancada` e `/v1/busca` no `APIFixtureResolver`.
+- **Entenda, Participe, Você**: placeholders (h1 + "Em construção"), um por módulo de feature.
+- **Barra de abas** (`IdentificadoresDaTabBar`): `tab_<nome>` gravado nos itens e botões da `UITabBar` na aparição e, desde o
+  BUG-013, **a cada layout da barra** (`ReaplicacaoNoLayout`: subclasse criada em tempo de execução, como o KVO, que só
+  acrescenta o `layoutSubviews`), para o id sobreviver à recriação dos itens pelo SwiftUI.
 - Strings: cada feature tem o seu String Catalog (`Sources/Feature*/Resources/Localizable.xcstrings`); rótulos das abas no
   catálogo do app.
 - Testes: `FeaturePerfilTests` (carregar, paginar até o fim, erro de página + retry, seguir otimista + reversão com
