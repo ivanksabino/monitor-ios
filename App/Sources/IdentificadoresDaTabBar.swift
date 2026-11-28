@@ -45,7 +45,11 @@ struct IdentificadoresDaTabBar: UIViewControllerRepresentable {
 
         func aplicar() {
             guard let tabBar = tabBarController?.tabBar else { return }
+            #if DEBUG
+            // Só em Debug: o id de teste serve à automação (o leitor de tela fala o nome da aba), e trocar a classe
+            // de uma view do SwiftUI em tempo de execução não é risco que valha correr no build de loja.
             ReaplicacaoNoLayout.instalar(em: tabBar)
+            #endif
             Self.aplicar(em: tabBar)
         }
 
