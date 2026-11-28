@@ -201,17 +201,19 @@ public struct ExplorarView: View {
 
     private func cardBancada(_ bancada: Bancada) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: DSSpace.sm) {
+            // Overline e total lado a lado; quando não cabem (ou em tamanho de acessibilidade), um embaixo do outro,
+            // sem quebrar a palavra do overline.
+            AdaptiveStack(spacing: DSSpace.xs, verticalAlignment: .firstTextBaseline) {
                 Text(verbatim: ExplorarTextos.grupo(bancada.casa).uppercased(with: Locale(identifier: "pt_BR")))
                     .dsFont(.overline)
                     .foregroundStyle(Color.ds(DSColor.textMuted))
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: DSSpace.sm)
                 Text(verbatim: ExplorarTextos.total(bancada.total, uf: bancada.uf))
                     .dsFont(.caption)
                     .foregroundStyle(Color.ds(DSColor.textMuted))
-                    .multilineTextAlignment(.trailing)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, DSSpace.lg)
             .padding(.top, DSSpace.md)
             .padding(.bottom, DSSpace.xs)
