@@ -43,7 +43,7 @@ public struct FixtureStore: Sendable {
     /// Fixtures copiadas para o bundle do app.
     public static func bundled(in bundle: Bundle = .main, subdirectory: String = "Fixtures") -> FixtureStore? {
         guard let url = bundle.resourceURL?.appending(path: subdirectory, directoryHint: .isDirectory),
-              FileManager.default.fileExists(atPath: url.path())
+              FileManager.default.fileExists(atPath: url.path(percentEncoded: false))
         else { return nil }
         return FixtureStore(directory: url)
     }

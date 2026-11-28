@@ -44,6 +44,25 @@ struct AppDatabaseTests {
         #expect(try await database.metadado("versao") == "3")
     }
 
+    @Test("Banco em disco numa pasta com espaço no nome persiste entre aberturas (BUG-011)")
+    func emDiscoComEspaco() async throws {
+        let pasta = FileManager.default.temporaryDirectory
+            .appending(path: "Application Support \(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: pasta) }
+
+        do {
+            let primeiro = try AppDatabase.onDisk(in: pasta)
+            try await primeiro.writer.write { db in
+                try db.execute(sql: "INSERT INTO metadados (chave, valor) VALUES ('seguidos_importados', 'sim')")
+            }
+        }
+        #expect(FileManager.default.fileExists(atPath: pasta.appending(path: "monitor.sqlite").path(percentEncoded: false)))
+
+        let reaberto = try AppDatabase.onDisk(in: pasta)
+        #expect(try await reaberto.metadado("seguidos_importados") == "sim")
+    }
+
     @Test("Tabelas do cache existem")
     func tabelas() throws {
         let database = try AppDatabase.inMemory()

@@ -15,11 +15,15 @@ public final class AppDatabase: Sendable {
     }
 
     /// Banco em arquivo dentro de Application Support.
-    public static func onDisk(fileName: String = "monitor.sqlite") throws -> AppDatabase {
-        let folder = try FileManager.default.url(
+    /// - Parameter folder: pasta do arquivo (testes); `nil` = Application Support do app, criada se faltar.
+    public static func onDisk(fileName: String = "monitor.sqlite", in folder: URL? = nil) throws -> AppDatabase {
+        let folder = try folder ?? FileManager.default.url(
             for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true
         )
-        let pool = try DatabasePool(path: folder.appending(path: fileName).path(), configuration: configuration)
+        // `path()` devolve o caminho percent-encoded ("Application%20Support"), pasta que não existe:
+        // o SQLite não abria e o app caía para o banco em memória em toda abertura (BUG-011).
+        let path = folder.appending(path: fileName).path(percentEncoded: false)
+        let pool = try DatabasePool(path: path, configuration: configuration)
         return try AppDatabase(pool)
     }
 
