@@ -43,6 +43,49 @@ struct TabBarIdentificadoresTests {
         let tabBar = try #require(barra)
         #expect((tabBar.items ?? []).map(\.accessibilityIdentifier) == esperado)
         #expect(botoes(tabBar).map(\.accessibilityIdentifier) == esperado)
+        // BUG-013: a barra do app reaplica os ids em cada layout (sobrevive à recriação dos itens pelo SwiftUI).
+        #expect(ReaplicacaoNoLayout.instalado(em: tabBar))
+        #expect(tabBar.isKind(of: UITabBar.self))
+    }
+
+    /// Itens como o SwiftUI cria: a imagem do SF Symbol traz o nome do símbolo como id (é nele que o botão cai).
+    private static func itensRecriados() -> [UITabBarItem] {
+        Routing.Tab.allCases.map { tab in
+            let imagem = UIImage(systemName: tab.icone)
+            imagem?.accessibilityIdentifier = tab.icone
+            return UITabBarItem(title: tab.titulo, image: imagem, tag: 0)
+        }
+    }
+
+    @Test("BUG-013: itens e botões recriados voltam a ter tab_<nome> no layout seguinte, sem nova aparição")
+    func idsSobrevivemARecriacao() {
+        let tabBar = UITabBar(frame: CGRect(x: 0, y: 0, width: 393, height: 83))
+        tabBar.items = Self.itensRecriados()
+        ReaplicacaoNoLayout.instalar(em: tabBar)
+        ReaplicacaoNoLayout.instalar(em: tabBar)   // idempotente
+        #expect(ReaplicacaoNoLayout.instalado(em: tabBar))
+        #expect(type(of: tabBar) == UITabBar.self, "a classe vista de fora continua a original")
+        tabBar.layoutIfNeeded()
+        let esperado = Routing.Tab.allCases.map(\.testID)
+        #expect((tabBar.items ?? []).map(\.accessibilityIdentifier) == esperado)
+        #expect(botoes(tabBar).map(\.accessibilityIdentifier) == esperado)
+
+        // O SwiftUI troca os itens (objetos novos, id só na imagem): nenhuma view aparece de novo.
+        tabBar.items = Self.itensRecriados()
+        tabBar.layoutIfNeeded()
+        #expect((tabBar.items ?? []).map(\.accessibilityIdentifier) == esperado)
+        #expect(botoes(tabBar).map(\.accessibilityIdentifier) == esperado)
+        #expect(!botoes(tabBar).contains { Routing.Tab.allCases.map(\.icone).contains($0.accessibilityIdentifier ?? "") })
+    }
+
+    @Test("Sem o gancho, a recriação perde os ids (o cenário do BUG-013)")
+    func semGanchoPerde() {
+        let tabBar = UITabBar(frame: CGRect(x: 0, y: 0, width: 393, height: 83))
+        tabBar.items = Self.itensRecriados()
+        IdentificadoresDaTabBar.Controlador.aplicar(em: tabBar)
+        tabBar.items = Self.itensRecriados()
+        tabBar.layoutIfNeeded()
+        #expect((tabBar.items ?? []).map(\.accessibilityIdentifier) != Routing.Tab.allCases.map(\.testID))
     }
 
     @Test("Aplicar numa UITabBar avulsa grava os ids nos itens")
