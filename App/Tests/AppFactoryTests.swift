@@ -3,6 +3,7 @@ import Domain
 import Foundation
 @testable import MonitorCidadao
 import Routing
+import Storage
 import Testing
 
 @MainActor
@@ -117,6 +118,47 @@ struct AppFactoryTests {
         let navigation = factory.container.navigation
         #expect(!navigation.open(url: try #require(URL(string: "https://exemplo.invalid/perfil/cam-1001"))))
         #expect(navigation.router(for: .inicio).path.isEmpty)
+    }
+
+    @Test("Deep link monitorcidadao://explorar/bancada/PE/senado: aba Explorar e a factory monta a Bancada")
+    func deepLinkBancada() throws {
+        let factory = try makeFactory()
+        let navigation = factory.container.navigation
+        #expect(navigation.open(url: try #require(URL(string: "monitorcidadao://explorar/bancada/PE/senado"))))
+        #expect(navigation.selectedTab == .explorar)
+        let router = navigation.router(for: .explorar)
+        #expect(router.path == [.bancada(uf: "PE", casa: .senado)])
+        guard case .bancada(let tela) = factory.make(try #require(router.path.last), router: router) else {
+            Issue.record("a rota da bancada deveria montar a tela Bancada")
+            return
+        }
+        #expect(tela.uf == "PE")
+        #expect(tela.casa == .senado)
+        #expect(navigation.router(for: .inicio).path.isEmpty)
+    }
+
+    @Test("Rota emBreve monta a tela Em breve com o título; a raiz do Explorar é a tela real")
+    func rotasDoExplorar() throws {
+        let factory = try makeFactory()
+        let router = Router()
+        guard case .emBreve(let tela) = factory.make(.emBreve(titulo: "Saúde"), router: router) else {
+            Issue.record("a rota emBreve deveria montar a tela Em breve")
+            return
+        }
+        #expect(tela.titulo == "Saúde")
+        guard case .explorar = factory.makeRaiz(.explorar, router: router) else {
+            Issue.record("a raiz da aba Explorar deveria ser o Explorar")
+            return
+        }
+    }
+
+    @Test("UF do Explorar nas Preferences (explorar_uf): PB na primeira vez, depois a salva")
+    func preferenciaDeUF() {
+        let preferencia = UFNasPreferencias(preferences: InMemoryPreferences())
+        #expect(preferencia.ufSalva() == "PB")
+        preferencia.salvar("PE")
+        #expect(preferencia.ufSalva() == "PE")
+        #expect(UFNasPreferencias.chave.name == "explorar_uf")
     }
 
     @Test("Cada rota vira a tela certa")

@@ -55,15 +55,18 @@ final class AppContainer {
 
     private static let logger = Logger(subsystem: "dev.monitorcidadao.app", category: "AppContainer")
 
-    /// - Parameter database: injetado nos testes (`.inMemory()`). `nil` abre o banco em disco do app.
+    /// - Parameters:
+    ///   - database: injetado nos testes (`.inMemory()`). `nil` abre o banco em disco do app.
+    ///   - preferences: injetadas nos testes (`InMemoryPreferences`). `nil` usa o `UserDefaults` do app.
     init(
         environment: APIEnvironment = .padrao,
         launchArguments: [String] = ProcessInfo.processInfo.arguments,
         bundle: Bundle = .main,
-        database: AppDatabase? = nil
+        database: AppDatabase? = nil,
+        preferences: (any Preferences)? = nil
     ) {
         self.environment = environment
-        preferences = UserDefaultsPreferences()
+        self.preferences = preferences ?? UserDefaultsPreferences()
         secrets = KeychainSecretStore()
 
         #if DEBUG
@@ -111,7 +114,7 @@ final class AppContainer {
         dinheiroRepository = DefaultDinheiroRepository(client: httpClient, database: database)
         bancadaRepository = DefaultBancadaRepository(client: httpClient, database: database)
         buscaRepository = DefaultBuscaRepository(client: httpClient)
-        preferenciaDeUF = UFNasPreferencias(preferences: preferences)
+        preferenciaDeUF = UFNasPreferencias(preferences: self.preferences)
         let seguindoRepository = DefaultSeguindoRepository(client: httpClient, database: database)
         self.seguindoRepository = seguindoRepository
         importacaoDeSeguidos = DefaultImportacaoDeSeguidos(repository: seguindoRepository)
