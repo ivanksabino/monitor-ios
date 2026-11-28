@@ -1,6 +1,774 @@
 {
   "sourceLanguage" : "pt-BR",
   "strings" : {
+    "bancada.carregando" : {
+      "comment" : "Primeira carga da lista da bancada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando a bancada"
+          }
+        }
+      }
+    },
+    "bancada.carregando_mais" : {
+      "comment" : "Rodapé: próxima página a caminho",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando mais parlamentares"
+          }
+        }
+      }
+    },
+    "bancada.erro" : {
+      "comment" : "Erro da primeira página da bancada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar a bancada."
+          }
+        }
+      }
+    },
+    "bancada.erro_pagina" : {
+      "comment" : "Rodapé: próxima página falhou",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar mais parlamentares."
+          }
+        }
+      }
+    },
+    "bancada.fim.camara %lld" : {
+      "comment" : "Fim da lista da bancada da Câmara (o estado vem depois)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Você viu o único deputado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Você viu os %lld deputados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bancada.fim.senado %lld" : {
+      "comment" : "Fim da lista da bancada do Senado (o estado vem depois)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Você viu o único senador"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Você viu os %lld senadores"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "em_breve.texto" : {
+      "comment" : "Corpo da tela Em breve",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta lista chega na próxima versão. Enquanto isso, a bancada do seu estado está no Explorar."
+          }
+        }
+      }
+    },
+    "explorar.bancada.carregando" : {
+      "comment" : "Esqueleto do card da bancada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando a bancada"
+          }
+        }
+      }
+    },
+    "explorar.bancada.erro" : {
+      "comment" : "Erro do card da bancada sem cache",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar a bancada."
+          }
+        }
+      }
+    },
+    "explorar.bancada.titulo" : {
+      "comment" : "Título (h2) da seção da bancada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua bancada em Brasília"
+          }
+        }
+      }
+    },
+    "explorar.bancada.vazia" : {
+      "comment" : "Card da bancada sem ninguém",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum parlamentar encontrado para este estado."
+          }
+        }
+      }
+    },
+    "explorar.busca.buscando" : {
+      "comment" : "Indicador da busca em andamento",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando"
+          }
+        }
+      }
+    },
+    "explorar.busca.erro" : {
+      "comment" : "Falha da busca",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível buscar."
+          }
+        }
+      }
+    },
+    "explorar.busca.label" : {
+      "comment" : "Nome acessível do campo de busca",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        }
+      }
+    },
+    "explorar.busca.limpar" : {
+      "comment" : "Botão (x) que limpa a busca",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar busca"
+          }
+        }
+      }
+    },
+    "explorar.busca.nenhum" : {
+      "comment" : "Anúncio: busca sem resultado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum resultado"
+          }
+        }
+      }
+    },
+    "explorar.busca.placeholder" : {
+      "comment" : "Placeholder do campo de busca",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputado, senador, partido ou estado"
+          }
+        }
+      }
+    },
+    "explorar.busca.resultados %lld" : {
+      "comment" : "Anúncio: quantos resultados a busca trouxe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld resultado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld resultados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "explorar.busca.titulo_resultados" : {
+      "comment" : "Título (h2, só para o leitor) da lista de resultados",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados da busca"
+          }
+        }
+      }
+    },
+    "explorar.busca.vazio %@" : {
+      "comment" : "Busca sem resultado; %@ = termo digitado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém encontrado para “%@”. A busca é por nome, partido ou estado."
+          }
+        }
+      }
+    },
+    "explorar.casa.camara" : {
+      "comment" : "Segmento Câmara",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara"
+          }
+        }
+      }
+    },
+    "explorar.casa.grupo" : {
+      "comment" : "Nome do grupo do segmentado Câmara/Senado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casa do Congresso"
+          }
+        }
+      }
+    },
+    "explorar.casa.senado" : {
+      "comment" : "Segmento Senado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senado"
+          }
+        }
+      }
+    },
+    "explorar.com_uf %@ %@" : {
+      "comment" : "Texto seguido do estado com preposição (Deputados federais da Paraíba)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "explorar.dados_salvos" : {
+      "comment" : "Aviso de cache com a rede indisponível",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrando dados salvos"
+          }
+        }
+      }
+    },
+    "explorar.entenda.label %@ %@" : {
+      "comment" : "Nome acessível do card tracejado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "explorar.entenda.texto" : {
+      "comment" : "Card tracejado (texto)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Monitor acompanha só o Congresso. Para entender o que cada um faz e como cobrar, veja o Entenda."
+          }
+        }
+      }
+    },
+    "explorar.entenda.titulo" : {
+      "comment" : "Card tracejado (título)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E o vereador? E o deputado estadual?"
+          }
+        }
+      }
+    },
+    "explorar.grupo.camara" : {
+      "comment" : "Overline (h3) do card da Câmara",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputados federais"
+          }
+        }
+      }
+    },
+    "explorar.grupo.senado" : {
+      "comment" : "Overline (h3) do card do Senado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senadores"
+          }
+        }
+      }
+    },
+    "explorar.grupo.total %lld %@" : {
+      "comment" : "Total da bancada; %2$@ = estado com preposição (da Paraíba)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "explorar.lista.emendas_bancada.fonte %@" : {
+      "comment" : "Fonte da lista; %@ = estado com preposição",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por município %@ · Portal da Transparência · atualizado na segunda"
+          }
+        }
+      }
+    },
+    "explorar.lista.emendas_bancada.fonte.label %@" : {
+      "comment" : "Fonte da lista, falada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por município %@, Portal da Transparência, atualizado na segunda"
+          }
+        }
+      }
+    },
+    "explorar.lista.emendas_bancada.titulo" : {
+      "comment" : "Lista",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde foram as emendas da bancada"
+          }
+        }
+      }
+    },
+    "explorar.lista.faltas_outubro.fonte %@" : {
+      "comment" : "Fonte da lista; %@ = estado com preposição",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputados %@ · Câmara · atualizado hoje"
+          }
+        }
+      }
+    },
+    "explorar.lista.faltas_outubro.fonte.label %@" : {
+      "comment" : "Fonte da lista, falada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputados %@, Câmara, atualizado hoje"
+          }
+        }
+      }
+    },
+    "explorar.lista.faltas_outubro.titulo" : {
+      "comment" : "Lista",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem mais faltou em outubro"
+          }
+        }
+      }
+    },
+    "explorar.lista.gastos_cota.fonte %@" : {
+      "comment" : "Fonte da lista; %@ = estado com preposição",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputados %@ · Câmara · atualizado ontem"
+          }
+        }
+      }
+    },
+    "explorar.lista.gastos_cota.fonte.label %@" : {
+      "comment" : "Fonte da lista, falada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deputados %@, Câmara, atualizado ontem"
+          }
+        }
+      }
+    },
+    "explorar.lista.gastos_cota.titulo" : {
+      "comment" : "Lista",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maiores gastos da cota em 2027"
+          }
+        }
+      }
+    },
+    "explorar.lista.label %@ %@" : {
+      "comment" : "Nome acessível da linha de lista: título. fonte",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@"
+          }
+        }
+      }
+    },
+    "explorar.lista.projetos_semana.fonte" : {
+      "comment" : "Fonte da lista",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara e Senado · atualizado há 2 h"
+          }
+        }
+      }
+    },
+    "explorar.lista.projetos_semana.fonte.label" : {
+      "comment" : "Fonte da lista, falada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmara e Senado, atualizado há 2 horas"
+          }
+        }
+      }
+    },
+    "explorar.lista.projetos_semana.titulo" : {
+      "comment" : "Lista",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projetos que andaram nesta semana"
+          }
+        }
+      }
+    },
+    "explorar.listas.nota" : {
+      "comment" : "Nota abaixo das listas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As listas mostram o dado como saiu da fonte, sem nota nem selo de bom ou ruim. Cada número abre a origem."
+          }
+        }
+      }
+    },
+    "explorar.listas.titulo" : {
+      "comment" : "Título (h2) das listas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listas para fiscalizar"
+          }
+        }
+      }
+    },
+    "explorar.partes %@ %@" : {
+      "comment" : "Junta duas partes de um nome acessível",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "explorar.pessoa.subtitulo %@ %@" : {
+      "comment" : "Subtítulo da linha na bancada: cargo · partido",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "explorar.presenca.label %lld" : {
+      "comment" : "Presença falada na linha",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% de presença"
+          }
+        }
+      }
+    },
+    "explorar.presenca.rotulo" : {
+      "comment" : "Rótulo do valor de presença",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "presença"
+          }
+        }
+      }
+    },
+    "explorar.presenca.valor %lld" : {
+      "comment" : "Valor de presença na linha",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
+    },
+    "explorar.tema.educacao" : {
+      "comment" : "Tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Educação"
+          }
+        }
+      }
+    },
+    "explorar.tema.impostos" : {
+      "comment" : "Tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostos"
+          }
+        }
+      }
+    },
+    "explorar.tema.meio_ambiente" : {
+      "comment" : "Tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meio ambiente"
+          }
+        }
+      }
+    },
+    "explorar.tema.projetos %lld" : {
+      "comment" : "Projetos em tramitação no tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projeto andando"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projetos andando"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "explorar.tema.saude" : {
+      "comment" : "Tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saúde"
+          }
+        }
+      }
+    },
+    "explorar.tema.seguranca" : {
+      "comment" : "Tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segurança"
+          }
+        }
+      }
+    },
+    "explorar.tema.transporte" : {
+      "comment" : "Tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transporte"
+          }
+        }
+      }
+    },
+    "explorar.temas.titulo" : {
+      "comment" : "Título (h2) da seção de temas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por tema"
+          }
+        }
+      }
+    },
+    "explorar.tentar_de_novo" : {
+      "comment" : "Botão de nova tentativa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
     "explorar.titulo" : {
       "comment" : "Título (h1) da aba Explorar",
       "extractionState" : "manual",
@@ -9,6 +777,114 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Explorar"
+          }
+        }
+      }
+    },
+    "explorar.uf.anuncio %@" : {
+      "comment" : "Anúncio depois de trocar de estado; %@ = estado com preposição (de Pernambuco)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrando a bancada %@"
+          }
+        }
+      }
+    },
+    "explorar.uf.linha %@" : {
+      "comment" : "Linha do estado escolhido; %@ = nome do estado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu estado: %@"
+          }
+        }
+      }
+    },
+    "explorar.uf.mudar" : {
+      "comment" : "Botão que abre a lista de estados",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar estado"
+          }
+        }
+      }
+    },
+    "explorar.uf.sheet.fechar" : {
+      "comment" : "Fechar a sheet de estados",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "explorar.uf.sheet.titulo" : {
+      "comment" : "Título (h1) da sheet de estados",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu estado"
+          }
+        }
+      }
+    },
+    "explorar.ver_todos.camara %lld" : {
+      "comment" : "Link do card da Câmara (o estado vem depois)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver o único deputado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver os %lld deputados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "explorar.ver_todos.senado %lld" : {
+      "comment" : "Link do card do Senado (o estado vem depois)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver o único senador"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ver os %lld senadores"
+                }
+              }
+            }
           }
         }
       }

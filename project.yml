@@ -127,5 +127,6 @@ schemes:
         - package: MonitorKit/DesignSystemTests
         - package: MonitorKit/FeaturePerfilTests
         - package: MonitorKit/FeatureFeedTests
+        - package: MonitorKit/FeatureExplorarTests
     archive:
       config: Release

@@ -40,6 +40,8 @@ final class AppFactory {
         switch route {
         case .perfil(let id, let secao): .perfil(makePerfil(id, secao: secao, router: router))
         case .post(let id): .post(makePost(id, router: router))
+        case .bancada(let uf, let casa): .bancada(makeBancada(uf: uf, casa: casa, router: router))
+        case .emBreve(let titulo): .emBreve(makeEmBreve(titulo: titulo, router: router))
         case .tema, .veiculos: .emConstrucao(EmConstrucaoView(titulo: String(localized: "tela.em_breve"), testID: "em_breve_titulo"))
         }
     }
@@ -107,8 +109,35 @@ extension AppFactory: PerfilFactory {
     }
 }
 
-extension AppFactory: ExplorarFactory, EntendaFactory, ParticipeFactory, VoceFactory {
-    func makeExplorar(router: Router) -> ExplorarView { ExplorarView() }
+extension AppFactory: ExplorarFactory {
+    func makeExplorar(router: Router) -> ExplorarView {
+        ExplorarView(viewModel: ExplorarViewModel(
+            bancadas: container.bancadaRepository,
+            buscas: container.buscaRepository,
+            preferencia: container.preferenciaDeUF,
+            router: router,
+            navigation: container.navigation,
+            analytics: container.analytics,
+            announcer: container.announcer
+        ))
+    }
+
+    func makeBancada(uf: String, casa: Casa, router: Router) -> BancadaView {
+        BancadaView(viewModel: BancadaViewModel(
+            uf: uf,
+            casa: casa,
+            lista: container.makePaginatorBancada(uf: uf, casa: casa),
+            router: router,
+            analytics: container.analytics
+        ))
+    }
+
+    func makeEmBreve(titulo: String, router: Router) -> EmBreveView {
+        EmBreveView(titulo: titulo)
+    }
+}
+
+extension AppFactory: EntendaFactory, ParticipeFactory, VoceFactory {
     func makeEntenda(router: Router) -> EntendaView { EntendaView() }
     func makeParticipe(router: Router) -> ParticipeView { ParticipeView() }
     func makeVoce(router: Router) -> VoceView { VoceView() }
@@ -137,12 +166,16 @@ enum RaizDaAba: View {
 enum TelaDaRota: View {
     case perfil(PerfilView)
     case post(PostView)
+    case bancada(BancadaView)
+    case emBreve(EmBreveView)
     case emConstrucao(EmConstrucaoView)
 
     var body: some View {
         switch self {
         case .perfil(let view): view
         case .post(let view): view
+        case .bancada(let view): view
+        case .emBreve(let view): view
         case .emConstrucao(let view): view
         }
     }

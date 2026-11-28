@@ -39,6 +39,10 @@ final class AppContainer {
     let pessoaRepository: any PessoaRepository
     let postsRepository: any PostsRepository
     let dinheiroRepository: any DinheiroRepository
+    /// Aba Explorar: bancada (cache na tabela `bancada`), busca (só rede) e a UF escolhida (`explorar_uf`).
+    let bancadaRepository: any BancadaRepository
+    let buscaRepository: any BuscaRepository
+    let preferenciaDeUF: any PreferenciaDeUF
     let seguindoRepository: DefaultSeguindoRepository
     /// Importação inicial de `GET /v1/seguindo`, com status observável (o Início mostra carregando/erro).
     let importacaoDeSeguidos: DefaultImportacaoDeSeguidos
@@ -105,6 +109,9 @@ final class AppContainer {
         self.pessoaRepository = pessoaRepository
         postsRepository = DefaultPostsRepository(client: httpClient, database: database)
         dinheiroRepository = DefaultDinheiroRepository(client: httpClient, database: database)
+        bancadaRepository = DefaultBancadaRepository(client: httpClient, database: database)
+        buscaRepository = DefaultBuscaRepository(client: httpClient)
+        preferenciaDeUF = UFNasPreferencias(preferences: preferences)
         let seguindoRepository = DefaultSeguindoRepository(client: httpClient, database: database)
         self.seguindoRepository = seguindoRepository
         importacaoDeSeguidos = DefaultImportacaoDeSeguidos(repository: seguindoRepository)
@@ -118,6 +125,11 @@ final class AppContainer {
     /// Lista paginada dos posts de uma pessoa (cache em `feed_pagina` + rede). Uma por tela de Perfil.
     func makePaginatorPosts(_ pessoa: Pessoa.ID) -> CursorPaginator<Post> {
         CursorPaginator(source: .posts(de: pessoa, repository: postsRepository))
+    }
+
+    /// Lista completa da bancada de uma UF numa casa (cache na tabela `bancada` + rede). Uma por tela "Bancada".
+    func makePaginatorBancada(uf: String, casa: Casa) -> CursorPaginator<PessoaComPresenca> {
+        CursorPaginator(source: .bancada(uf: uf, casa: casa, repository: bancadaRepository))
     }
 
     /// Tarefas de abertura do app: traz os seguidos iniciais (uma vez só) e reenvia a fila de "seguir".
@@ -212,6 +224,20 @@ struct SecretTokenStore: TokenStore {
         } else {
             try? secrets.remove(Self.account)
         }
+    }
+}
+
+/// UF do "Seu estado" do Explorar nas `Preferences` do aparelho (chave `explorar_uf`; PB na primeira abertura).
+struct UFNasPreferencias: PreferenciaDeUF {
+    static let chave = PreferenceKey<String>("explorar_uf", default: UnidadeFederativa.padrao)
+    let preferences: any Preferences
+
+    func ufSalva() -> String {
+        UnidadeFederativa.sigla(preferences.value(for: Self.chave)) ?? UnidadeFederativa.padrao
+    }
+
+    func salvar(_ uf: String) {
+        preferences.set(uf, for: Self.chave)
     }
 }
 

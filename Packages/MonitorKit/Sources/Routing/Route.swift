@@ -20,6 +20,11 @@ public enum Route: Hashable, Sendable {
     case post(Post.ID)
     case tema(Tema.ID)
     case veiculos
+    /// Lista completa da bancada federal de uma UF numa casa (Explorar → "Ver os 12 deputados da Paraíba").
+    /// `uf` em maiúsculas (`"PB"`).
+    case bancada(uf: String, casa: Casa)
+    /// Tela "Em breve" com o título recebido (temas e listas do Explorar, F1.5).
+    case emBreve(titulo: String)
 }
 
 /// Conteúdo apresentado como sheet sobre a aba.
