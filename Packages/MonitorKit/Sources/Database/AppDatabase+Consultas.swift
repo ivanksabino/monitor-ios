@@ -56,6 +56,41 @@ extension AppDatabase {
     }
 }
 
+// MARK: - bancada
+
+extension AppDatabase {
+    /// Grava uma página da bancada de (`uf`, `casa`), com a mesma regra do `salvarPagina` dos posts:
+    /// sem cursor (primeira página) recomeça a lista; com cursor, entra depois da página que aponta para ele e
+    /// as seguintes saem. Página sem onde se encaixar (resposta velha depois de um refresh) **não é gravada**.
+    /// - Returns: `false` se a página foi descartada.
+    @discardableResult
+    public func salvarPaginaBancada(_ pagina: BancadaPaginaRecord) async throws -> Bool {
+        try await writer.write { db in
+            let paginas = BancadaPaginaRecord.filter(Column("uf") == pagina.uf && Column("casa") == pagina.casa)
+            var registro = pagina
+            if let cursor = pagina.cursor {
+                guard let anterior = try paginas.filter(Column("proximo_cursor") == cursor).fetchOne(db) else { return false }
+                registro.ordem = anterior.ordem + 1
+            } else {
+                registro.ordem = 0
+            }
+            try paginas.filter(Column("ordem") >= registro.ordem).deleteAll(db)
+            try registro.insert(db)
+            return true
+        }
+    }
+
+    /// Páginas salvas de (`uf`, `casa`), em ordem (vazio = nada salvo).
+    public func bancadaSalva(uf: String, casa: String) async throws -> [BancadaPaginaRecord] {
+        try await writer.read { db in
+            try BancadaPaginaRecord
+                .filter(Column("uf") == uf && Column("casa") == casa)
+                .order(Column("ordem"))
+                .fetchAll(db)
+        }
+    }
+}
+
 // MARK: - post + feed_pagina
 
 /// Páginas salvas de uma lista, juntas: posts em ordem (sem repetir id) e o cursor da página seguinte.

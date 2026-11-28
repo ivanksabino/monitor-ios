@@ -48,3 +48,27 @@ extension Endpoint where Response == DinheiroDTO {
         Endpoint(path: "/v1/pessoas/\(segmento(id))/dinheiro", cachePolicy: cachePolicy)
     }
 }
+
+extension Endpoint where Response == BancadaDTO {
+    /// `GET /v1/bancada?uf={UF}&casa={camara|senado}&cursor={c}`. Sem cursor = primeira página.
+    /// Página seguinte sai em `utilidade` (a tela visível vem antes).
+    public static func bancada(uf: String, casa: String, cursor: String?, cachePolicy: EndpointCachePolicy = .padrao) -> Self {
+        Endpoint(
+            path: "/v1/bancada",
+            query: [
+                URLQueryItem(name: "uf", value: uf),
+                URLQueryItem(name: "casa", value: casa),
+                URLQueryItem(name: "cursor", value: cursor),
+            ],
+            priority: cursor == nil ? .alta : .utilidade,
+            cachePolicy: cachePolicy
+        )
+    }
+}
+
+extension Endpoint where Response == BuscaDTO {
+    /// `GET /v1/busca?q={termo}`. O termo vai só na query (nunca em log nem analytics).
+    public static func busca(_ termo: String) -> Self {
+        Endpoint(path: "/v1/busca", query: [URLQueryItem(name: "q", value: termo)])
+    }
+}

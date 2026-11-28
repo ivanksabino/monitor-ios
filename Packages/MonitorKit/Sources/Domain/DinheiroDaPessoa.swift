@@ -10,7 +10,7 @@ import Foundation
 
 /// Casa legislativa (muda textos: "na Câmara"/"no Senado", "deputados"/"senadores").
 /// Valor desconhecido → textos da Câmara.
-public enum Casa: String, Sendable, Hashable {
+public enum Casa: String, Sendable, Hashable, CaseIterable {
     case camara
     case senado
 

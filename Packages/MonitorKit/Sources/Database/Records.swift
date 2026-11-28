@@ -151,3 +151,36 @@ public struct DinheiroRecord: Codable, Sendable, Hashable, FetchableRecord, Pers
         self.atualizadoEm = atualizadoEm
     }
 }
+
+/// Tabela `bancada`: uma página de `GET /v1/bancada` por (`uf`, `casa`, `ordem`). `itens` guarda o JSON dos itens
+/// do contrato, em ordem; `total` é o tamanho da bancada inteira.
+public struct BancadaPaginaRecord: Codable, Sendable, Hashable, FetchableRecord, PersistableRecord {
+    public static let databaseTableName = "bancada"
+    public static let databaseColumnDecodingStrategy = DatabaseColumnDecodingStrategy.convertFromSnakeCase
+    public static let databaseColumnEncodingStrategy = DatabaseColumnEncodingStrategy.convertToSnakeCase
+
+    public var uf: String
+    public var casa: String
+    public var ordem: Int
+    public var cursor: String?
+    public var proximoCursor: String?
+    public var total: Int
+    public var itens: String
+    public var atualizadoEm: Date?
+    public var salvoEm: Date
+
+    public init(
+        uf: String, casa: String, ordem: Int, cursor: String?, proximoCursor: String?,
+        total: Int, itens: String, atualizadoEm: Date?, salvoEm: Date
+    ) {
+        self.uf = uf
+        self.casa = casa
+        self.ordem = ordem
+        self.cursor = cursor
+        self.proximoCursor = proximoCursor
+        self.total = total
+        self.itens = itens
+        self.atualizadoEm = atualizadoEm
+        self.salvoEm = salvoEm
+    }
+}
