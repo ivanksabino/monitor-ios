@@ -176,3 +176,60 @@ struct AppNavigationTests {
         #expect(navigation.router(for: .inicio).path.isEmpty)
     }
 }
+
+@Suite("Deep links do Explorar")
+struct DeepLinkExplorarTests {
+    @Test("monitorcidadao://explorar seleciona a aba, na raiz")
+    func aba() throws {
+        let link = try #require(DeepLink(url: URL(string: "monitorcidadao://explorar")!))
+        #expect(link.tab == .explorar)
+        #expect(link.stack.isEmpty)
+    }
+
+    @Test("monitorcidadao://explorar/bancada/{uf}/{casa} empilha a Bancada", arguments: [
+        ("monitorcidadao://explorar/bancada/PB/camara", "PB", Casa.camara),
+        ("monitorcidadao://explorar/bancada/PE/senado", "PE", Casa.senado),
+        ("monitorcidadao://explorar/bancada/pb/Senado", "PB", Casa.senado),
+    ])
+    func bancada(url: String, uf: String, casa: Casa) throws {
+        let link = try #require(DeepLink(url: URL(string: url)!))
+        #expect(link.tab == .explorar)
+        #expect(link.stack == [.bancada(uf: uf, casa: casa)])
+    }
+
+    @Test("UF ou casa inválida (ou outro caminho) só seleciona a aba", arguments: [
+        "monitorcidadao://explorar/bancada/XX/camara",
+        "monitorcidadao://explorar/bancada/PB/assembleia",
+        "monitorcidadao://explorar/bancada/PB",
+        "monitorcidadao://explorar/qualquer",
+    ])
+    func invalida(url: String) throws {
+        let link = try #require(DeepLink(url: URL(string: url)!))
+        #expect(link.tab == .explorar)
+        #expect(link.stack.isEmpty)
+    }
+
+    @Test("Deep link troca a pilha da aba Explorar e fecha a sheet dela")
+    @MainActor
+    func aplica() throws {
+        let navigation = AppNavigation()
+        let explorar = navigation.router(for: .explorar)
+        explorar.push(.emBreve(titulo: "Saúde"))
+        #expect(navigation.open(url: URL(string: "monitorcidadao://explorar/bancada/PE/camara")!))
+        #expect(navigation.selectedTab == .explorar)
+        #expect(explorar.path == [.bancada(uf: "PE", casa: .camara)])
+        #expect(navigation.router(for: .inicio).path.isEmpty)
+        #expect(navigation.open(url: URL(string: "monitorcidadao://explorar")!))
+        #expect(explorar.path.isEmpty)
+    }
+
+    @Test("UnidadeFederativa: 27 siglas na ordem dos nomes; sigla em maiúsculas")
+    func unidadesFederativas() {
+        #expect(UnidadeFederativa.siglas.count == 27)
+        #expect(Set(UnidadeFederativa.siglas).count == 27)
+        #expect(UnidadeFederativa.siglas.first == "AC")
+        #expect(UnidadeFederativa.siglas.last == "TO")
+        #expect(UnidadeFederativa.sigla("pe") == "PE")
+        #expect(UnidadeFederativa.sigla("XX") == nil)
+    }
+}

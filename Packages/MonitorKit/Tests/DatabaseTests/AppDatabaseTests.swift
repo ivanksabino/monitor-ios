@@ -8,7 +8,7 @@ struct AppDatabaseTests {
     @Test("Abre em memória e aplica as migrations numeradas, em ordem")
     func abreEMigra() throws {
         let database = try AppDatabase.inMemory()
-        let esperadas = ["v0_fundacao", "v1_pessoa", "v2_post", "v3_feed_pagina", "v4_seguido", "v5_fila_envio", "v6_dinheiro"]
+        let esperadas = ["v0_fundacao", "v1_pessoa", "v2_post", "v3_feed_pagina", "v4_seguido", "v5_fila_envio", "v6_dinheiro", "v7_bancada"]
         #expect(AppDatabase.migrations == esperadas)
         #expect(try database.appliedMigrations() == esperadas)
     }
