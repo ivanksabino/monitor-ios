@@ -9,6 +9,18 @@ public enum AnalyticsScreen: String, Sendable, Hashable, CaseIterable {
     case voce
     case perfil
     case post
+    /// Lista completa da bancada (Explorar → "Ver todos").
+    case bancada
+}
+
+/// De onde o Explorar abriu um Perfil (`explorar_abriu_perfil`).
+public enum OrigemPerfilExplorar: String, Sendable, Hashable, CaseIterable {
+    /// Card "Sua bancada em Brasília".
+    case bancada
+    /// Resultado da busca.
+    case busca
+    /// Tela "Bancada" (Ver todos).
+    case listaCompleta = "lista_completa"
 }
 
 /// Catálogo tipado de eventos. Nome e parâmetros são o contrato com o painel de analytics:
@@ -30,6 +42,14 @@ public enum AnalyticsEvent: Sendable, Hashable {
     case selecionouMesCota(pessoaID: String, mes: String)
     /// Link para fora do app (`destino`: `notas_cota` = lista de notas da cota no site da casa).
     case abriuLinkExterno(pessoaID: String, destino: String)
+    /// Busca do Explorar com resposta. **Nunca** o termo (opinião política é dado sensível): só o tamanho dele e
+    /// quantos resultados vieram.
+    case explorarBusca(tamanhoTermo: Int, resultados: Int)
+    /// Escolheu outra UF em "Seu estado" (sigla).
+    case explorarMudouUF(uf: String)
+    /// Trocou o segmentado Câmara/Senado (`camara` | `senado`).
+    case explorarCasa(casa: String)
+    case explorarAbriuPerfil(origem: OrigemPerfilExplorar)
 
     /// Nome do evento em snake_case.
     public var name: String {
@@ -48,6 +68,10 @@ public enum AnalyticsEvent: Sendable, Hashable {
         case .erroDeRede: "erro_de_rede"
         case .selecionouMesCota: "selecionou_mes_cota"
         case .abriuLinkExterno: "abriu_link_externo"
+        case .explorarBusca: "explorar_busca"
+        case .explorarMudouUF: "explorar_mudou_uf"
+        case .explorarCasa: "explorar_casa"
+        case .explorarAbriuPerfil: "explorar_abriu_perfil"
         }
     }
 
@@ -73,6 +97,14 @@ public enum AnalyticsEvent: Sendable, Hashable {
             ["pessoa_id": id, "mes": mes]
         case .abriuLinkExterno(let id, let destino):
             ["pessoa_id": id, "destino": destino]
+        case .explorarBusca(let tamanho, let resultados):
+            ["tamanho_termo": String(tamanho), "resultados": String(resultados)]
+        case .explorarMudouUF(let uf):
+            ["uf": uf]
+        case .explorarCasa(let casa):
+            ["casa": casa]
+        case .explorarAbriuPerfil(let origem):
+            ["origem": origem.rawValue]
         }
     }
 }
