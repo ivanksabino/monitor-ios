@@ -13,6 +13,8 @@ import Synchronization
 /// | `GET /v1/pessoas/{id}/posts?cursor={c}` | `posts_{id}_{c}.json` |
 /// | `POST`/`DELETE /v1/seguindo/{id}` | `204` |
 /// | `GET /v1/pessoas/{id}/dinheiro` | `dinheiro_{id}.json` (variantes em `VarianteDinheiro`) |
+/// | `GET /v1/bancada?uf={UF}&casa={casa}[&cursor={c}]` | `bancada_{UF}_{casa}_{c}.json` (sem cursor = `p1`); UF válida sem arquivo → bancada vazia; UF ou casa inválida → `400` |
+/// | `GET /v1/busca?q={termo}` | `busca_{termo normalizado}.json`, senão `busca__vazio.json`; `q` com menos de 2 caracteres → `400` |
 ///
 /// Rota ou arquivo inexistente → `nil` (o `FixtureURLProtocol` responde 404 no formato do contrato).
 public struct APIFixtureResolver: FixtureResolver {
@@ -46,13 +48,17 @@ public struct APIFixtureResolver: FixtureResolver {
         else { return nil }
         let segments = url.pathComponents.filter { $0 != "/" }
         guard segments.first == "v1", segments.dropFirst().allSatisfy(Self.isSafe) else { return nil }
-        let cursor = URLComponents(url: url, resolvingAgainstBaseURL: false)?
-            .queryItems?.first { $0.name == "cursor" }?.value
+        let queryItems = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let cursor = queryItems.first { $0.name == "cursor" }?.value
 
         let path = Array(segments.dropFirst())
         switch (method, path.count) {
         case (.get, 1) where path[0] == "seguindo":
             return json("seguindo.json", store)
+        case (.get, 1) where path[0] == "bancada":
+            return respostaBancada(queryItems, cursor: cursor, store)
+        case (.get, 1) where path[0] == "busca":
+            return respostaBusca(queryItems.first { $0.name == "q" }?.value ?? "", store)
         case (.get, 2) where path[0] == "pessoas":
             return json("pessoa_\(path[1]).json", store)
         case (.get, 3) where path[0] == "pessoas" && path[2] == "dinheiro":
@@ -84,6 +90,49 @@ public struct APIFixtureResolver: FixtureResolver {
             )
         }
     }
+
+    // MARK: - Explorar
+
+    /// `bancada_{UF}_{casa}_{p1|p2…}.json`. UF válida (uma das 27) sem arquivo na primeira página → bancada vazia
+    /// (`total: 0`); cursor sem arquivo → 404, como os posts (D-32).
+    private func respostaBancada(_ query: [URLQueryItem], cursor: String?, _ store: FixtureStore) -> FixtureResponse? {
+        let uf = query.first { $0.name == "uf" }?.value ?? ""
+        let casa = query.first { $0.name == "casa" }?.value ?? ""
+        guard Self.siglasUF.contains(uf), ["camara", "senado"].contains(casa) else {
+            return .erro(status: 400, codigo: "parametro_invalido", mensagem: "UF ou casa inválida")
+        }
+        let pagina = cursor ?? "p1"
+        guard Self.isSafe(pagina) else { return nil }
+        if let arquivo = json("bancada_\(uf)_\(casa)_\(pagina).json", store) { return arquivo }
+        guard cursor == nil else { return nil }
+        let vazia: [String: Any] = ["uf": uf, "casa": casa, "total": 0, "itens": [Any](), "proximo_cursor": NSNull()]
+        return (try? JSONSerialization.data(withJSONObject: vazia, options: [.sortedKeys])).map { FixtureResponse.json($0) }
+    }
+
+    /// `busca_{termo}.json` com o termo normalizado; sem arquivo → `busca__vazio.json` (`itens: []`).
+    private func respostaBusca(_ termo: String, _ store: FixtureStore) -> FixtureResponse? {
+        guard termo.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2 else {
+            return .erro(status: 400, codigo: "parametro_invalido", mensagem: "Termo de busca com menos de 2 caracteres")
+        }
+        let normalizado = Self.normalizarTermo(termo)
+        if Self.isSafe(normalizado), let arquivo = json("busca_\(normalizado).json", store) { return arquivo }
+        return json("busca__vazio.json", store)
+    }
+
+    /// Minúsculas, sem acento, espaços → `_` (`api.md` § Explorar): "Paraíba" → "paraiba", "Ana  Ribeiro" → "ana_ribeiro".
+    static func normalizarTermo(_ termo: String) -> String {
+        termo
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pt_BR"))
+            .lowercased()
+            .split(whereSeparator: \.isWhitespace)
+            .joined(separator: "_")
+    }
+
+    /// As 27 UFs (o resolver não importa o Domain).
+    static let siglasUF: Set<String> = [
+        "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
+        "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+    ]
 
     private func json(_ name: String, _ store: FixtureStore) -> FixtureResponse? {
         store.data(named: name).map { FixtureResponse.json($0) }
