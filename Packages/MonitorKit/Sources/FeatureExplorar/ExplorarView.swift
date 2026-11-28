@@ -111,6 +111,7 @@ public struct ExplorarView: View {
             .frame(minHeight: 48)
             .accessibilityLabel(Text(verbatim: L10n.tr("explorar.busca.label")))
             .accessibilityAddTraits(.isSearchField)
+            .background(TracoDeCampoDeBusca().accessibilityHidden(true))
             .accessibilityIdentifier("explorar_busca")
             .accessibilityFocused($foco, equals: .busca)
             if !texto.isEmpty {
