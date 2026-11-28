@@ -37,15 +37,18 @@ public struct ListFooterTexts: Sendable, Equatable {
 }
 
 /// Rodapé de lista paginada (a11y-nativo §9): o carregamento da próxima página **não rouba foco nem anuncia**;
-/// erro de página tem "Tentar de novo" focável no fim da lista (`lista_erro_tentar`); fim = `lista_fim`.
+/// erro de página tem "Tentar de novo" focável no fim da lista (`<prefixo>_erro_tentar`); fim = `<prefixo>_fim`.
 public struct ListFooter: View {
     private let state: ListFooterState
     private let texts: ListFooterTexts
+    private let testIDPrefix: String
     private let onRetry: () -> Void
 
-    public init(_ state: ListFooterState, texts: ListFooterTexts = .posts, onRetry: @escaping () -> Void) {
+    /// - Parameter testIDPrefix: prefixo dos identificadores (`lista` nos posts, `bancada` na lista da bancada).
+    public init(_ state: ListFooterState, texts: ListFooterTexts = .posts, testIDPrefix: String = "lista", onRetry: @escaping () -> Void) {
         self.state = state
         self.texts = texts
+        self.testIDPrefix = testIDPrefix
         self.onRetry = onRetry
     }
 
@@ -58,7 +61,7 @@ public struct ListFooter: View {
                 ProgressView()
                     .frame(maxWidth: .infinity, minHeight: DSTouch.minimum)
                     .accessibilityLabel(Text(verbatim: texts.carregando))
-                    .accessibilityIdentifier("lista_carregando")
+                    .accessibilityIdentifier("\(testIDPrefix)_carregando")
             case .erro:
                 VStack(spacing: DSSpace.sm) {
                     Text(verbatim: texts.erro)
@@ -67,7 +70,7 @@ public struct ListFooter: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                     SecondaryButton(texts.tentarDeNovo, systemImage: "arrow.clockwise", action: onRetry)
-                        .accessibilityIdentifier("lista_erro_tentar")
+                        .accessibilityIdentifier("\(testIDPrefix)_erro_tentar")
                 }
             case .fim:
                 Text(verbatim: texts.fim)
@@ -75,7 +78,7 @@ public struct ListFooter: View {
                     .foregroundStyle(Color.ds(DSColor.textMuted))
                     .frame(maxWidth: .infinity, minHeight: DSTouch.minimum)
                     .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("lista_fim")
+                    .accessibilityIdentifier("\(testIDPrefix)_fim")
             }
         }
         .padding(.vertical, DSSpace.sm)

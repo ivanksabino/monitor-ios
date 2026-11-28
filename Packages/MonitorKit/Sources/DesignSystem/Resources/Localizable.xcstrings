@@ -943,6 +943,342 @@
         }
       }
     },
+    "uf.de.ac" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Acre"
+          }
+        }
+      }
+    },
+    "uf.de.al" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Alagoas"
+          }
+        }
+      }
+    },
+    "uf.de.am" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Amazonas"
+          }
+        }
+      }
+    },
+    "uf.de.ap" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Amapá"
+          }
+        }
+      }
+    },
+    "uf.de.ba" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Bahia"
+          }
+        }
+      }
+    },
+    "uf.de.ce" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Ceará"
+          }
+        }
+      }
+    },
+    "uf.de.desconhecida %@" : {
+      "comment" : "Sigla de UF fora do catálogo, com preposição",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de %@"
+          }
+        }
+      }
+    },
+    "uf.de.df" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Distrito Federal"
+          }
+        }
+      }
+    },
+    "uf.de.es" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Espírito Santo"
+          }
+        }
+      }
+    },
+    "uf.de.go" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Goiás"
+          }
+        }
+      }
+    },
+    "uf.de.ma" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Maranhão"
+          }
+        }
+      }
+    },
+    "uf.de.mg" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Minas Gerais"
+          }
+        }
+      }
+    },
+    "uf.de.ms" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Mato Grosso do Sul"
+          }
+        }
+      }
+    },
+    "uf.de.mt" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Mato Grosso"
+          }
+        }
+      }
+    },
+    "uf.de.pa" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Pará"
+          }
+        }
+      }
+    },
+    "uf.de.pb" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Paraíba"
+          }
+        }
+      }
+    },
+    "uf.de.pe" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Pernambuco"
+          }
+        }
+      }
+    },
+    "uf.de.pi" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Piauí"
+          }
+        }
+      }
+    },
+    "uf.de.pr" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Paraná"
+          }
+        }
+      }
+    },
+    "uf.de.rj" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Rio de Janeiro"
+          }
+        }
+      }
+    },
+    "uf.de.rn" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Rio Grande do Norte"
+          }
+        }
+      }
+    },
+    "uf.de.ro" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Rondônia"
+          }
+        }
+      }
+    },
+    "uf.de.rr" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Roraima"
+          }
+        }
+      }
+    },
+    "uf.de.rs" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Rio Grande do Sul"
+          }
+        }
+      }
+    },
+    "uf.de.sc" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Santa Catarina"
+          }
+        }
+      }
+    },
+    "uf.de.se" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Sergipe"
+          }
+        }
+      }
+    },
+    "uf.de.sp" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de São Paulo"
+          }
+        }
+      }
+    },
+    "uf.de.to" : {
+      "comment" : "Nome do estado com preposição e artigo (\"Deputados federais da Paraíba\")",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Tocantins"
+          }
+        }
+      }
+    },
     "uf.df" : {
       "comment" : "Nome da unidade da federação DF",
       "extractionState" : "manual",

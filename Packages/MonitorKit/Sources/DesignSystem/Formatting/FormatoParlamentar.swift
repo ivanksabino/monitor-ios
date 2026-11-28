@@ -22,6 +22,14 @@ public enum FormatoParlamentar {
         return nome == chave ? sigla : nome
     }
 
+    /// "PB" → "da Paraíba", "PE" → "de Pernambuco", "CE" → "do Ceará" (artigo de cada estado).
+    /// Sigla desconhecida → "de <sigla>".
+    public static func ufComPreposicao(_ sigla: String) -> String {
+        let chave = "uf.de.\(sigla.lowercased())"
+        let texto = String(localized: String.LocalizationValue(chave), bundle: .module, locale: .ptBR)
+        return texto == chave ? L10n.tr("uf.de.desconhecida \(sigla)") : texto
+    }
+
     /// Visível: "Deputada federal · PEX · Paraíba".
     public static func subtitulo(cargo: String, partido: String, uf sigla: String) -> String {
         L10n.tr("parlamentar.subtitulo \(Self.cargo(cargo)) \(partido) \(uf(sigla))")
