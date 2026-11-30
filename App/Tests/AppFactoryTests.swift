@@ -152,6 +152,35 @@ struct AppFactoryTests {
         }
     }
 
+    @Test("Deep link monitorcidadao://entenda/leitura/{id}: aba Entenda e a factory monta a leitura")
+    func deepLinkLeitura() throws {
+        let factory = try makeFactory()
+        let navigation = factory.container.navigation
+        #expect(navigation.open(url: try #require(URL(string: "monitorcidadao://entenda/leitura/quem-resolve"))))
+        #expect(navigation.selectedTab == .entenda)
+        let router = navigation.router(for: .entenda)
+        #expect(router.path == [.leitura(id: "quem-resolve")])
+        guard case .leitura(let tela) = factory.make(try #require(router.path.last), router: router) else {
+            Issue.record("a rota da leitura deveria montar a página de leitura")
+            return
+        }
+        #expect(tela.id == "quem-resolve")
+        #expect(navigation.router(for: .inicio).path.isEmpty)
+    }
+
+    @Test("Deep link monitorcidadao://entenda/{esfera}: aba Entenda na raiz e o pedido de esfera na navegação")
+    func deepLinkEsfera() throws {
+        let factory = try makeFactory()
+        let navigation = factory.container.navigation
+        navigation.router(for: .entenda).push(.leitura(id: "lei-de-acesso"))
+        #expect(navigation.open(url: try #require(URL(string: "monitorcidadao://entenda/municipal"))))
+        #expect(navigation.selectedTab == .entenda)
+        #expect(navigation.router(for: .entenda).path.isEmpty)
+        #expect(navigation.esferaPedida == .municipal)
+        #expect(navigation.open(url: try #require(URL(string: "monitorcidadao://entenda"))))
+        #expect(navigation.selectedTab == .entenda)
+    }
+
     @Test("UF do Explorar nas Preferences (explorar_uf): PB na primeira vez, depois a salva")
     func preferenciaDeUF() {
         let preferencia = UFNasPreferencias(preferences: InMemoryPreferences())
