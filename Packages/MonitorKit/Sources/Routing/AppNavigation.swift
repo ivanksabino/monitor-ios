@@ -1,3 +1,4 @@
+import Domain
 import Foundation
 import Observation
 
@@ -9,6 +10,9 @@ import Observation
 public final class AppNavigation {
     public var selectedTab: Tab
     public let routers: [Tab: Router]
+    /// Esfera pedida por deep link (`monitorcidadao://entenda/{esfera}`) e ainda não aplicada pela aba Entenda.
+    /// A escolha da esfera vive na sessão, no ViewModel da aba; aqui só passa o pedido.
+    public private(set) var esferaPedida: Esfera?
 
     public init(selectedTab: Tab = .inicio) {
         self.selectedTab = selectedTab
@@ -39,6 +43,14 @@ public final class AppNavigation {
         let router = router(for: link.tab)
         router.dismissSheet()
         router.reset(link.stack)
+        if let esfera = link.esfera { esferaPedida = esfera }
+    }
+
+    /// Entrega o pedido de esfera (uma vez) e o apaga.
+    @discardableResult
+    public func consumirEsferaPedida() -> Esfera? {
+        defer { esferaPedida = nil }
+        return esferaPedida
     }
 
     /// Interpreta e aplica `monitorcidadao://…`. Devolve `false` (e não muda nada) se a URL não é um link do app.

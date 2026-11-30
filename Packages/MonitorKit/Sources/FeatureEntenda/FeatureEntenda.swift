@@ -1,24 +1,14 @@
-import DesignSystem
 import Foundation
 import Routing
-import SwiftUI
 
-/// O que o FeatureEntenda precisa que o App monte (o App implementa no `AppFactory`).
+/// O que o FeatureEntenda precisa que o App monte (o App implementa no `AppFactory`, com as dependências
+/// concretas). Preview e teste usam uma factory falsa.
 @MainActor
 public protocol EntendaFactory {
     /// Raiz da aba Entenda.
     func makeEntenda(router: Router) -> EntendaView
-}
-
-/// Raiz da aba Entenda (placeholder desta entrega): título h1 + "Em construção".
-public struct EntendaView: View {
-    public init() {}
-
-    public var body: some View {
-        EmConstrucaoView(titulo: L10n.tr("entenda.titulo"), testID: "entenda_titulo")
-            // Raiz da aba: o h1 do conteúdo faz o papel do título.
-            .toolbar(.hidden, for: .navigationBar)
-    }
+    /// Página de leitura "Para saber mais", empilhada por `Route.leitura(id:)`.
+    func makeLeitura(id: String, router: Router) -> LeituraView
 }
 
 /// Strings do FeatureEntenda, no String Catalog do módulo (`Resources/Localizable.xcstrings`, base pt-BR).

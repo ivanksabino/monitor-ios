@@ -25,6 +25,8 @@ public enum Route: Hashable, Sendable {
     case bancada(uf: String, casa: Casa)
     /// Tela "Em breve" com o título recebido (temas e listas do Explorar, F1.5).
     case emBreve(titulo: String)
+    /// Página de leitura "Para saber mais" do Entenda (`GET /v1/entenda/leituras/{id}`).
+    case leitura(id: String)
 }
 
 /// Conteúdo apresentado como sheet sobre a aba.

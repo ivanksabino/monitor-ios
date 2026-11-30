@@ -1,18 +1,426 @@
 {
-  "sourceLanguage" : "pt-BR",
-  "strings" : {
-    "entenda.titulo" : {
-      "comment" : "Título (h1) da aba Entenda",
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entenda"
+  "sourceLanguage": "pt-BR",
+  "strings": {
+    "entenda.bloco.deve": {
+      "comment": "Rótulo do bloco",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tem o dever de"
+          }
+        }
+      }
+    },
+    "entenda.bloco.faz": {
+      "comment": "Rótulo do bloco (caixa alta só no visual)",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faz"
+          }
+        }
+      }
+    },
+    "entenda.bloco.label %@ %@": {
+      "comment": "Bloco como um elemento; %1$@ = rótulo, %2$@ = texto",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "entenda.bloco.nao_faz": {
+      "comment": "Rótulo do bloco",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não faz"
+          }
+        }
+      }
+    },
+    "entenda.bloco.voce_pode": {
+      "comment": "Rótulo do bloco",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode"
+          }
+        }
+      }
+    },
+    "entenda.carregando": {
+      "comment": "Esqueleto de carregamento",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregando o Entenda"
+          }
+        }
+      }
+    },
+    "entenda.contexto.label %@ %@": {
+      "comment": "Linha de contexto falada; %1$@ = onde com ponto, %2$@ = nota",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "entenda.contexto.onde %@": {
+      "comment": "Onde em negrito na linha de contexto; %@ = Brasil, Paraíba...",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@."
+          }
+        }
+      }
+    },
+    "entenda.dados_salvos": {
+      "comment": "Aviso de cache com a rede indisponível",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrando dados salvos"
+          }
+        }
+      }
+    },
+    "entenda.erro": {
+      "comment": "Erro sem cache",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível carregar o Entenda."
+          }
+        }
+      }
+    },
+    "entenda.esfera.estadual": {
+      "comment": "Segmento",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estadual"
+          }
+        }
+      }
+    },
+    "entenda.esfera.federal": {
+      "comment": "Segmento",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Federal"
+          }
+        }
+      }
+    },
+    "entenda.esfera.grupo": {
+      "comment": "Nome do grupo do segmentado (contrato de abas)",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esfera de governo"
+          }
+        }
+      }
+    },
+    "entenda.esfera.municipal": {
+      "comment": "Segmento",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Municipal"
+          }
+        }
+      }
+    },
+    "entenda.mito.cabecalho %@ %@": {
+      "comment": "Cabeçalho h2 do mito; %1$@ = overline, %2$@ = pergunta",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "entenda.mito.overline": {
+      "comment": "Overline do card do mito",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mito ou verdade?"
+          }
+        }
+      }
+    },
+    "entenda.onde.estadual": {
+      "comment": "Onde do estadual sem UF do Explorar",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu estado"
+          }
+        }
+      }
+    },
+    "entenda.onde.federal": {
+      "comment": "Onde, se o servidor não mandar (federal)",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brasil"
+          }
+        }
+      }
+    },
+    "entenda.onde.municipal": {
+      "comment": "Onde, se o servidor não mandar (municipal)",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua cidade"
+          }
+        }
+      }
+    },
+    "entenda.poder.cabecalho %@ %@": {
+      "comment": "Cabeçalho h2 do card; %1$@ = poder, %2$@ = nome do órgão",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "entenda.poder.executivo": {
+      "comment": "Overline do card",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executivo"
+          }
+        }
+      }
+    },
+    "entenda.poder.judiciario": {
+      "comment": "Overline do card",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Judiciário"
+          }
+        }
+      }
+    },
+    "entenda.poder.legislativo": {
+      "comment": "Overline do card",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legislativo"
+          }
+        }
+      }
+    },
+    "entenda.saber_mais": {
+      "comment": "Título (h2, só para o leitor) da lista de leituras",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para saber mais"
+          }
+        }
+      }
+    },
+    "entenda.subtitulo": {
+      "comment": "Subtítulo do cabeçalho",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que cada poder faz, o que ele te deve e como cobrar."
+          }
+        }
+      }
+    },
+    "entenda.tentar_de_novo": {
+      "comment": "Botão de erro",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar de novo"
+          }
+        }
+      }
+    },
+    "entenda.titulo": {
+      "comment": "Título (h1) da aba Entenda",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entenda"
+          }
+        }
+      }
+    },
+    "leitura.atualizado %@": {
+      "comment": "Data de atualização; %@ = data por extenso",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizado em %@"
+          }
+        }
+      }
+    },
+    "leitura.carregando": {
+      "comment": "Esqueleto da leitura",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregando a leitura"
+          }
+        }
+      }
+    },
+    "leitura.erro": {
+      "comment": "Erro sem cache",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível carregar esta leitura."
+          }
+        }
+      }
+    },
+    "leitura.fonte": {
+      "comment": "Rótulo do rodapé de fontes",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonte:"
+          }
+        }
+      }
+    },
+    "leitura.fonte.cabecalho": {
+      "comment": "Cabeçalho (h2) do rodapé de fontes, falado",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonte"
+          }
+        }
+      }
+    },
+    "leitura.fonte.label %@": {
+      "comment": "Nome do link externo; %@ = texto da fonte",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre fora do app: %@"
+          }
+        }
+      }
+    },
+    "leitura.nao_encontrada": {
+      "comment": "Leitura inexistente (404)",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta leitura não está disponível."
+          }
+        }
+      }
+    },
+    "leitura.titulo_oculto": {
+      "comment": "h1 só para o leitor enquanto a leitura carrega ou falha",
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leitura"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

@@ -42,6 +42,7 @@ final class AppFactory {
         case .post(let id): .post(makePost(id, router: router))
         case .bancada(let uf, let casa): .bancada(makeBancada(uf: uf, casa: casa, router: router))
         case .emBreve(let titulo): .emBreve(makeEmBreve(titulo: titulo, router: router))
+        case .leitura(let id): .leitura(makeLeitura(id: id, router: router))
         case .tema, .veiculos: .emConstrucao(EmConstrucaoView(titulo: String(localized: "tela.em_breve"), testID: "em_breve_titulo"))
         }
     }
@@ -137,8 +138,24 @@ extension AppFactory: ExplorarFactory {
     }
 }
 
-extension AppFactory: EntendaFactory, ParticipeFactory, VoceFactory {
-    func makeEntenda(router: Router) -> EntendaView { EntendaView() }
+extension AppFactory: EntendaFactory {
+    func makeEntenda(router: Router) -> EntendaView {
+        EntendaView(viewModel: EntendaViewModel(
+            repository: container.entendaRepository,
+            preferencia: container.preferenciaDeUF,
+            router: router,
+            navigation: container.navigation,
+            analytics: container.analytics,
+            announcer: container.announcer
+        ))
+    }
+
+    func makeLeitura(id: String, router: Router) -> LeituraView {
+        LeituraView(viewModel: LeituraViewModel(id: id, repository: container.entendaRepository, announcer: container.announcer))
+    }
+}
+
+extension AppFactory: ParticipeFactory, VoceFactory {
     func makeParticipe(router: Router) -> ParticipeView { ParticipeView() }
     func makeVoce(router: Router) -> VoceView { VoceView() }
 }
@@ -168,6 +185,7 @@ enum TelaDaRota: View {
     case post(PostView)
     case bancada(BancadaView)
     case emBreve(EmBreveView)
+    case leitura(LeituraView)
     case emConstrucao(EmConstrucaoView)
 
     var body: some View {
@@ -176,6 +194,7 @@ enum TelaDaRota: View {
         case .post(let view): view
         case .bancada(let view): view
         case .emBreve(let view): view
+        case .leitura(let view): view
         case .emConstrucao(let view): view
         }
     }

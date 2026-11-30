@@ -43,6 +43,8 @@ final class AppContainer {
     let bancadaRepository: any BancadaRepository
     let buscaRepository: any BuscaRepository
     let preferenciaDeUF: any PreferenciaDeUF
+    /// Aba Entenda: conteúdo editorial com cache de 7 dias na tabela `conteudo` (chave = rota).
+    let entendaRepository: any EntendaRepository
     let seguindoRepository: DefaultSeguindoRepository
     /// Importação inicial de `GET /v1/seguindo`, com status observável (o Início mostra carregando/erro).
     let importacaoDeSeguidos: DefaultImportacaoDeSeguidos
@@ -115,6 +117,7 @@ final class AppContainer {
         bancadaRepository = DefaultBancadaRepository(client: httpClient, database: database)
         buscaRepository = DefaultBuscaRepository(client: httpClient)
         preferenciaDeUF = UFNasPreferencias(preferences: self.preferences)
+        entendaRepository = DefaultEntendaRepository(client: httpClient, database: database)
         let seguindoRepository = DefaultSeguindoRepository(client: httpClient, database: database)
         self.seguindoRepository = seguindoRepository
         importacaoDeSeguidos = DefaultImportacaoDeSeguidos(repository: seguindoRepository)
