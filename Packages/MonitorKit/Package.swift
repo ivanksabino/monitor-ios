@@ -101,6 +101,10 @@ let package = Package(
             dependencies: ["FeatureExplorar", "Domain", "DesignSystem", "Routing", "Analytics", "TestSupport"]
         ),
         .testTarget(
+            name: "FeatureEntendaTests",
+            dependencies: ["FeatureEntenda", "Domain", "DesignSystem", "Routing", "Analytics", "TestSupport"]
+        ),
+        .testTarget(
             name: "FeatureFeedTests",
             dependencies: ["FeatureFeed", "Domain", "DesignSystem", "Routing", "Analytics", "TestSupport"]
         ),

@@ -70,6 +70,11 @@ struct TokensTests {
         (DSColor.dataInk, DSColor.dataBg, "valor do card Em números"),
         (DSColor.dataMuted, DSColor.dataBg, "chave, overline e rodapé do card Em números"),
         (DSColor.avatarInk, DSColor.avatarBg, "iniciais do avatar"),
+        (DSColor.inverseInk, DSColor.inverseBg, "pergunta do card Mito ou verdade"),
+        (DSColor.inverseBody, DSColor.inverseBg, "resposta do card Mito ou verdade"),
+        (DSColor.inverseMuted, DSColor.inverseBg, "overline do card Mito ou verdade"),
+        (DSColor.accent, DSColor.bgCanvas, "rótulo Você pode na caixa do card do Entenda"),
+        (DSColor.textBody, DSColor.bgCanvas, "texto dos blocos na caixa do card do Entenda"),
     ]
 
     @Test("Avatar se distingue da capa accent nos dois temas (não repete a cor da capa)")
@@ -79,6 +84,15 @@ struct TokensTests {
             #expect(razao >= 3, "avatar sobre a capa, \(dark ? "escuro" : "claro"): \(razao)")
         }
         #expect(!DSColor.all.contains(DSColor.avatarBg))
+    }
+
+    @Test("Card escuro do mito: fora do tokens.json e destacado do fundo nos dois temas")
+    func cardDoMito() {
+        #expect(!DSColor.all.contains(DSColor.inverseBg))
+        // No claro o card escuro contrasta forte com o fundo claro; no escuro ele sobe um degrau e tem borda.
+        #expect(Self.contrast(DSColor.inverseBg.light, DSColor.bgCanvas.light) >= 3)
+        #expect(DSColor.inverseBg.dark != DSColor.bgCanvas.dark)
+        #expect(Self.contrast(DSColor.inverseBorda.dark, DSColor.bgCanvas.dark) >= 1.5)
     }
 
     @Test("Todo par texto/fundo dos componentes passa 4,5:1 nos dois temas, com e sem Aumentar contraste")

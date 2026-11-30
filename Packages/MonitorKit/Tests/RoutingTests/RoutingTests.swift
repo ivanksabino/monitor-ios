@@ -233,3 +233,65 @@ struct DeepLinkExplorarTests {
         #expect(UnidadeFederativa.sigla("XX") == nil)
     }
 }
+
+@Suite("Deep links do Entenda")
+struct DeepLinkEntendaTests {
+    @Test("monitorcidadao://entenda seleciona a aba, na raiz, sem mudar a esfera")
+    func aba() throws {
+        let link = try #require(DeepLink(url: URL(string: "monitorcidadao://entenda")!))
+        #expect(link.tab == .entenda)
+        #expect(link.stack.isEmpty)
+        #expect(link.esfera == nil)
+    }
+
+    @Test("monitorcidadao://entenda/{esfera} seleciona a aba com a esfera", arguments: [
+        ("monitorcidadao://entenda/federal", Esfera.federal),
+        ("monitorcidadao://entenda/estadual", Esfera.estadual),
+        ("monitorcidadao://entenda/Municipal", Esfera.municipal),
+    ])
+    func esfera(url: String, esfera: Esfera) throws {
+        let link = try #require(DeepLink(url: URL(string: url)!))
+        #expect(link.tab == .entenda)
+        #expect(link.stack.isEmpty)
+        #expect(link.esfera == esfera)
+    }
+
+    @Test("monitorcidadao://entenda/leitura/{id} empilha a leitura")
+    func leitura() throws {
+        let link = try #require(DeepLink(url: URL(string: "monitorcidadao://entenda/leitura/lei-de-acesso")!))
+        #expect(link.tab == .entenda)
+        #expect(link.stack == [.leitura(id: "lei-de-acesso")])
+        #expect(link.esfera == nil)
+    }
+
+    @Test("Esfera desconhecida ou outro caminho só seleciona a aba", arguments: [
+        "monitorcidadao://entenda/distrital",
+        "monitorcidadao://entenda/leitura",
+        "monitorcidadao://entenda/federal/executivo",
+    ])
+    func invalido(url: String) throws {
+        let link = try #require(DeepLink(url: URL(string: url)!))
+        #expect(link.tab == .entenda)
+        #expect(link.stack.isEmpty)
+        #expect(link.esfera == nil)
+    }
+
+    @Test("Deep link de esfera deixa o pedido na AppNavigation até a aba consumir (uma vez)")
+    @MainActor
+    func pedidoDeEsfera() throws {
+        let navigation = AppNavigation()
+        let entenda = navigation.router(for: .entenda)
+        entenda.push(.leitura(id: "quem-resolve"))
+        #expect(navigation.open(url: URL(string: "monitorcidadao://entenda/estadual")!))
+        #expect(navigation.selectedTab == .entenda)
+        #expect(entenda.path.isEmpty)
+        #expect(navigation.esferaPedida == .estadual)
+        #expect(navigation.consumirEsferaPedida() == .estadual)
+        #expect(navigation.esferaPedida == nil)
+        #expect(navigation.consumirEsferaPedida() == nil)
+        // Link sem esfera não cria pedido.
+        #expect(navigation.open(url: URL(string: "monitorcidadao://entenda/leitura/lei-de-acesso")!))
+        #expect(navigation.esferaPedida == nil)
+        #expect(entenda.path == [.leitura(id: "lei-de-acesso")])
+    }
+}
