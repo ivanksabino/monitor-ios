@@ -73,6 +73,17 @@ public enum DSColor {
     public static let avatarBg = ColorToken("avatar/bg", light: 0xE3E8F6, dark: 0x22305A)
     public static let avatarInk = ColorToken("avatar/ink", light: 0x1A3A8F, dark: 0xD6E0FF)
 
+    // Card escuro "Mito ou verdade?" do Entenda. O contrato 04 cita `bg/inverse` (#15171A), que ainda não está no
+    // `tokens.json`; os textos vêm do protótipo Hibrido-Entenda (#FFFFFF, #E4E5E7, #C9CCD1). No escuro o card sobe um
+    // degrau (#2C2F33, o `segment/track` escuro) para não sumir no `bg/canvas`, com borda. Não entram em `all`;
+    // o contraste (≥ 4,5:1 nos dois temas) é medido em `TokensTests`.
+    public static let inverseBg = ColorToken("bg/inverse", light: 0x15171A, dark: 0x2C2F33)
+    public static let inverseInk = ColorToken("inverse/ink", light: 0xFFFFFF, dark: 0xF1F1EE)
+    public static let inverseBody = ColorToken("inverse/body", light: 0xE4E5E7, dark: 0xE4E5E7)
+    public static let inverseMuted = ColorToken("inverse/muted", light: 0xC9CCD1, dark: 0xC9CCD1)
+    /// Borda do card escuro: invisível no claro (mesma cor do card), `graph/neutral` escuro no escuro.
+    public static let inverseBorda = ColorToken("inverse/border", light: 0x15171A, dark: 0x4A4E55)
+
     /// Todos os tokens (o teste confere com o `tokens.json` do contrato).
     public static let all: [ColorToken] = [
         bgCanvas, bgSurface, lineBorder, textInk, textBody, textMuted, accent, accentOn,
