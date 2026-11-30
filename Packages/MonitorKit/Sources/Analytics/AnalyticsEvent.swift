@@ -50,6 +50,12 @@ public enum AnalyticsEvent: Sendable, Hashable {
     /// Trocou o segmentado Câmara/Senado (`camara` | `senado`).
     case explorarCasa(casa: String)
     case explorarAbriuPerfil(origem: OrigemPerfilExplorar)
+    /// Trocou a esfera do segmentado do Entenda (`federal` | `estadual` | `municipal`).
+    case entendaEsfera(esfera: String)
+    /// Abriu uma página de leitura "Para saber mais" (`id` da leitura).
+    case entendaLeitura(id: String)
+    /// Tocou no link de um card do Entenda que troca para a aba Explorar.
+    case entendaFoiExplorar
 
     /// Nome do evento em snake_case.
     public var name: String {
@@ -72,6 +78,9 @@ public enum AnalyticsEvent: Sendable, Hashable {
         case .explorarMudouUF: "explorar_mudou_uf"
         case .explorarCasa: "explorar_casa"
         case .explorarAbriuPerfil: "explorar_abriu_perfil"
+        case .entendaEsfera: "entenda_esfera"
+        case .entendaLeitura: "entenda_leitura"
+        case .entendaFoiExplorar: "entenda_foi_explorar"
         }
     }
 
@@ -105,6 +114,12 @@ public enum AnalyticsEvent: Sendable, Hashable {
             ["casa": casa]
         case .explorarAbriuPerfil(let origem):
             ["origem": origem.rawValue]
+        case .entendaEsfera(let esfera):
+            ["esfera": esfera]
+        case .entendaLeitura(let id):
+            ["id": id]
+        case .entendaFoiExplorar:
+            [:]
         }
     }
 }
