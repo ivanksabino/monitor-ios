@@ -171,7 +171,8 @@ Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
   (página seguinte em prioridade `utilidade`), `.seguir(id)`, `.deixarDeSeguir(id)`. Bloco desconhecido ou
   malformado vira `BlocoDTO.desconhecido`; post malformado é pulado (`itensDescartados`). `JSONEncoder.api` é o
   simétrico do `JSONDecoder.api` (snake_case + ISO 8601), usado para guardar DTOs no cache.
-- **Database** (GRDB): migrations numeradas `v0_fundacao` … `v7_bancada` com as tabelas `dinheiro` (`pessoa_id`, `ano`,
+- **Database** (GRDB): migrations numeradas `v0_fundacao` … `v8_conteudo` com as tabelas `conteudo` (`rota` da API como chave,
+  `json` da resposta, `salvo_em`; conteúdo editorial do Entenda), `dinheiro` (`pessoa_id`, `ano`,
   `json` do contrato, `atualizado_em`), `pessoa` (JSON do
   contrato em `dados`), `post` (`tipo` em texto, `blocos` em JSON), `feed_pagina` (`dono` + `ordem`, `cursor`,
   `proximo_cursor`, ids em ordem), `seguido`, `fila_envio` (`tipo` + `alvo_id`, `payload` JSON). Registros são
@@ -295,7 +296,22 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   `monitorcidadao://explorar/bancada/{uf}/{casa}` (UF/casa inválida só seleciona a aba).
   Dados: `PessoaComPresenca`, `Bancada`, `BancadaRepository` (tabela `bancada`, migration `v7_bancada`, uma linha por página
   como `feed_pagina`), `BuscaRepository` (só rede), fixtures `/v1/bancada` e `/v1/busca` no `APIFixtureResolver`.
-- **Entenda, Participe, Você**: placeholders (h1 + "Em construção"), um por módulo de feature.
+- **Entenda** (`FeatureEntenda`, `telas/04-entenda.md`): `EntendaViewModel` (`state` + `send(action)`) e `EntendaView`: h1,
+  subtítulo, segmentado Federal/Estadual/Municipal (contrato de abas, grupo "Esfera de governo", só na sessão; ao trocar o foco
+  fica no segmentado e nada é anunciado), linha de contexto num elemento só ("Paraíba. Aqui é para entender…"; a UF vem de
+  `explorar_uf` pelo `PreferenciaDeUF`, relida a cada aparição; UF inválida → "Seu estado."), um card por poder com **um** h2
+  (overline + nome, "Executivo: Presidência da República") e cada bloco como **um** elemento ("Faz: …"; tipo desconhecido
+  ignorado), card tracejado "não existe", link "Ver a bancada…" que troca para a aba Explorar sem empilhar, card escuro do mito
+  (tokens `bg/inverse` fora do `tokens.json`, contraste medido nos dois temas) e "Para saber mais" (h2 só para o leitor, uma
+  linha = um botão) → `LeituraView` + `LeituraViewModel` (h1, seções h2, itens, rodapé "Fonte:" com links "Abre fora do app: …"
+  abertos no navegador do sistema, "Atualizado em …"). Estados: esqueleto "Carregando o Entenda", erro + "Tentar de novo",
+  cache + "Mostrando dados salvos". Dados: entidades em `Domain/Entenda.swift`, `EntendaRepository`
+  (`DefaultEntendaRepository`: tabela `conteudo`, migration `v8_conteudo`, cache de 7 dias por rota, vencidos apagados na
+  gravação), fixtures `/v1/entenda` e `/v1/entenda/leituras/{id}`. Rota `.leitura(id:)`; deep links `monitorcidadao://entenda`,
+  `/entenda/{federal|estadual|municipal}` (o pedido passa pela `AppNavigation.esferaPedida` e a aba consome) e
+  `/entenda/leitura/{id}`. Eventos `entenda_esfera {esfera}`, `entenda_leitura {id}`, `entenda_foi_explorar` e
+  `tela_vista(entenda)`.
+- **Participe, Você**: placeholders (h1 + "Em construção"), um por módulo de feature.
 - **Barra de abas** (`IdentificadoresDaTabBar`): `tab_<nome>` gravado nos itens e botões da `UITabBar` na aparição e, desde o
   BUG-013, **a cada layout da barra** (`ReaplicacaoNoLayout`: subclasse criada em tempo de execução, como o KVO, que só
   acrescenta o `layoutSubviews`), para o id sobreviver à recriação dos itens pelo SwiftUI.
