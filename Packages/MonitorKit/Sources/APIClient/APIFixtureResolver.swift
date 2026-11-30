@@ -15,6 +15,8 @@ import Synchronization
 /// | `GET /v1/pessoas/{id}/dinheiro` | `dinheiro_{id}.json` (variantes em `VarianteDinheiro`) |
 /// | `GET /v1/bancada?uf={UF}&casa={casa}[&cursor={c}]` | `bancada_{UF}_{casa}_{c}.json` (sem cursor = `p1`); UF válida sem arquivo → bancada vazia; UF ou casa inválida → `400` |
 /// | `GET /v1/busca?q={termo}` | `busca_{termo normalizado}.json`, senão `busca__vazio.json`; `q` com menos de 2 caracteres → `400` |
+/// | `GET /v1/entenda` | `entenda.json` |
+/// | `GET /v1/entenda/leituras/{id}` | `leitura_{id}.json` (id inexistente → 404) |
 ///
 /// Rota ou arquivo inexistente → `nil` (o `FixtureURLProtocol` responde 404 no formato do contrato).
 public struct APIFixtureResolver: FixtureResolver {
@@ -59,6 +61,10 @@ public struct APIFixtureResolver: FixtureResolver {
             return respostaBancada(queryItems, cursor: cursor, store)
         case (.get, 1) where path[0] == "busca":
             return respostaBusca(queryItems.first { $0.name == "q" }?.value ?? "", store)
+        case (.get, 1) where path[0] == "entenda":
+            return json("entenda.json", store)
+        case (.get, 3) where path[0] == "entenda" && path[1] == "leituras":
+            return json("leitura_\(path[2]).json", store)
         case (.get, 2) where path[0] == "pessoas":
             return json("pessoa_\(path[1]).json", store)
         case (.get, 3) where path[0] == "pessoas" && path[2] == "dinheiro":
