@@ -40,8 +40,9 @@ public enum AnalyticsEvent: Sendable, Hashable {
     case erroDeRede(tela: AnalyticsScreen, codigo: String)
     /// Toque num mês do gráfico da cota (seção Dinheiro). `mes` em `AAAA-MM`.
     case selecionouMesCota(pessoaID: String, mes: String)
-    /// Link para fora do app (`destino`: `notas_cota` = lista de notas da cota no site da casa).
-    case abriuLinkExterno(pessoaID: String, destino: String)
+    /// Link para fora do app. `destino`: `notas_cota` (lista de notas da cota no site da casa, com `pessoa_id`),
+    /// `camara_enquete` e `senado_ecidadania` (aba Participe, sem pessoa: `pessoaID` = `nil`, sem `pessoa_id`).
+    case abriuLinkExterno(pessoaID: String?, destino: String)
     /// Busca do Explorar com resposta. **Nunca** o termo (opinião política é dado sensível): só o tamanho dele e
     /// quantos resultados vieram.
     case explorarBusca(tamanhoTermo: Int, resultados: Int)
@@ -56,6 +57,17 @@ public enum AnalyticsEvent: Sendable, Hashable {
     case entendaLeitura(id: String)
     /// Tocou no link de um card do Entenda que troca para a aba Explorar.
     case entendaFoiExplorar
+    /// Aba Você: ligou ou desligou um aviso (`tipo`: `votos` | `gastos` | `resumo`). Só a escolha fica salva no MVP.
+    case voceNotificacao(tipo: String, ligado: Bool)
+    case voceModoDados(ligado: Bool)
+    /// Escolheu outro tema (`auto` | `claro` | `escuro`).
+    case voceTema(tema: String)
+    /// Confirmou "Apagar dados deste aparelho".
+    case voceApagouDados
+    /// Abriu uma página de leitura do "Sobre" (`id` da leitura).
+    case voceLeitura(id: String)
+    /// Tocou em "N pessoas que você segue" (troca para a aba Início).
+    case voceFoiInicio
 
     /// Nome do evento em snake_case.
     public var name: String {
@@ -81,6 +93,12 @@ public enum AnalyticsEvent: Sendable, Hashable {
         case .entendaEsfera: "entenda_esfera"
         case .entendaLeitura: "entenda_leitura"
         case .entendaFoiExplorar: "entenda_foi_explorar"
+        case .voceNotificacao: "voce_notificacao"
+        case .voceModoDados: "voce_modo_dados"
+        case .voceTema: "voce_tema"
+        case .voceApagouDados: "voce_apagou_dados"
+        case .voceLeitura: "voce_leitura"
+        case .voceFoiInicio: "voce_foi_inicio"
         }
     }
 
@@ -104,8 +122,10 @@ public enum AnalyticsEvent: Sendable, Hashable {
             ["tela": tela.rawValue, "codigo": codigo]
         case .selecionouMesCota(let id, let mes):
             ["pessoa_id": id, "mes": mes]
-        case .abriuLinkExterno(let id, let destino):
+        case .abriuLinkExterno(let id?, let destino):
             ["pessoa_id": id, "destino": destino]
+        case .abriuLinkExterno(nil, let destino):
+            ["destino": destino]
         case .explorarBusca(let tamanho, let resultados):
             ["tamanho_termo": String(tamanho), "resultados": String(resultados)]
         case .explorarMudouUF(let uf):
@@ -118,7 +138,15 @@ public enum AnalyticsEvent: Sendable, Hashable {
             ["esfera": esfera]
         case .entendaLeitura(let id):
             ["id": id]
-        case .entendaFoiExplorar:
+        case .voceNotificacao(let tipo, let ligado):
+            ["tipo": tipo, "ligado": String(ligado)]
+        case .voceModoDados(let ligado):
+            ["ligado": String(ligado)]
+        case .voceTema(let tema):
+            ["tema": tema]
+        case .voceLeitura(let id):
+            ["id": id]
+        case .entendaFoiExplorar, .voceApagouDados, .voceFoiInicio:
             [:]
         }
     }

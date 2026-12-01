@@ -43,6 +43,16 @@ struct AnalyticsTests {
         (.erroDeRede(tela: .inicio, codigo: "503"), "erro_de_rede", ["tela": "inicio", "codigo": "503"]),
         (.selecionouMesCota(pessoaID: "cam-1001", mes: "2027-03"), "selecionou_mes_cota", ["pessoa_id": "cam-1001", "mes": "2027-03"]),
         (.abriuLinkExterno(pessoaID: "cam-1001", destino: "notas_cota"), "abriu_link_externo", ["pessoa_id": "cam-1001", "destino": "notas_cota"]),
+        (.abriuLinkExterno(pessoaID: nil, destino: "camara_enquete"), "abriu_link_externo", ["destino": "camara_enquete"]),
+        (.abriuLinkExterno(pessoaID: nil, destino: "senado_ecidadania"), "abriu_link_externo", ["destino": "senado_ecidadania"]),
+        (.telaVista(.voce), "tela_vista", ["tela": "voce"]),
+        (.telaVista(.participe), "tela_vista", ["tela": "participe"]),
+        (.voceNotificacao(tipo: "gastos", ligado: false), "voce_notificacao", ["tipo": "gastos", "ligado": "false"]),
+        (.voceModoDados(ligado: true), "voce_modo_dados", ["ligado": "true"]),
+        (.voceTema(tema: "escuro"), "voce_tema", ["tema": "escuro"]),
+        (.voceApagouDados, "voce_apagou_dados", [:]),
+        (.voceLeitura(id: "como-usamos-ia"), "voce_leitura", ["id": "como-usamos-ia"]),
+        (.voceFoiInicio, "voce_foi_inicio", [:]),
     ])
     func catalogo(evento: AnalyticsEvent, nome: String, parametros: [String: String]) {
         #expect(evento.name == nome)
