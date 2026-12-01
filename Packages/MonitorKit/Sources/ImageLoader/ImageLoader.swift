@@ -113,6 +113,13 @@ public actor ImageLoader {
         memory.removeAll()
     }
 
+    /// Esvazia memória **e** disco ("Apagar dados deste aparelho", D-37): o `URLCache` do transporte, quando ele
+    /// é um `URLSessionTransport`.
+    public func removeAll() {
+        memory.removeAll()
+        (transport as? URLSessionTransport)?.session.configuration.urlCache?.removeAllCachedResponses()
+    }
+
     // MARK: - Prefetch
 
     /// Começa a baixar e decodificar as imagens em prioridade `utilidade` (ex.: próximas linhas da lista).

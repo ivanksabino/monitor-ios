@@ -143,6 +143,30 @@ struct ConsultasTests {
         #expect(try await database.feedSalvo(dono: "vazio") == nil)
     }
 
+    @Test("Apagar cache (Você): esvazia conteúdo, bancada, perfil, posts e dinheiro; seguidos, fila e metadados ficam")
+    func apagarCache() async throws {
+        let database = try AppDatabase.inMemory()
+        try await database.salvarPessoa(PessoaRecord(id: "a", nome: "Ana", dados: "{}", atualizadoEm: data, salvoEm: data))
+        try await database.salvarPagina(dono: "pessoa:a", cursor: nil, proximoCursor: nil, posts: [post("1", pessoa: "a")], salvoEm: data)
+        try await database.salvarDinheiro(DinheiroRecord(pessoaId: "a", ano: 2027, json: "{}", atualizadoEm: data))
+        try await database.salvarConteudo(ConteudoRecord(rota: "/v1/entenda", json: "{}", salvoEm: data))
+        _ = try await database.salvarPaginaBancada(BancadaPaginaRecord(
+            uf: "PB", casa: "camara", ordem: 0, cursor: nil, proximoCursor: nil, total: 0, itens: "[]", atualizadoEm: nil, salvoEm: data
+        ))
+        let seguido = SeguidoRecord(pessoaId: "a", nome: "Ana", cargo: "deputada", partido: "PEX", uf: "PB", iniciais: "AR", seguidoEm: data)
+        #expect(try await database.importarSeguidos([seguido], marca: "importado", valor: "1"))
+        try await database.enfileirar(FilaEnvioRecord(tipo: "seguir", alvoId: "b", payload: "{}", tentativas: 0, criadoEm: data))
+
+        try await database.apagarCache()
+
+        for tabela in AppDatabase.tabelasDeCache {
+            #expect(try await database.writer.read { db in try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM \(tabela)") } == 0, "\(tabela)")
+        }
+        #expect(try await database.seguidos().map(\.pessoaId) == ["a"])
+        #expect(try await database.writer.read { db in try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM fila_envio") } == 1)
+        #expect(try await database.metadado("importado") == "1")
+    }
+
     @Test("Importação dos seguidos: tudo numa transação, uma vez só")
     func importarSeguidos() async throws {
         let database = try AppDatabase.inMemory()

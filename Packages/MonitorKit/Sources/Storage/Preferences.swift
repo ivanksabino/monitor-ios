@@ -17,6 +17,9 @@ public protocol Preferences: Sendable {
     func value<Value>(for key: PreferenceKey<Value>) -> Value
     func set<Value>(_ value: Value, for key: PreferenceKey<Value>)
     func remove<Value>(_ key: PreferenceKey<Value>)
+    /// Apaga todas as preferências do app ("Apagar dados deste aparelho", D-37). Chaves de Debug (argumentos de
+    /// launch como `-fixtures_falha`) não moram aqui e ficam como estão.
+    func removeAll()
 }
 
 /// Preferências sobre `UserDefaults`. Valores são gravados como JSON, então qualquer `Codable` serve.
@@ -48,6 +51,14 @@ public final class UserDefaultsPreferences: Preferences {
     public func remove<Value>(_ key: PreferenceKey<Value>) {
         defaults.removeObject(forKey: prefix + key.name)
     }
+
+    /// Só as chaves com o prefixo do app; as de bibliotecas ficam. `removeObject` não alcança o domínio de
+    /// argumentos, então as chaves de Debug passadas no launch continuam valendo.
+    public func removeAll() {
+        for chave in defaults.dictionaryRepresentation().keys where chave.hasPrefix(prefix) {
+            defaults.removeObject(forKey: chave)
+        }
+    }
 }
 
 /// Preferências em memória (testes e previews).
@@ -70,5 +81,9 @@ public final class InMemoryPreferences: Preferences {
 
     public func remove<Value>(_ key: PreferenceKey<Value>) {
         _ = storage.withLock { $0.removeValue(forKey: key.name) }
+    }
+
+    public func removeAll() {
+        storage.withLock { $0.removeAll() }
     }
 }

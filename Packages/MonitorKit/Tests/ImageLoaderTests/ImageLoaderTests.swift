@@ -61,6 +61,28 @@ struct ImageLoaderTests {
         #expect(await loader.cachedImage(for: url, maxPixelSize: 16) == nil)
     }
 
+    @Test("removeAll esvazia a memória e o URLCache em disco do transporte (Apagar dados deste aparelho)")
+    func removeAll() async throws {
+        let transport = ControllableTransport()
+        let loader = ImageLoader(transport: transport)
+        async let first = loader.image(for: url, maxPixelSize: 32)
+        try await transport.waitForPending(1)
+        await transport.respond(to: try #require(await transport.pendingCalls.first).id, body: Self.png(width: 64, height: 64))
+        _ = try await first
+        await loader.removeAll()
+        #expect(await loader.cachedImage(for: url, maxPixelSize: 32) == nil)
+
+        // Transporte de verdade: a resposta guardada no URLCache some.
+        let disco = ImageLoader.makeTransport(memoryCapacity: 1024 * 1024, diskCapacity: 0, cacheDirectoryName: nil)
+        let cache = try #require(disco.session.configuration.urlCache)
+        let request = URLRequest(url: url)
+        let resposta = try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
+        cache.storeCachedResponse(CachedURLResponse(response: resposta, data: Data([1, 2, 3])), for: request)
+        #expect(cache.cachedResponse(for: request) != nil)
+        await ImageLoader(transport: disco).removeAll()
+        #expect(cache.cachedResponse(for: request) == nil)
+    }
+
     @Test("Duas cargas simultâneas da mesma URL viram um download só")
     func dedupDeDownload() async throws {
         let transport = ControllableTransport()

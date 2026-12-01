@@ -40,6 +40,28 @@ struct PreferencesTests {
         }
     }
 
+    @Test("removeAll apaga todas as chaves do app e volta aos padrões")
+    func removeAll() {
+        for preferences in Self.implementacoes() {
+            preferences.set(.escuro, for: Self.tema)
+            preferences.set(3, for: Self.vezes)
+            preferences.removeAll()
+            #expect(preferences.value(for: Self.tema) == .sistema)
+            #expect(preferences.value(for: Self.vezes) == 0)
+        }
+    }
+
+    @Test("removeAll no UserDefaults só apaga o prefixo do app (chaves de outras bibliotecas ficam)")
+    func removeAllSoPrefixo() {
+        let defaults = UserDefaults(suiteName: "monitor.testes.\(UUID().uuidString)")!
+        let preferences = UserDefaultsPreferences(defaults: defaults, prefix: "mc.")
+        preferences.set(7, for: Self.vezes)
+        defaults.set("fica", forKey: "outra.biblioteca")
+        preferences.removeAll()
+        #expect(defaults.data(forKey: "mc.vezes_aberto") == nil)
+        #expect(defaults.string(forKey: "outra.biblioteca") == "fica")
+    }
+
     @Test("UserDefaults grava com prefixo e ignora valor corrompido")
     func prefixoECorrompido() {
         let defaults = UserDefaults(suiteName: "monitor.testes.\(UUID().uuidString)")!

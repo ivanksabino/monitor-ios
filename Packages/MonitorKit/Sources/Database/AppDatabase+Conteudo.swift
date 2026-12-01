@@ -40,3 +40,22 @@ extension AppDatabase {
         }
     }
 }
+
+// MARK: - Apagar dados deste aparelho
+
+extension AppDatabase {
+    /// Tabelas de cache que o "Apagar dados deste aparelho" esvazia (telas/05-voce.md, D-37).
+    /// Ficam de fora: `seguido` e `fila_envio` (quem você segue e os envios pendentes) e `metadados` (a marca da
+    /// importação inicial, para não importar de novo por cima do que o usuário mudou).
+    public static let tabelasDeCache = ["conteudo", "bancada", "dinheiro", "feed_pagina", "post", "pessoa"]
+
+    /// Esvazia o cache numa transação (conteúdo, bancada, perfil, posts, dinheiro). Observações abertas recebem o
+    /// vazio na hora.
+    public func apagarCache() async throws {
+        try await writer.write { db in
+            for tabela in Self.tabelasDeCache {
+                try db.execute(sql: "DELETE FROM \(tabela)")
+            }
+        }
+    }
+}
