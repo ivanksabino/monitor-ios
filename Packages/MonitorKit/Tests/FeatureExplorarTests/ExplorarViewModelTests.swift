@@ -237,6 +237,26 @@ struct ExplorarViewModelTests {
         #expect(cenario.announcer.mensagens.isEmpty)
     }
 
+    @Test("UF apagada fora daqui (Você → Apagar dados): ao aparecer volta ao padrão PB e recarrega, sem anunciar")
+    func ufApagadaNaAbaVoce() async {
+        let cenario = CenarioExplorar(uf: "PE")
+        let vm = cenario.viewModel
+        await vm.send(.apareceu)
+        #expect(vm.state.uf == "PE")
+        cenario.preferencia.apagar()
+
+        await vm.send(.apareceu)
+        #expect(vm.state.uf == "PB")
+        #expect(vm.state.bancada?.uf == "PB")
+        #expect(await cenario.bancadas.chamadas.map(\.uf) == ["PE", "PB"])
+        #expect(cenario.announcer.mensagens.isEmpty)
+        #expect(!cenario.analytics.events.contains { $0.name == "explorar_mudou_uf" })
+
+        // Sem mudança, aparecer de novo não recarrega.
+        await vm.send(.apareceu)
+        #expect(await cenario.bancadas.chamadas.count == 2)
+    }
+
     @Test("UF que falha sem cache: anuncia o erro em vez de 'Mostrando a bancada'")
     func trocarUFComErro() async {
         let cenario = CenarioExplorar(rede: ["SP/camara": .failure(.semConexao)])

@@ -155,6 +155,12 @@ public final class ExplorarViewModel {
         switch action {
         case .apareceu:
             analytics.track(.telaVista(.explorar))
+            // A UF salva pode ter mudado fora daqui ("Apagar dados deste aparelho" na aba Você a volta ao padrão).
+            let salva = UnidadeFederativa.sigla(preferencia.ufSalva()) ?? UnidadeFederativa.padrao
+            if salva != state.uf {
+                state.uf = salva
+                cargaConcluida = false
+            }
             guard !cargaConcluida else { return }
             await carregarBancada(politica: .padrao)
             if !Task.isCancelled { cargaConcluida = true }

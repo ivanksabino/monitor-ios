@@ -98,4 +98,7 @@ public final class FakePreferenciaDeUF: PreferenciaDeUF {
     public func ufSalva() -> String { uf.withLock { $0 } ?? UnidadeFederativa.padrao }
 
     public func salvar(_ uf: String) { self.uf.withLock { $0 = uf } }
+
+    /// Como o "Apagar dados deste aparelho": a preferência some e volta ao padrão.
+    public func apagar() { uf.withLock { $0 = nil } }
 }

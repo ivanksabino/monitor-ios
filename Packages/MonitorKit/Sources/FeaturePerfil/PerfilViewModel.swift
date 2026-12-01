@@ -117,6 +117,7 @@ public final class PerfilViewModel {
         featureFlags: any FeatureFlags,
         announcer: any A11yAnnouncing,
         secaoInicial: Secao = .posts,
+        modoDados: Bool = false,
         makeDinheiro: (@MainActor (Pessoa.ID) -> DinheiroViewModel)? = nil
     ) {
         self.pessoaID = pessoaID
@@ -132,6 +133,8 @@ public final class PerfilViewModel {
         base.mostraAlertas = featureFlags.isEnabled(.alertas)
         base.mostraExplicacao = featureFlags.isEnabled(.explicacaoDoPost)
         base.mostraDinheiro = featureFlags.isEnabled(.mostraDinheiro) && makeDinheiro != nil
+        // Modo dados (aba Você): abre já em "Em números" se a flag deixar. Trocar o segmento aqui não muda a preferência.
+        base.segmento = modoDados && base.mostraEmNumeros ? .emNumeros : .resumo
         // Deep link `…/perfil/{id}/dinheiro`: abre já na seção (sem anúncio, sem foco forçado, sem `trocou_secao`).
         base.secao = secaoInicial
         criarDinheiroSePreciso()

@@ -37,7 +37,8 @@ struct Cenario {
         rede: Result<Pessoa, AppError> = .success(Cenario.ana),
         seguindo: FakeSeguindoRepository = FakeSeguindoRepository(),
         paginas: [[Post]] = Cenario.paginas(),
-        flags: [FeatureFlag: Bool] = [:]
+        flags: [FeatureFlag: Bool] = [:],
+        modoDados: Bool = false
     ) {
         pessoas = FakePessoaRepository(salva: salva, rede: rede)
         self.seguindo = seguindo
@@ -51,7 +52,8 @@ struct Cenario {
             router: router,
             analytics: Analytics(sinks: [analytics]),
             featureFlags: LocalFeatureFlags(overrides: flags),
-            announcer: announcer
+            announcer: announcer,
+            modoDados: modoDados
         )
     }
 }
@@ -363,6 +365,32 @@ struct PerfilViewModelTests {
     }
 
     // MARK: - Segmento e seções
+
+    @Test("Modo dados (aba Você) ligado e flag perfil_em_numeros ligada: abre em Em números, sem trocou_segmento")
+    func modoDadosAbreEmNumeros() async {
+        let cenario = Cenario(modoDados: true)
+        #expect(cenario.viewModel.state.segmento == .emNumeros)
+        await cenario.viewModel.send(.apareceu)
+        #expect(cenario.viewModel.state.segmento == .emNumeros)
+        #expect(!cenario.analytics.events.contains { $0.name == "trocou_segmento" })
+    }
+
+    @Test("Abre em Resumo nos outros casos: modo dados desligado, ou ligado com a flag desligada", arguments: [
+        (false, true), (false, false), (true, false),
+    ])
+    func modoDadosAbreEmResumo(modoDados: Bool, flag: Bool) {
+        let cenario = Cenario(flags: [.perfilEmNumeros: flag], modoDados: modoDados)
+        #expect(cenario.viewModel.state.segmento == .resumo)
+    }
+
+    @Test("Trocar o segmento no Perfil com o modo dados ligado vale só para a tela")
+    func modoDadosTrocaSoNaTela() async {
+        let cenario = Cenario(modoDados: true)
+        await cenario.viewModel.send(.tocouSegmento(.resumo))
+        #expect(cenario.viewModel.state.segmento == .resumo)
+        // Outro Perfil aberto com a mesma preferência volta a abrir em Em números.
+        #expect(Cenario(modoDados: true).viewModel.state.segmento == .emNumeros)
+    }
 
     @Test("Troca de segmento é idempotente: tocar no selecionado não muda nem registra nada")
     func segmentoIdempotente() async {
