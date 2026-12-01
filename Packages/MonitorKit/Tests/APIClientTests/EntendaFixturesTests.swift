@@ -43,6 +43,20 @@ struct EntendaFixturesTests {
         #expect(dto.fontes.allSatisfy { $0.url?.hasPrefix("https://") == true })
     }
 
+    @Test("Leituras do Sobre da aba Você (api.md § Você) têm fixture e decodificam", arguments: [
+        ("fontes-e-metodologia", "Fontes e metodologia"), ("como-usamos-ia", "Como usamos IA nos posts"),
+    ])
+    func leiturasDoSobre(_ id: String, titulo: String) throws {
+        let r = try resposta(.leitura(id))
+        #expect(r?.status == 200)
+        let dto = try JSONDecoder.api.decode(LeituraDTO.self, from: try #require(r?.body))
+        #expect(dto.id == id)
+        #expect(dto.titulo == titulo)
+        #expect(!dto.blocos.isEmpty)
+        #expect(!dto.fontes.isEmpty)
+        #expect(dto.fontes.allSatisfy { $0.url?.hasPrefix("https://") == true })
+    }
+
     @Test("Leitura inexistente ou caminho fora do contrato → nil (404)")
     func inexistente() throws {
         #expect(try resposta(.leitura("nao-existe")) == nil)

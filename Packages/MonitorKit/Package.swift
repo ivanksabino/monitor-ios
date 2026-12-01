@@ -108,6 +108,14 @@ let package = Package(
             name: "FeatureFeedTests",
             dependencies: ["FeatureFeed", "Domain", "DesignSystem", "Routing", "Analytics", "TestSupport"]
         ),
+        .testTarget(
+            name: "FeatureAjustesTests",
+            dependencies: ["FeatureAjustes", "Domain", "DesignSystem", "Routing", "Analytics", "TestSupport"]
+        ),
+        .testTarget(
+            name: "FeatureParticipeTests",
+            dependencies: ["FeatureParticipe", "Analytics", "TestSupport"]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
