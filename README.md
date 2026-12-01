@@ -302,8 +302,8 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   `explorar_uf` pelo `PreferenciaDeUF`, relida a cada aparição; UF inválida → "Seu estado."), um card por poder com **um** h2
   (overline + nome, "Executivo: Presidência da República") e cada bloco como **um** elemento ("Faz: …"; tipo desconhecido
   ignorado), card tracejado "não existe", link "Ver a bancada…" que troca para a aba Explorar sem empilhar, card escuro do mito
-  (tokens `bg/inverse` fora do `tokens.json`, contraste medido nos dois temas) e "Para saber mais" (h2 só para o leitor, uma
-  linha = um botão) → `LeituraView` + `LeituraViewModel` (h1, seções h2, itens, rodapé "Fonte:" com links "Abre fora do app: …"
+  (tokens `bg/inverse` e `text/warning` do `tokens.json`, D-34; texto `data/ink`, borda `line/border` só no escuro) e "Para saber mais" (h2 só para o leitor, uma
+  linha = um botão) → `LeituraView` + `LeituraViewModel` (h1, seções h2, itens, rodapé "Fonte:" com links "<texto>. Abre fora do app" (D-33)
   abertos no navegador do sistema, "Atualizado em …"). Estados: esqueleto "Carregando o Entenda", erro + "Tentar de novo",
   cache + "Mostrando dados salvos". Dados: entidades em `Domain/Entenda.swift`, `EntendaRepository`
   (`DefaultEntendaRepository`: tabela `conteudo`, migration `v8_conteudo`, cache de 7 dias por rota, vencidos apagados na
@@ -311,7 +311,20 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   `/entenda/{federal|estadual|municipal}` (o pedido passa pela `AppNavigation.esferaPedida` e a aba consome) e
   `/entenda/leitura/{id}`. Eventos `entenda_esfera {esfera}`, `entenda_leitura {id}`, `entenda_foi_explorar` e
   `tela_vista(entenda)`.
-- **Participe, Você**: placeholders (h1 + "Em construção"), um por módulo de feature.
+- **Você** (`FeatureAjustes`, `telas/05-voce.md`): `VoceViewModel` (`state` + `send(action)`) e `VoceView`: h1 + 4 h2
+  (Notificações, Leitura, Privacidade, Sobre), cartão "Sem conta" (um texto) com "N pessoas que você segue" (botão que
+  seleciona o Início; some sem dado, mesma regra do Início), 3 interruptores de aviso e o "Modo dados" (cada linha um nó:
+  `accessibilityRepresentation` com o `Toggle` nativo, nome fixo, estado na semântica, id no mesmo nó), "Tamanho do texto"
+  informativo, botão "Tema" com valor → sheet `EscolherTemaView` (seleção na semântica), "Apagar dados deste aparelho"
+  (`.alert` destrutivo; anúncio "Dados deste aparelho apagados.") e Sobre (`.leitura(id)` na pilha da aba Você, mesma
+  `LeituraView`). Escolhas em `AjustesNasPreferencias` (App, `@Observable`; chaves `notif_votos|gastos|resumo`,
+  `modo_dados`, `tema`): a `RootView` aplica `preferredColorScheme` (automático = `nil`). `ApagarDadosNoAparelho` esvazia
+  as tabelas de cache (`AppDatabase.apagarCache`), imagens (`ImageLoader.removeAll`, memória + `URLCache`), o cache HTTP e
+  `Preferences.removeAll()`; `seguido`, `fila_envio` e `metadados` ficam. O Perfil abre em "Em números" com o modo dados
+  (se a flag deixar) e o Explorar relê a UF ao aparecer. Deep link `monitorcidadao://voce`.
+- **Participe** (`FeatureParticipe`, `telas/06-participe.md`): estático; `ParticipeViewModel` com efeito
+  `abrirNoNavegador(URL)` e `abriu_link_externo {destino}` (sem `pessoa_id`), card "Em breve" (h2, chip decorativo) e dois
+  links oficiais (papel de link, nome "<texto>. <subtítulo>. Abre fora do app"). Deep link `monitorcidadao://participe`.
 - **Barra de abas** (`IdentificadoresDaTabBar`): `tab_<nome>` gravado nos itens e botões da `UITabBar` na aparição e, desde o
   BUG-013, **a cada layout da barra** (`ReaplicacaoNoLayout`: subclasse criada em tempo de execução, como o KVO, que só
   acrescenta o `layoutSubviews`), para o id sobreviver à recriação dos itens pelo SwiftUI.
