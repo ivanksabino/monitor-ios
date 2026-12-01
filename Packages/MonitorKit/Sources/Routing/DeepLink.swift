@@ -28,6 +28,7 @@ public struct DeepLink: Hashable, Sendable {
     /// - `monitorcidadao://entenda/{federal|estadual|municipal}` → aba Entenda na raiz, com a esfera pedida.
     /// - `monitorcidadao://entenda/leitura/{id}` → aba Entenda, `[.leitura(id:)]`. Outro caminho em `entenda` → só
     ///   seleciona a aba.
+    /// - `monitorcidadao://participe` e `monitorcidadao://voce` → seleciona a aba, na raiz (qualquer caminho é ignorado).
     public init?(url: URL) {
         guard url.scheme?.lowercased() == Self.scheme, let host = url.host()?.lowercased() else { return nil }
         let components = url.pathComponents.filter { $0 != "/" }.compactMap { $0.removingPercentEncoding }
@@ -37,6 +38,10 @@ public struct DeepLink: Hashable, Sendable {
         }
         if host == "entenda" {
             self.init(entenda: components)
+            return
+        }
+        if host == "participe" || host == "voce" {
+            self.init(tab: host == "voce" ? .voce : .participe, stack: [])
             return
         }
         guard (1...2).contains(components.count), let rawID = components.first, !rawID.isEmpty else {

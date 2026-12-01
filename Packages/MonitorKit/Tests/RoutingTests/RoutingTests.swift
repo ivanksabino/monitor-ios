@@ -295,3 +295,32 @@ struct DeepLinkEntendaTests {
         #expect(entenda.path == [.leitura(id: "lei-de-acesso")])
     }
 }
+
+@Suite("Deep links de Você e Participe")
+struct DeepLinkVoceParticipeTests {
+    @Test("monitorcidadao://voce e monitorcidadao://participe selecionam a aba, na raiz", arguments: [
+        ("monitorcidadao://voce", Tab.voce),
+        ("monitorcidadao://VOCE", Tab.voce),
+        ("monitorcidadao://participe", Tab.participe),
+        ("monitorcidadao://participe/consulta/1", Tab.participe),
+    ])
+    func aba(url: String, tab: Tab) throws {
+        let link = try #require(DeepLink(url: URL(string: url)!))
+        #expect(link.tab == tab)
+        #expect(link.stack.isEmpty)
+    }
+
+    @Test("Aplicar o link de Você seleciona a aba e volta a pilha dela à raiz, sem mexer nas outras")
+    @MainActor
+    func aplicar() throws {
+        let navigation = AppNavigation()
+        navigation.router(for: .voce).push(.leitura(id: "como-usamos-ia"))
+        navigation.router(for: .inicio).push(.perfil("cam-1001"))
+        #expect(navigation.open(url: URL(string: "monitorcidadao://voce")!))
+        #expect(navigation.selectedTab == .voce)
+        #expect(navigation.router(for: .voce).path.isEmpty)
+        #expect(navigation.router(for: .inicio).path == [.perfil("cam-1001")])
+        #expect(navigation.open(url: URL(string: "monitorcidadao://participe")!))
+        #expect(navigation.selectedTab == .participe)
+    }
+}
