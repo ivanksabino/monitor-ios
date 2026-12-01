@@ -412,7 +412,7 @@ struct BlocoRotulado: View {
 }
 
 /// "Mito ou verdade?": card escuro (`bg/inverse`, D-34) com texto `data/ink` (overline em `data/muted`). Overline +
-/// pergunta = um h2; a resposta vem logo depois. No escuro o card leva borda `line/border`. Contraste ≥ 4,5:1 nos
+/// pergunta = um h2; a resposta vem logo depois. No escuro o card leva borda 1 em `graph/neutral` (D-34). Contraste ≥ 4,5:1 nos
 /// dois temas (medido em `TokensTests`).
 struct CardMito: View {
     let mito: Mito
@@ -445,10 +445,10 @@ struct CardMito: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.ds(DSColor.bgInverse), in: RoundedRectangle(cornerRadius: DSRadius.lg, style: .continuous))
         .overlay {
-            // Só no escuro (D-34): o card fica um degrau acima do fundo e a borda `line/border` separa (decorativa).
+            // Só no escuro (D-34): o card fica um degrau acima do fundo e a borda `graph/neutral` separa (decorativa).
             if colorScheme == .dark {
                 RoundedRectangle(cornerRadius: DSRadius.lg, style: .continuous)
-                    .strokeBorder(Color.ds(DSColor.lineBorder))
+                    .strokeBorder(Color.ds(DSColor.graphNeutral), lineWidth: 1)
                     .accessibilityHidden(true)
             }
         }

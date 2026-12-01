@@ -95,6 +95,9 @@ struct TokensTests {
         // No claro o card escuro contrasta forte com o fundo claro; no escuro ele sobe um degrau (com borda).
         #expect(Self.contrast(DSColor.bgInverse.light, DSColor.bgCanvas.light) >= 3)
         #expect(DSColor.bgInverse.dark != DSColor.bgCanvas.dark)
+        // Borda do escuro em graph/neutral: visível contra o card e contra o fundo (a line/border escura some no card).
+        #expect(Self.contrast(DSColor.graphNeutral.dark, DSColor.bgInverse.dark) >= 2)
+        #expect(Self.contrast(DSColor.graphNeutral.dark, DSColor.bgCanvas.dark) >= 3)
     }
 
     @Test("Todo par texto/fundo dos componentes passa 4,5:1 nos dois temas, com e sem Aumentar contraste")

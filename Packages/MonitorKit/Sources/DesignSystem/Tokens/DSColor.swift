@@ -70,7 +70,7 @@ public enum DSColor {
     /// Rótulo "Não faz" do Entenda (mesmos valores de `signal/gasto`, D-34).
     public static let textWarning = ColorToken("text/warning", light: 0x9A3412, dark: 0xFDBA8C)
     /// Card escuro "Mito ou verdade?" (D-34). Texto sobre ele: `data/ink` (e `data/muted` no overline); no escuro o
-    /// card leva borda `line/border`.
+    /// card leva borda 1 em `graph/neutral` (D-34).
     public static let bgInverse = ColorToken("bg/inverse", light: 0x15171A, dark: 0x2C2F33)
 
     // Avatar de iniciais. Fora do `tokens.json` (vem do protótipo Hibrido-Perfil: fundo #E3E8F6, iniciais

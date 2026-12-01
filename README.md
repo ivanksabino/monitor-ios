@@ -302,7 +302,7 @@ e views fora da raiz) não usa disco, para nunca dividir a pasta `Caches/Imagens
   `explorar_uf` pelo `PreferenciaDeUF`, relida a cada aparição; UF inválida → "Seu estado."), um card por poder com **um** h2
   (overline + nome, "Executivo: Presidência da República") e cada bloco como **um** elemento ("Faz: …"; tipo desconhecido
   ignorado), card tracejado "não existe", link "Ver a bancada…" que troca para a aba Explorar sem empilhar, card escuro do mito
-  (tokens `bg/inverse` e `text/warning` do `tokens.json`, D-34; texto `data/ink`, borda `line/border` só no escuro) e "Para saber mais" (h2 só para o leitor, uma
+  (tokens `bg/inverse` e `text/warning` do `tokens.json`, D-34; texto `data/ink`, borda `graph/neutral` só no escuro) e "Para saber mais" (h2 só para o leitor, uma
   linha = um botão) → `LeituraView` + `LeituraViewModel` (h1, seções h2, itens, rodapé "Fonte:" com links "<texto>. Abre fora do app" (D-33)
   abertos no navegador do sistema, "Atualizado em …"). Estados: esqueleto "Carregando o Entenda", erro + "Tentar de novo",
   cache + "Mostrando dados salvos". Dados: entidades em `Domain/Entenda.swift`, `EntendaRepository`
