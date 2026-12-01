@@ -400,31 +400,33 @@ struct BlocoRotulado: View {
         .accessibilityIdentifier(testID)
     }
 
-    /// "Não faz" em `#9A3412` (token `signal/gasto`, o `text/warning` do contrato); "Você pode" em accent; os outros
-    /// em `text/ink`. A cor não carrega sentido sozinha: o rótulo está escrito.
+    /// "Não faz" em `text/warning` (D-34); "Você pode" em accent; os outros em `text/ink`. A cor não carrega sentido
+    /// sozinha: o rótulo está escrito.
     static func corDoRotulo(_ tipo: BlocoPoder.Tipo) -> ColorToken {
         switch tipo {
-        case .naoFaz: DSColor.signalGasto
+        case .naoFaz: DSColor.textWarning
         case .vocePode: DSColor.accent
         default: DSColor.textInk
         }
     }
 }
 
-/// "Mito ou verdade?": card escuro (`bg/inverse`) com texto claro. Overline + pergunta = um h2; a resposta vem logo
-/// depois. Contraste ≥ 4,5:1 nos dois temas (medido em `TokensTests`).
+/// "Mito ou verdade?": card escuro (`bg/inverse`, D-34) com texto `data/ink` (overline em `data/muted`). Overline +
+/// pergunta = um h2; a resposta vem logo depois. No escuro o card leva borda `line/border`. Contraste ≥ 4,5:1 nos
+/// dois temas (medido em `TokensTests`).
 struct CardMito: View {
     let mito: Mito
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpace.sm) {
             VStack(alignment: .leading, spacing: DSSpace.xs) {
                 Text(verbatim: EntendaTextos.mitoOverline.uppercased(with: Locale(identifier: "pt_BR")))
                     .dsFont(.overline)
-                    .foregroundStyle(Color.ds(DSColor.inverseMuted))
+                    .foregroundStyle(Color.ds(DSColor.dataMuted))
                 Text(verbatim: mito.pergunta)
                     .dsFont(.headline)
-                    .foregroundStyle(Color.ds(DSColor.inverseInk))
+                    .foregroundStyle(Color.ds(DSColor.dataInk))
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -434,19 +436,21 @@ struct CardMito: View {
             .accessibilityIdentifier("entenda_mito")
             Text(verbatim: mito.resposta)
                 .dsFont(.body)
-                .foregroundStyle(Color.ds(DSColor.inverseBody))
+                .foregroundStyle(Color.ds(DSColor.dataInk))
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("entenda_mito_resposta")
         }
         .padding(DSSpace.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.ds(DSColor.inverseBg), in: RoundedRectangle(cornerRadius: DSRadius.lg, style: .continuous))
+        .background(Color.ds(DSColor.bgInverse), in: RoundedRectangle(cornerRadius: DSRadius.lg, style: .continuous))
         .overlay {
-            // No escuro o card fica um degrau acima do fundo; a borda ajuda a separar (decorativa).
-            RoundedRectangle(cornerRadius: DSRadius.lg, style: .continuous)
-                .strokeBorder(Color.ds(DSColor.inverseBorda))
-                .accessibilityHidden(true)
+            // Só no escuro (D-34): o card fica um degrau acima do fundo e a borda `line/border` separa (decorativa).
+            if colorScheme == .dark {
+                RoundedRectangle(cornerRadius: DSRadius.lg, style: .continuous)
+                    .strokeBorder(Color.ds(DSColor.lineBorder))
+                    .accessibilityHidden(true)
+            }
         }
     }
 }

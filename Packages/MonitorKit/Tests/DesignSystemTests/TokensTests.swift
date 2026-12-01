@@ -70,9 +70,9 @@ struct TokensTests {
         (DSColor.dataInk, DSColor.dataBg, "valor do card Em números"),
         (DSColor.dataMuted, DSColor.dataBg, "chave, overline e rodapé do card Em números"),
         (DSColor.avatarInk, DSColor.avatarBg, "iniciais do avatar"),
-        (DSColor.inverseInk, DSColor.inverseBg, "pergunta do card Mito ou verdade"),
-        (DSColor.inverseBody, DSColor.inverseBg, "resposta do card Mito ou verdade"),
-        (DSColor.inverseMuted, DSColor.inverseBg, "overline do card Mito ou verdade"),
+        (DSColor.dataInk, DSColor.bgInverse, "pergunta e resposta do card Mito ou verdade"),
+        (DSColor.dataMuted, DSColor.bgInverse, "overline do card Mito ou verdade"),
+        (DSColor.textWarning, DSColor.bgSurface, "rótulo Não faz do card do Entenda"),
         (DSColor.accent, DSColor.bgCanvas, "rótulo Você pode na caixa do card do Entenda"),
         (DSColor.textBody, DSColor.bgCanvas, "texto dos blocos na caixa do card do Entenda"),
     ]
@@ -86,13 +86,15 @@ struct TokensTests {
         #expect(!DSColor.all.contains(DSColor.avatarBg))
     }
 
-    @Test("Card escuro do mito: fora do tokens.json e destacado do fundo nos dois temas")
+    @Test("D-34: text/warning e bg/inverse no tokens.json; o card escuro do mito se destaca do fundo nos dois temas")
     func cardDoMito() {
-        #expect(!DSColor.all.contains(DSColor.inverseBg))
-        // No claro o card escuro contrasta forte com o fundo claro; no escuro ele sobe um degrau e tem borda.
-        #expect(Self.contrast(DSColor.inverseBg.light, DSColor.bgCanvas.light) >= 3)
-        #expect(DSColor.inverseBg.dark != DSColor.bgCanvas.dark)
-        #expect(Self.contrast(DSColor.inverseBorda.dark, DSColor.bgCanvas.dark) >= 1.5)
+        #expect(DSColor.all.contains(DSColor.bgInverse))
+        #expect(DSColor.all.contains(DSColor.textWarning))
+        // text/warning = signal/gasto (D-34).
+        #expect(DSColor.textWarning.light == DSColor.signalGasto.light && DSColor.textWarning.dark == DSColor.signalGasto.dark)
+        // No claro o card escuro contrasta forte com o fundo claro; no escuro ele sobe um degrau (com borda).
+        #expect(Self.contrast(DSColor.bgInverse.light, DSColor.bgCanvas.light) >= 3)
+        #expect(DSColor.bgInverse.dark != DSColor.bgCanvas.dark)
     }
 
     @Test("Todo par texto/fundo dos componentes passa 4,5:1 nos dois temas, com e sem Aumentar contraste")

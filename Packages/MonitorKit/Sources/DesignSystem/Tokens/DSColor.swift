@@ -67,28 +67,22 @@ public enum DSColor {
     public static let dataLime = ColorToken("data/lime", light: 0xB8F35A, dark: 0xB8F35A)
     public static let dataOff = ColorToken("data/off", light: 0x6E7681, dark: 0x6E7681)
     public static let segmentTrack = ColorToken("segment/track", light: 0xE6E6E1, dark: 0x2C2F33)
+    /// Rótulo "Não faz" do Entenda (mesmos valores de `signal/gasto`, D-34).
+    public static let textWarning = ColorToken("text/warning", light: 0x9A3412, dark: 0xFDBA8C)
+    /// Card escuro "Mito ou verdade?" (D-34). Texto sobre ele: `data/ink` (e `data/muted` no overline); no escuro o
+    /// card leva borda `line/border`.
+    public static let bgInverse = ColorToken("bg/inverse", light: 0x15171A, dark: 0x2C2F33)
 
     // Avatar de iniciais. Fora do `tokens.json` (vem do protótipo Hibrido-Perfil: fundo #E3E8F6, iniciais
     // #1A3A8F); o escuro foi derivado para não repetir o `accent` da capa. Não entram em `all`.
     public static let avatarBg = ColorToken("avatar/bg", light: 0xE3E8F6, dark: 0x22305A)
     public static let avatarInk = ColorToken("avatar/ink", light: 0x1A3A8F, dark: 0xD6E0FF)
 
-    // Card escuro "Mito ou verdade?" do Entenda. O contrato 04 cita `bg/inverse` (#15171A), que ainda não está no
-    // `tokens.json`; os textos vêm do protótipo Hibrido-Entenda (#FFFFFF, #E4E5E7, #C9CCD1). No escuro o card sobe um
-    // degrau (#2C2F33, o `segment/track` escuro) para não sumir no `bg/canvas`, com borda. Não entram em `all`;
-    // o contraste (≥ 4,5:1 nos dois temas) é medido em `TokensTests`.
-    public static let inverseBg = ColorToken("bg/inverse", light: 0x15171A, dark: 0x2C2F33)
-    public static let inverseInk = ColorToken("inverse/ink", light: 0xFFFFFF, dark: 0xF1F1EE)
-    public static let inverseBody = ColorToken("inverse/body", light: 0xE4E5E7, dark: 0xE4E5E7)
-    public static let inverseMuted = ColorToken("inverse/muted", light: 0xC9CCD1, dark: 0xC9CCD1)
-    /// Borda do card escuro: invisível no claro (mesma cor do card), `graph/neutral` escuro no escuro.
-    public static let inverseBorda = ColorToken("inverse/border", light: 0x15171A, dark: 0x4A4E55)
-
     /// Todos os tokens (o teste confere com o `tokens.json` do contrato).
     public static let all: [ColorToken] = [
         bgCanvas, bgSurface, lineBorder, textInk, textBody, textMuted, accent, accentOn,
         signalNao, signalGasto, signalGastoBg, graphNeutral, dataBg, dataInk, dataMuted,
-        dataLine, dataLime, dataOff, segmentTrack,
+        dataLine, dataLime, dataOff, segmentTrack, textWarning, bgInverse,
     ]
 }
 
