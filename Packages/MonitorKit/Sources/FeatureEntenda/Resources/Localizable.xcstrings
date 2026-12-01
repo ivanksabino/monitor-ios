@@ -385,18 +385,6 @@
         }
       }
     },
-    "leitura.fonte.label %@": {
-      "comment": "Nome do link externo; %@ = texto da fonte",
-      "extractionState": "manual",
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre fora do app: %@"
-          }
-        }
-      }
-    },
     "leitura.nao_encontrada": {
       "comment": "Leitura inexistente (404)",
       "extractionState": "manual",

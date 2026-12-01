@@ -265,14 +265,14 @@
         }
       }
     },
-    "link.externo.hint" : {
-      "comment" : "Dica do link que sai do app (ExternalLinkRow)",
+    "link.externo.nome %@" : {
+      "comment" : "Nome falado de link que sai do app (D-33): texto visível primeiro, aviso no fim. Ex.: Constituição Federal. Abre fora do app",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre no navegador"
+            "value" : "%@. Abre fora do app"
           }
         }
       }

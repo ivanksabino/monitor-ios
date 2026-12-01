@@ -376,7 +376,7 @@ struct EntendaTextosTests {
 
     @Test("Fonte da leitura e data por extenso")
     func leitura() throws {
-        #expect(LeituraTextos.fonte("Constituição Federal") == "Abre fora do app: Constituição Federal")
+        #expect(LeituraTextos.fonte("Constituição Federal") == "Constituição Federal. Abre fora do app")
         let data = try #require(ISO8601DateFormatter().date(from: "2027-03-12T18:40:00-03:00"))
         #expect(LeituraTextos.atualizado(data) == "Atualizado em 12 de março de 2027")
     }

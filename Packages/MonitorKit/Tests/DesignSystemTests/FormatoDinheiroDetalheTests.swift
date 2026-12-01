@@ -66,10 +66,10 @@ struct FormatoDinheiroDetalheTests {
         #expect(MonthBarChart.usaLista(.accessibility5))
     }
 
-    @Test("NoteCard é um elemento com overline e texto; link externo com dica")
+    @Test("NoteCard é um elemento com overline e texto; link externo com o texto visível primeiro e o aviso no fim (D-33)")
     func notaELink() {
         #expect(NoteCard.accessibilityLabel(overline: "Como ler", text: "Cota não é salário.") == "Como ler. Cota não é salário.")
-        #expect(ExternalLinkRow.hint == "Abre no navegador")
+        #expect(FormatoLinkExterno.nome("Ver as 214 notas na Câmara") == "Ver as 214 notas na Câmara. Abre fora do app")
     }
 
     @Test("ProportionBar limita a fração a 0...1")

@@ -370,11 +370,11 @@ struct EntendaViewA11yTests {
         #expect(!nos.contains { $0.label == "•" })
 
         let fonte = try #require(no("leitura_fonte_1", em: nos))
-        #expect(fonte.label == "Abre fora do app: Constituição Federal")
+        #expect(fonte.label == "Constituição Federal. Abre fora do app")
         #expect(fonte.traits.contains(.link))
         #expect(!fonte.traits.contains(.button))
         #expect(fonte.frame.height >= 44)
-        #expect(no("leitura_fonte_2", em: nos)?.label == "Abre fora do app: Lei de Acesso à Informação (Lei 12.527/2011)")
+        #expect(no("leitura_fonte_2", em: nos)?.label == "Lei de Acesso à Informação (Lei 12.527/2011). Abre fora do app")
         #expect(no("leitura_atualizado", em: nos)?.label == "Atualizado em 12 de março de 2027")
     }
 

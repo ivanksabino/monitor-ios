@@ -116,8 +116,8 @@ enum EntendaTextos {
 
 /// Textos da página de leitura.
 enum LeituraTextos {
-    /// Nome do link externo do rodapé (contrato 04): "Abre fora do app: Constituição Federal".
-    static func fonte(_ texto: String) -> String { L10n.tr("leitura.fonte.label \(texto)") }
+    /// Nome do link externo do rodapé (D-33): "Constituição Federal. Abre fora do app".
+    static func fonte(_ texto: String) -> String { FormatoLinkExterno.nome(texto) }
 
     /// "Atualizado em 12 de março de 2027".
     static func atualizado(_ data: Date) -> String { L10n.tr("leitura.atualizado \(FormatoData.longa(data))") }

@@ -240,10 +240,11 @@ struct DinheiroViewA11yTests {
         #expect(no("dinheiro_patrimonio_nota", em: nos)?.label.hasPrefix("Alta de 27%. Quem declara é a própria candidata") == true)
 
         let link = try #require(no("dinheiro_ver_notas", em: nos))
-        #expect(link.label == "Ver as 214 notas na Câmara")
+        // D-33: texto visível primeiro, aviso no fim (sem dica duplicando o aviso).
+        #expect(link.label == "Ver as 214 notas na Câmara. Abre fora do app")
         #expect(link.traits.contains(.link))
         #expect(!link.traits.contains(.button))
-        #expect(link.objeto.accessibilityHint == "Abre no navegador")
+        #expect((link.objeto.accessibilityHint ?? "").isEmpty)
         #expect(link.frame.height >= 44, "\(link.frame)")
 
         let fontes = try #require(no("dinheiro_fontes", em: nos))
@@ -275,7 +276,7 @@ struct DinheiroViewA11yTests {
 
         #expect(no("dinheiro_cota_total", em: nos)?.label.hasPrefix("154 mil reais") == true)
         #expect(nos.filter { $0.id.hasPrefix("dinheiro_fornecedor_") }.count == 2)
-        #expect(no("dinheiro_ver_notas", em: nos)?.label == "Ver as 176 notas no Senado")
+        #expect(no("dinheiro_ver_notas", em: nos)?.label == "Ver as 176 notas no Senado. Abre fora do app")
         #expect(no("dinheiro_patrimonio_2026", em: nos)?.label == "980 mil reais, declarado ao TSE na eleição de 2026")
         #expect(nos.filter { $0.id.hasPrefix("dinheiro_patrimonio_20") }.count == 1)
         let nota = try #require(no("dinheiro_patrimonio_nota", em: nos))

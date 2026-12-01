@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Página de leitura "Para saber mais" (telas/04-entenda.md § Página de leitura): h1 com o título, seções em h2 com
 /// parágrafos e itens de lista, rodapé "Fonte:" com links externos (abrem no navegador do sistema; nome
-/// "Abre fora do app: <texto>") e "Atualizado em …". Voltar do sistema (o título "Entenda" aparece no Voltar).
+/// "<texto>. Abre fora do app", D-33) e "Atualizado em …". Voltar do sistema (o título "Entenda" aparece no Voltar).
 /// Texto em `body` com Dynamic Type até AX5, sem corte e sem rolagem horizontal.
 public struct LeituraView: View {
     /// Id da leitura (a factory e os testes conferem o destino por aqui).
@@ -119,7 +119,7 @@ public struct LeituraView: View {
         }
     }
 
-    /// Link externo: papel de link, nome "Abre fora do app: <texto>" (contrato 04); o texto visível também entra
+    /// Link externo: papel de link, nome "<texto>. Abre fora do app" (D-33); o texto visível também entra
     /// nos nomes do Controle por Voz (WCAG 2.5.3). Sem URL, só o texto.
     @ViewBuilder
     private func linhaFonte(_ fonte: Leitura.Fonte, testID: String) -> some View {

@@ -259,8 +259,9 @@ public struct NoteCard: View {
 
 // MARK: - ExternalLinkRow
 
-/// Link para fora do app ("Ver as 214 notas na Câmara"). Papel de **link** com dica "Abre no navegador";
-/// o nome é o texto visível (WCAG 2.5.3). Ícone de seta diagonal decorativo. Altura mínima 44 pt.
+/// Link para fora do app ("Ver as 214 notas na Câmara"). Papel de **link**; nome com o texto visível primeiro e o
+/// aviso no fim, "Ver as 214 notas na Câmara. Abre fora do app" (D-33, WCAG 2.5.3). Ícone de seta diagonal
+/// decorativo. Altura mínima 44 pt.
 public struct ExternalLinkRow: View {
     private let title: String
     private let action: () -> Void
@@ -285,14 +286,12 @@ public struct ExternalLinkRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: title))
+        // D-33: "<texto>. Abre fora do app"; o texto visível sozinho também aciona pelo Controle por Voz.
+        .accessibilityLabel(Text(verbatim: FormatoLinkExterno.nome(title)))
+        .accessibilityInputLabels([Text(verbatim: title), Text(verbatim: FormatoLinkExterno.nome(title))])
         .accessibilityRemoveTraits(.isButton)
         .accessibilityAddTraits(.isLink)
-        .accessibilityHint(Text(verbatim: Self.hint))
     }
-
-    /// "Abre no navegador".
-    public static var hint: String { L10n.tr("link.externo.hint") }
 }
 
 // MARK: - MonthBarChart
