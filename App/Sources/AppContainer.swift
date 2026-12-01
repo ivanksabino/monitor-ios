@@ -50,12 +50,18 @@ final class AppContainer {
     let importacaoDeSeguidos: DefaultImportacaoDeSeguidos
     let obterPerfil: ObterPerfil
     let seguirPessoa: SeguirPessoa
+    /// Aba Você: escolhas do aparelho (observável; a raiz aplica o tema) e o "Apagar dados deste aparelho".
+    let ajustes: AjustesNasPreferencias
+    let apagarDados: ApagarDadosNoAparelho
+    /// Versão e build reais do app (rodapé da aba Você).
+    let versao: String
+    let build: String
     #if DEBUG
     /// Fixtures desta sessão de rede (menu de debug pode ligar o modo falha por aqui). `nil` = rede real.
     private(set) var fixtures: FixtureSession?
     #endif
 
-    private static let logger = Logger(subsystem: "dev.monitorcidadao.app", category: "AppContainer")
+    static let logger = Logger(subsystem: "dev.monitorcidadao.app", category: "AppContainer")
 
     /// - Parameters:
     ///   - database: injetado nos testes (`.inMemory()`). `nil` abre o banco em disco do app.
@@ -123,6 +129,18 @@ final class AppContainer {
         importacaoDeSeguidos = DefaultImportacaoDeSeguidos(repository: seguindoRepository)
         obterPerfil = ObterPerfil(repository: pessoaRepository)
         seguirPessoa = SeguirPessoa(repository: seguindoRepository)
+
+        let ajustes = AjustesNasPreferencias(preferences: self.preferences)
+        self.ajustes = ajustes
+        apagarDados = ApagarDadosNoAparelho(
+            database: database,
+            imageLoader: imageLoader,
+            preferences: self.preferences,
+            ajustes: ajustes,
+            urlCache: transport.session.configuration.urlCache
+        )
+        versao = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+        build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
     }
 
     /// Router de cada aba.

@@ -84,6 +84,7 @@ extension AppFactory: PerfilFactory {
             featureFlags: container.featureFlags,
             announcer: container.announcer,
             secaoInicial: secao,
+            modoDados: container.ajustes.modoDados,
             makeDinheiro: { self.makeDinheiro($0) }   // forte: a factory não guarda a tela (sem ciclo)
         ))
     }
@@ -155,9 +156,28 @@ extension AppFactory: EntendaFactory {
     }
 }
 
-extension AppFactory: ParticipeFactory, VoceFactory {
-    func makeParticipe(router: Router) -> ParticipeView { ParticipeView() }
-    func makeVoce(router: Router) -> VoceView { VoceView() }
+extension AppFactory: ParticipeFactory {
+    func makeParticipe(router: Router) -> ParticipeView {
+        ParticipeView(viewModel: ParticipeViewModel(analytics: container.analytics))
+    }
+}
+
+extension AppFactory: VoceFactory {
+    /// A leitura do "Sobre" entra pela `Route.leitura` no `make(_:router:)`, na pilha da aba Você.
+    func makeVoce(router: Router) -> VoceView {
+        VoceView(viewModel: VoceViewModel(
+            seguindo: container.seguindoRepository,
+            importacao: container.importacaoDeSeguidos,
+            ajustes: container.ajustes,
+            apagarDados: container.apagarDados,
+            versao: container.versao,
+            build: container.build,
+            router: router,
+            navigation: container.navigation,
+            analytics: container.analytics,
+            announcer: container.announcer
+        ))
+    }
 }
 
 // MARK: - Telas devolvidas pelos switches

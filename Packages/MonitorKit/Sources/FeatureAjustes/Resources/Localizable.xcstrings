@@ -1,6 +1,528 @@
 {
   "sourceLanguage" : "pt-BR",
   "strings" : {
+    "voce.apagar" : {
+      "comment" : "Botão que abre o diálogo de apagar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar dados deste aparelho"
+          }
+        }
+      }
+    },
+    "voce.apagar.anuncio" : {
+      "comment" : "Anúncio depois de apagar (a11y §10)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados deste aparelho apagados."
+          }
+        }
+      }
+    },
+    "voce.apagar.dialogo.apagar" : {
+      "comment" : "Botão destrutivo do diálogo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar"
+          }
+        }
+      }
+    },
+    "voce.apagar.dialogo.cancelar" : {
+      "comment" : "Botão Cancelar do diálogo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "voce.apagar.dialogo.texto" : {
+      "comment" : "Texto do diálogo de confirmação",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apaga o cache, o estado escolhido no Explorar e as preferências desta tela. Quem você segue não muda."
+          }
+        }
+      }
+    },
+    "voce.apagar.dialogo.titulo" : {
+      "comment" : "Título do diálogo de confirmação",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar dados deste aparelho?"
+          }
+        }
+      }
+    },
+    "voce.apagar.subtitulo" : {
+      "comment" : "Subtítulo do botão apagar (dica falada)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apaga o cache, o estado escolhido no Explorar e estas preferências. Quem você segue não muda."
+          }
+        }
+      }
+    },
+    "voce.conta.texto" : {
+      "comment" : "Cartão sem conta: texto",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem você segue e suas escolhas ficam neste aparelho. Entrar com gov.br chega numa próxima versão."
+          }
+        }
+      }
+    },
+    "voce.conta.titulo" : {
+      "comment" : "Cartão sem conta: título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você usa o Monitor sem conta"
+          }
+        }
+      }
+    },
+    "voce.leitura" : {
+      "comment" : "Seção (h2)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leitura"
+          }
+        }
+      }
+    },
+    "voce.modo_dados" : {
+      "comment" : "Interruptor: título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo dados"
+          }
+        }
+      }
+    },
+    "voce.modo_dados.label" : {
+      "comment" : "Nome falado do interruptor Modo dados",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo dados, abre perfis já em “Em números”"
+          }
+        }
+      }
+    },
+    "voce.modo_dados.subtitulo" : {
+      "comment" : "Interruptor: subtítulo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre perfis já em “Em números”"
+          }
+        }
+      }
+    },
+    "voce.notif.gastos.label" : {
+      "comment" : "Nome falado do interruptor, valor por extenso (a11y §7)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gastos acima de 10 mil reais, cota parlamentar e diárias"
+          }
+        }
+      }
+    },
+    "voce.notif.gastos.subtitulo" : {
+      "comment" : "Interruptor: subtítulo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cota parlamentar e diárias"
+          }
+        }
+      }
+    },
+    "voce.notif.gastos.titulo" : {
+      "comment" : "Interruptor: título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gastos acima de R$ 10 mil"
+          }
+        }
+      }
+    },
+    "voce.notif.resumo.label" : {
+      "comment" : "Nome falado do interruptor",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo da semana, sábado, às 9h"
+          }
+        }
+      }
+    },
+    "voce.notif.resumo.subtitulo" : {
+      "comment" : "Interruptor: subtítulo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sábado, às 9h"
+          }
+        }
+      }
+    },
+    "voce.notif.resumo.titulo" : {
+      "comment" : "Interruptor: título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo da semana"
+          }
+        }
+      }
+    },
+    "voce.notif.votos.label" : {
+      "comment" : "Nome falado do interruptor (título + subtítulo; o estado vai na semântica)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votos de quem eu sigo, assim que a votação termina"
+          }
+        }
+      }
+    },
+    "voce.notif.votos.subtitulo" : {
+      "comment" : "Interruptor: subtítulo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assim que a votação termina"
+          }
+        }
+      }
+    },
+    "voce.notif.votos.titulo" : {
+      "comment" : "Interruptor: título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votos de quem eu sigo"
+          }
+        }
+      }
+    },
+    "voce.notificacoes" : {
+      "comment" : "Seção (h2)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações"
+          }
+        }
+      }
+    },
+    "voce.notificacoes.nota" : {
+      "comment" : "Nota da seção Notificações (push chega no backend B5)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os avisos chegam numa próxima versão. Sua escolha já fica salva."
+          }
+        }
+      }
+    },
+    "voce.privacidade" : {
+      "comment" : "Seção (h2)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        }
+      }
+    },
+    "voce.seguindo.label %lld" : {
+      "comment" : "Nome do botão que leva ao Início. Ex.: 3 pessoas que você segue",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoa que você segue"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoas que você segue"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoas que você segue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "voce.seguindo.rotulo.uma" : {
+      "comment" : "Rótulo ao lado do número 1 (o número aparece em serifa antes)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pessoa que você segue"
+          }
+        }
+      }
+    },
+    "voce.seguindo.rotulo.varias" : {
+      "comment" : "Rótulo ao lado do número 0 ou mais de 1 (o número aparece em serifa antes)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pessoas que você segue"
+          }
+        }
+      }
+    },
+    "voce.sobre" : {
+      "comment" : "Seção (h2)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre"
+          }
+        }
+      }
+    },
+    "voce.sobre.fontes" : {
+      "comment" : "Linha do Sobre (abre a leitura)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fontes e metodologia"
+          }
+        }
+      }
+    },
+    "voce.sobre.ia" : {
+      "comment" : "Linha do Sobre (abre a leitura)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como usamos IA nos posts"
+          }
+        }
+      }
+    },
+    "voce.tamanho_texto" : {
+      "comment" : "Linha informativa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho do texto"
+          }
+        }
+      }
+    },
+    "voce.tamanho_texto.label" : {
+      "comment" : "Nome falado da linha Tamanho do texto (um elemento)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho do texto: segue o ajuste do aparelho"
+          }
+        }
+      }
+    },
+    "voce.tamanho_texto.valor" : {
+      "comment" : "Valor à direita de Tamanho do texto",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segue o aparelho"
+          }
+        }
+      }
+    },
+    "voce.tema" : {
+      "comment" : "Botão Tema (o valor vai na semântica)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema"
+          }
+        }
+      }
+    },
+    "voce.tema.auto" : {
+      "comment" : "Tema: segue o aparelho",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
+          }
+        }
+      }
+    },
+    "voce.tema.auto.label" : {
+      "comment" : "Nome falado da opção Automático",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático, segue o aparelho"
+          }
+        }
+      }
+    },
+    "voce.tema.auto.subtitulo" : {
+      "comment" : "Subtítulo da opção Automático",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segue o aparelho"
+          }
+        }
+      }
+    },
+    "voce.tema.claro" : {
+      "comment" : "Tema claro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claro"
+          }
+        }
+      }
+    },
+    "voce.tema.escuro" : {
+      "comment" : "Tema escuro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuro"
+          }
+        }
+      }
+    },
+    "voce.tema.sheet.fechar" : {
+      "comment" : "Fechar a sheet de tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "voce.tema.sheet.titulo" : {
+      "comment" : "Título (h1) da sheet de tema",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema"
+          }
+        }
+      }
+    },
     "voce.titulo" : {
       "comment" : "Título (h1) da aba Você",
       "extractionState" : "manual",
@@ -9,6 +531,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você"
+          }
+        }
+      }
+    },
+    "voce.versao %@ %@" : {
+      "comment" : "Rodapé visível: versão (build). Ex.: Versão 1.0 (42)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "voce.versao.label %@ %@" : {
+      "comment" : "Rodapé falado. Ex.: Versão 1.0, build 42",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %1$@, build %2$@"
           }
         }
       }

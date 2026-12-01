@@ -5,9 +5,13 @@ import SwiftUI
 ///
 /// Acessibilidade: a `TabView` do sistema já entrega o contrato de barra de abas (item selecionado,
 /// posição "1 de 5"); o rótulo fica sempre visível e o ícone é decorativo (o nome vem do texto).
+///
+/// Tema (aba Você, D-37): `preferredColorScheme` na raiz com o tema salvo; `nil` (automático) segue o aparelho, claro e
+/// escuro vencem o aparelho no app todo (sheets inclusive) e mudam na hora.
 struct RootView: View {
     let factory: AppFactory
     let navigation: AppNavigation
+    let ajustes: AjustesNasPreferencias
 
     var body: some View {
         TabView(selection: Binding(get: { navigation.selectedTab }, set: { navigation.select($0) })) {
@@ -19,6 +23,7 @@ struct RootView: View {
                 }
             }
         }
+        .preferredColorScheme(ajustes.colorScheme)
     }
 }
 

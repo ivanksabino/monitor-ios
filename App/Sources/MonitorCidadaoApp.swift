@@ -18,7 +18,7 @@ struct MonitorCidadaoApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(factory: factory, navigation: container.navigation)
+            RootView(factory: factory, navigation: container.navigation, ajustes: container.ajustes)
                 .environment(\.imageLoader, container.imageLoader)
                 .environment(\.a11yAnnouncer, container.announcer)
                 // monitorcidadao://perfil/{id} → aba Início com o Perfil empilhado.

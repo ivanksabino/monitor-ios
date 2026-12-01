@@ -37,7 +37,7 @@ struct AbaSelecionadaTests {
         let navigation = container.navigation
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
-        window.rootViewController = UIHostingController(rootView: RootView(factory: factory, navigation: navigation))
+        window.rootViewController = UIHostingController(rootView: RootView(factory: factory, navigation: navigation, ajustes: container.ajustes))
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 

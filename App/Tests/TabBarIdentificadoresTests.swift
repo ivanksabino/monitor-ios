@@ -28,7 +28,7 @@ struct TabBarIdentificadoresTests {
         let factory = AppFactory(container: container)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
-        window.rootViewController = UIHostingController(rootView: RootView(factory: factory, navigation: container.navigation))
+        window.rootViewController = UIHostingController(rootView: RootView(factory: factory, navigation: container.navigation, ajustes: container.ajustes))
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 

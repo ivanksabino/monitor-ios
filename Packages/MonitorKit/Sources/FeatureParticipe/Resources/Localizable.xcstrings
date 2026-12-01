@@ -1,6 +1,126 @@
 {
   "sourceLanguage" : "pt-BR",
   "strings" : {
+    "participe.em_breve.chip" : {
+      "comment" : "Chip decorativo do card (o título já diz)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve"
+          }
+        }
+      }
+    },
+    "participe.em_breve.nota" : {
+      "comment" : "Nota do card Em breve",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opinião, não pesquisa: sem valor estatístico. Não é plebiscito oficial."
+          }
+        }
+      }
+    },
+    "participe.em_breve.texto" : {
+      "comment" : "Texto do card Em breve",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aqui você vai poder dizer o que acha dos projetos que estão em votação e ver o total das respostas. Sua resposta vai ser privada: a gente mostra só a soma."
+          }
+        }
+      }
+    },
+    "participe.em_breve.titulo" : {
+      "comment" : "Título (h2) do card Em breve",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultas sobre os projetos"
+          }
+        }
+      }
+    },
+    "participe.link.camara.subtitulo" : {
+      "comment" : "Link externo: subtítulo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada projeto tem a sua, no site da Câmara"
+          }
+        }
+      }
+    },
+    "participe.link.camara.titulo" : {
+      "comment" : "Link externo: título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opinar na enquete oficial da Câmara"
+          }
+        }
+      }
+    },
+    "participe.link.senado.subtitulo" : {
+      "comment" : "Link externo: subtítulo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No e-Cidadania do Senado; com 20 mil apoios, vira sugestão"
+          }
+        }
+      }
+    },
+    "participe.link.senado.titulo" : {
+      "comment" : "Link externo: título",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Propor uma ideia de lei"
+          }
+        }
+      }
+    },
+    "participe.mais_jeitos" : {
+      "comment" : "Seção (h2)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais jeitos de agir"
+          }
+        }
+      }
+    },
+    "participe.subtitulo" : {
+      "comment" : "Subtítulo da aba Participe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua opinião conta. A gente mostra para onde ela vai."
+          }
+        }
+      }
+    },
     "participe.titulo" : {
       "comment" : "Título (h1) da aba Participe",
       "extractionState" : "manual",
