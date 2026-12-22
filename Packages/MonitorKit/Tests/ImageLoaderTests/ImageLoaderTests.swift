@@ -200,8 +200,9 @@ struct ImageLoaderTests {
         let base = "https://imagens.monitorcidadao.invalid/avatar/"
         let urls = (1...3).map { URL(string: "\(base)cam-\($0).png")! }
 
-        await loader.prefetch(urls, maxPixelSize: 40)        // 1 no ar; 2 e 3 esperam vaga em utilidade
+        await loader.prefetch([urls[0]], maxPixelSize: 40)   // sozinha: prefetches do mesmo lote não têm ordem
         try await transport.waitForPending(1)
+        await loader.prefetch(urls, maxPixelSize: 40)        // 1 no ar; 2 e 3 esperam vaga em utilidade
         let primeira = try #require(await transport.pendingCalls.first)
         #expect(primeira.request.url == urls[0])
         #expect(primeira.priority == .utilidade)
