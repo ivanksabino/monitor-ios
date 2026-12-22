@@ -32,9 +32,9 @@ extension PageSource where Item == Post {
 ///
 /// - `loadFirst()`: mostra o salvo no aparelho e revalida a primeira página (*stale-while-revalidate*).
 /// - `loadNextIfNeeded(atual:)`: pede a próxima quando `atual` está a `limiar` itens (ou menos) do fim.
-///   Um pedido que chega durante outra carga não dispara nada na hora, mas fica guardado (`pedidoAdiado`)
-///   e é reavaliado quando essa carga termina (ex.: chegou ao fim da lista do cache enquanto a revalidação
-///   ainda rodava).
+///   Um pedido que chega durante outra carga não dispara nada na hora, mas fica guardado (`pedidosAdiados`),
+///   mesmo longe do fim, e é reavaliado contra a lista nova quando essa carga termina: a rede pode trocar as
+///   páginas salvas por só a primeira, e a linha que já está na tela não avisa de novo (CT-05).
 /// - `refresh()`: primeira página direto da rede (ignora cache HTTP), substituindo a lista.
 /// - `retry()`: repete a carga que falhou (primeira página, próxima ou revalidação).
 ///
@@ -60,8 +60,8 @@ public final class CursorPaginator<Item: Identifiable & Sendable>: Paginator whe
     @ObservationIgnored private var iniciado = false
     /// Trava: há uma carga em andamento (primeira, próxima ou refresh).
     @ObservationIgnored private var emCarga = false
-    /// Último item que pediu a próxima página enquanto outra carga segurava a trava (D-06).
-    @ObservationIgnored private var pedidoAdiado: Item.ID?
+    /// Itens que apareceram enquanto outra carga segurava a trava (D-06).
+    @ObservationIgnored private var pedidosAdiados: Set<Item.ID> = []
     /// Sobe a cada `refresh`/`loadFirst`/`retry` da primeira página: resposta de uma geração antiga é descartada.
     @ObservationIgnored private var geracao = 0
     /// Busca na rede em curso; um `refresh`/`loadFirst`/`retry` da primeira página a cancela.
@@ -94,12 +94,11 @@ public final class CursorPaginator<Item: Identifiable & Sendable>: Paginator whe
     }
 
     public func loadNextIfNeeded(atual: Item.ID) async {
-        guard precisaDaProxima(atual) else { return }
         guard !emCarga else {
-            pedidoAdiado = atual   // a carga em andamento atende o pedido ao terminar
+            pedidosAdiados.insert(atual)   // a carga em andamento reavalia ao terminar
             return
         }
-        await carregarProxima()
+        if precisaDaProxima(atual) { await carregarProxima() }
     }
 
     public func refresh() async {
@@ -153,7 +152,7 @@ public final class CursorPaginator<Item: Identifiable & Sendable>: Paginator whe
             falhouPrimeira(error, antes: antes)
         }
         emCarga = false
-        await atenderPedidoAdiado()
+        await atenderPedidosAdiados()
     }
 
     private func carregarProxima() async {
@@ -177,14 +176,14 @@ public final class CursorPaginator<Item: Identifiable & Sendable>: Paginator whe
             }
         }
         emCarga = false
-        await atenderPedidoAdiado()
+        await atenderPedidosAdiados()
     }
 
-    /// Ao fim de uma carga: o item que pediu durante ela continua perto do fim da lista nova?
-    private func atenderPedidoAdiado() async {
-        guard let id = pedidoAdiado else { return }
-        pedidoAdiado = nil
-        if precisaDaProxima(id) { await carregarProxima() }
+    /// Ao fim de uma carga: algum item que apareceu durante ela está perto do fim da lista nova?
+    private func atenderPedidosAdiados() async {
+        let ids = pedidosAdiados
+        pedidosAdiados = []
+        if ids.contains(where: precisaDaProxima) { await carregarProxima() }
     }
 
     private func precisaDaProxima(_ id: Item.ID) -> Bool {

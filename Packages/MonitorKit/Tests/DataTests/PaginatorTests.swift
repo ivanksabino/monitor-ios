@@ -274,6 +274,26 @@ struct PaginatorTests {
         #expect(paginator.state.itens.count == 8)
     }
 
+    @Test("Itens vistos no salvo, longe do fim dele, valem quando a rede encurta a lista (CT-05)")
+    func pedidoNoMeioDoSalvo() async {
+        let salvo = PaginaPosts(itens: p1.itens + p2.itens + p3.itens, proximoCursor: nil)
+        let fonte = FonteDeTeste(paginas: paginas)
+        let paginator = CursorPaginator(source: fonte.fonte(salvo: salvo), limiar: 1)
+
+        await fonte.segurar()
+        let carga = Task { await paginator.loadFirst() }
+        await fonte.esperarPedidosEmEspera(1)
+        // O 4º post está no meio das 3 páginas salvas; o 5º some quando só a p1 volta da rede.
+        await paginator.loadNextIfNeeded(atual: paginator.state.itens[3].id)
+        await paginator.loadNextIfNeeded(atual: paginator.state.itens[4].id)
+        #expect(await fonte.pedidos.map(\.cursor) == [nil])
+        await fonte.soltar()
+        await carga.value
+        // A linha do 4º já está na tela e não avisa de novo: sem guardar o pedido, a lista travava aqui.
+        #expect(await fonte.pedidos.map(\.cursor) == [nil, "p2"])
+        #expect(paginator.state.itens.count == 8)
+    }
+
     @Test("Refresh: primeira página ignorando cache, substitui a lista e libera os cursores")
     func refresh() async {
         let fonte = FonteDeTeste(paginas: paginas)
