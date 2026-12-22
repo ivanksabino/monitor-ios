@@ -68,9 +68,13 @@ public struct DataRow: View {
     private let key: String
     private let value: String
     private let accessibilityLabel: String
+    private let showDivider: Bool
 
-    /// - Parameter accessibilityLabel: frase humana ("Cota parlamentar em 2027: 112 mil reais"). Obrigatória.
-    public init(key: String, value: String, accessibilityLabel: String) {
+    /// - Parameters:
+    ///   - accessibilityLabel: frase humana ("Cota parlamentar em 2027: 112 mil reais"). Obrigatória.
+    ///   - showDivider: filete acima da linha; `false` na primeira linha de um card sem nada em cima.
+    public init(key: String, value: String, accessibilityLabel: String, showDivider: Bool = true) {
+        self.showDivider = showDivider
         self.key = key
         self.value = value
         self.accessibilityLabel = accessibilityLabel
@@ -78,10 +82,12 @@ public struct DataRow: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Rectangle()
-                .fill(Color.ds(DSColor.dataLine))
-                .frame(height: 1)
-                .padding(.bottom, DSSpace.sm)
+            if showDivider {
+                Rectangle()
+                    .fill(Color.ds(DSColor.dataLine))
+                    .frame(height: 1)
+                    .padding(.bottom, DSSpace.sm)
+            }
             AdaptiveStack(spacing: DSSpace.md, verticalAlignment: .firstTextBaseline) {
                 Text(verbatim: key)
                     .foregroundStyle(Color.ds(DSColor.dataMuted))

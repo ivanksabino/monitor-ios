@@ -433,7 +433,11 @@ struct PerfilEmNumeros: View {
                             .padding(.bottom, DSSpace.sm)
                     }
                     ForEach(linhas, id: \.chave) { linha in
-                        DataRow(key: linha.chave, value: linha.valor, accessibilityLabel: linha.label)
+                        // Sem a grade em cima, a primeira linha não tem do que se separar.
+                        DataRow(
+                            key: linha.chave, value: linha.valor, accessibilityLabel: linha.label,
+                            showDivider: presencas != nil || linha != linhas.first
+                        )
                     }
                     if !fontes.isEmpty {
                         DataCardFooter(PerfilTextos.fontes(fontes), accessibilityLabel: PerfilTextos.fontesFaladas(fontes))

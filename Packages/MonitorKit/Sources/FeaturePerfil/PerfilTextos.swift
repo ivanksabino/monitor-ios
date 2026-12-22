@@ -70,13 +70,15 @@ enum PerfilTextos {
                 label: L10n.tr("perfil.resumo.projetos.label \(projetos)")
             ))
         }
-        // O card diz "da cota em <ano>": sem o ano não há o que dizer.
-        if let cota = resumo.cota, let anoResumo = resumo.ano {
+        if let cota = resumo.cota {
+            let porExtenso = FormatoDinheiro.porExtenso(centavos: cota.centavos)
+            let anoResumo = resumo.ano.map(ano)
             stats.append(Stat(
                 chave: "cota",
                 valor: FormatoDinheiro.compacto(centavos: cota.centavos),
-                legenda: L10n.tr("perfil.resumo.cota.legenda \(ano(anoResumo))"),
-                label: L10n.tr("perfil.resumo.cota.label \(FormatoDinheiro.porExtenso(centavos: cota.centavos)) \(ano(anoResumo))")
+                legenda: anoResumo.map { L10n.tr("perfil.resumo.cota.legenda \($0)") } ?? L10n.tr("perfil.resumo.cota.legenda.sem_ano"),
+                label: anoResumo.map { L10n.tr("perfil.resumo.cota.label \(porExtenso) \($0)") }
+                    ?? L10n.tr("perfil.resumo.cota.label.sem_ano \(porExtenso)")
             ))
         }
         if let emendas = resumo.emendasIndicadas {
@@ -113,20 +115,27 @@ enum PerfilTextos {
     static func linhas(_ pessoa: Pessoa) -> [LinhaDeDado] {
         guard let numeros = pessoa.numeros else { return [] }
         var linhas: [LinhaDeDado] = []
-        // A chave e a frase levam o ano, que só vem em `resumo.ano`.
-        if let cota = numeros.cota, let anoResumo = pessoa.resumo?.ano.map(ano) {
+        // O ano da cota só vem em `resumo.ano`; sem ele, a chave e a frase perdem só o ano.
+        if let cota = numeros.cota {
+            let porExtenso = FormatoDinheiro.porExtenso(centavos: cota.centavos)
+            let anoResumo = pessoa.resumo?.ano.map(ano)
             linhas.append(LinhaDeDado(
-                chave: L10n.tr("perfil.numeros.cota.chave \(anoResumo)"),
+                chave: anoResumo.map { L10n.tr("perfil.numeros.cota.chave \($0)") } ?? L10n.tr("perfil.numeros.cota.chave.sem_ano"),
                 valor: FormatoDinheiro.completo(centavos: cota.centavos),
-                label: L10n.tr("perfil.numeros.cota.label \(anoResumo) \(FormatoDinheiro.porExtenso(centavos: cota.centavos))")
+                label: anoResumo.map { L10n.tr("perfil.numeros.cota.label \($0) \(porExtenso)") }
+                    ?? L10n.tr("perfil.numeros.cota.label.sem_ano \(porExtenso)")
             ))
         }
-        // "Pagas de indicadas": a linha precisa dos dois valores.
-        if let pagas = numeros.emendasPagas?.centavos, let indicadas = numeros.emendasIndicadas?.centavos {
+        // A linha é das pagas: sem as indicadas mostra só esse valor; só com as indicadas, some.
+        if let pagas = numeros.emendasPagas?.centavos {
+            let compacto = FormatoDinheiro.compacto(centavos: pagas)
+            let porExtenso = FormatoDinheiro.porExtenso(centavos: pagas)
+            let indicadas = numeros.emendasIndicadas?.centavos
             linhas.append(LinhaDeDado(
                 chave: L10n.tr("perfil.numeros.emendas.chave"),
-                valor: L10n.tr("perfil.numeros.emendas.valor \(FormatoDinheiro.compacto(centavos: pagas)) \(FormatoDinheiro.compacto(centavos: indicadas))"),
-                label: L10n.tr("perfil.numeros.emendas.label \(FormatoDinheiro.porExtenso(centavos: pagas)) \(FormatoDinheiro.porExtenso(centavos: indicadas))")
+                valor: indicadas.map { L10n.tr("perfil.numeros.emendas.valor \(compacto) \(FormatoDinheiro.compacto(centavos: $0))") } ?? compacto,
+                label: indicadas.map { L10n.tr("perfil.numeros.emendas.label \(porExtenso) \(FormatoDinheiro.porExtenso(centavos: $0))") }
+                    ?? L10n.tr("perfil.numeros.emendas.label.so_pagas \(porExtenso)")
             ))
         }
         if let patrimonio = numeros.patrimonioTSE {

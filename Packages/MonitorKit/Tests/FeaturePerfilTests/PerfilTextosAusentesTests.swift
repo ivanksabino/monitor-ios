@@ -1,3 +1,4 @@
+import DesignSystem
 import Domain
 @testable import FeaturePerfil
 import Testing
@@ -55,11 +56,14 @@ struct PerfilTextosAusentesTests {
         #expect(stats[1].valor == "0")
     }
 
-    @Test("Resumo sem o ano: título sem ano e sem o card da cota, que depende dele")
-    func resumoSemAno() {
-        let semAno = resumo(presenca: 92, cota: 100)
+    @Test("Resumo sem o ano: os textos perdem só o ano")
+    func resumoSemAno() throws {
+        let semAno = resumo(presenca: 92, cota: 11_234_018)
         #expect(PerfilTextos.tituloResumo(semAno) == "Resumo do mandato")
-        #expect(PerfilTextos.stats(semAno).map(\.chave) == ["presenca"])
+        let cota = try #require(PerfilTextos.stats(semAno).last)
+        #expect(cota.chave == "cota")
+        #expect(cota.legenda == "da cota")
+        #expect(cota.label == "112 mil reais da cota")
     }
 
     @Test("Em números: ausente ou só com fontes não tem grade nem linha")
@@ -76,12 +80,21 @@ struct PerfilTextosAusentesTests {
             PerfilTextos.linhas(ExemplosDeDominio.pessoaSemNumeros(resumo: resumo(ano: ano), numeros: numeros)).map(\.chave)
         }
         #expect(chaves(numeros(cota: 100)) == ["cota_2027"])
-        #expect(chaves(numeros(cota: 100), ano: nil).isEmpty)
+        #expect(chaves(numeros(cota: 100), ano: nil) == ["cota"])
         #expect(chaves(numeros(pagas: 100, indicadas: 200)) == ["emendas_pagas"])
-        #expect(chaves(numeros(pagas: 100)).isEmpty)
+        #expect(chaves(numeros(pagas: 100)) == ["emendas_pagas"])
         #expect(chaves(numeros(indicadas: 200)).isEmpty)
         #expect(chaves(numeros(patrimonio: Patrimonio(ano: 2026, valor: Dinheiro(centavos: 1)))) == ["patrimonio_tse_2026"])
         #expect(chaves(numeros(partido: 94)) == ["votou_com_partido"])
+    }
+
+    @Test("Em números: cota sem o ano e emendas só com as pagas")
+    func numerosTextosParciais() throws {
+        let linhas = PerfilTextos.linhas(ExemplosDeDominio.pessoaSemNumeros(numeros: numeros(cota: 11_234_018, pagas: 310_000_000)))
+        try #require(linhas.count == 2)
+        #expect(linhas[0].label == "Cota parlamentar: 112 mil reais")
+        #expect(linhas[1].valor == FormatoDinheiro.compacto(centavos: 310_000_000))
+        #expect(linhas[1].label == "Emendas pagas: \(FormatoDinheiro.porExtenso(centavos: 310_000_000))")
     }
 
     @Test("Em números: zero real aparece, e faltar a todas as sessões é dado")
