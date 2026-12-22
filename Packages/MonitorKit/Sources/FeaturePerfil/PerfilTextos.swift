@@ -106,7 +106,7 @@ enum PerfilTextos {
         L10n.tr("perfil.numeros.presenca.titulo \(presencas.count)")
     }
 
-    /// Presença para a grade; sem o dado ou sem nenhuma sessão, `nil` (a grade some, D-39).
+    /// Presença para a grade; sem o dado ou sem nenhum dia com sessão, `nil` (a grade some, D-39).
     static func presencas(_ pessoa: Pessoa) -> [Bool]? {
         pessoa.numeros?.presencaUltimas.flatMap { $0.isEmpty ? nil : $0 }
     }

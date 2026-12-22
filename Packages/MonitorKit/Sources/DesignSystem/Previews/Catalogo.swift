@@ -37,7 +37,7 @@ struct CatalogoDesignSystem: View {
                     StatCard(value: FormatoDinheiro.compacto(centavos: 840_000_000), caption: "em emendas indicadas")
                 }
                 DataCard {
-                    PresenceGrid((1...20).map { $0 != 6 && $0 != 15 }, titulo: "Presença · últimas 20 sessões")
+                    PresenceGrid((1...20).map { $0 != 6 && $0 != 15 }, titulo: "Presença · últimos 20 dias com sessão")
                     DataRow(key: "votou_com_partido", value: "94%", accessibilityLabel: "Votou com o partido em 94% das votações")
                 }
                 SectionTabs(

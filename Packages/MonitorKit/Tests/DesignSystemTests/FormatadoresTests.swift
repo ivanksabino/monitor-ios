@@ -124,27 +124,36 @@ struct FormatadoresTests {
 
     // MARK: - Presença
 
-    @Test("Resumo de presença do contrato: 18 de 20, faltas na 6ª e na 15ª")
+    @Test("Resumo de presença do contrato: 18 de 20, ausente no 6º e no 15º")
     func resumoDoContrato() {
         let presencas = (1...20).map { $0 != 6 && $0 != 15 }
-        #expect(FormatoPresenca.resumo(presencas) == "Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª")
+        #expect(FormatoPresenca.resumo(presencas) == "Presente em 18 dos últimos 20 dias com sessão; ausente no 6º e no 15º")
         #expect(FormatoPresenca.fracao(presencas) == "18/20")
     }
 
-    @Test("Uma, três e muitas faltas")
-    func variasFaltas() {
-        #expect(FormatoPresenca.resumo([true, false, true]) == "Presente em 2 das últimas 3 sessões; faltou na 2ª")
+    @Test("Até 5 ausências, o resumo lista os dias")
+    func ausenciasListadas() {
+        #expect(FormatoPresenca.resumo([false, true]) == "Presente em 1 dos últimos 2 dias com sessão; ausente no 1º")
         #expect(FormatoPresenca.resumo([false, true, false, true, false])
-            == "Presente em 2 das últimas 5 sessões; faltou na 1ª, na 3ª e na 5ª")
-        let muitas = (1...20).map { $0 % 3 == 0 }   // presente em 6, faltou em 14
-        #expect(FormatoPresenca.resumo(muitas) == "Presente em 6 das últimas 20 sessões; faltou em 14 sessões")
+            == "Presente em 2 dos últimos 5 dias com sessão; ausente no 1º, no 3º e no 5º")
+        #expect(FormatoPresenca.resumo((1...20).map { $0 > 5 })
+            == "Presente em 15 dos últimos 20 dias com sessão; ausente no 1º, no 2º, no 3º, no 4º e no 5º")
     }
 
-    @Test("Sem faltas, sem presenças e sem sessões (plural correto)")
+    @Test("Acima de 5 ausências, o resumo conta os dias", arguments: [
+        (6, "Presente em 14 dos últimos 20 dias com sessão; ausente em 6 dias"),
+        (7, "Presente em 13 dos últimos 20 dias com sessão; ausente em 7 dias"),
+    ])
+    func ausenciasContadas(ausencias: Int, resumo: String) {
+        #expect(FormatoPresenca.resumo((1...20).map { $0 > ausencias }) == resumo)
+    }
+
+    @Test("Todos presentes, todos ausentes, um dia só e nenhum dia")
     func extremos() {
-        #expect(FormatoPresenca.resumo(Array(repeating: true, count: 20)) == "Presente em todas as últimas 20 sessões")
-        #expect(FormatoPresenca.resumo([true]) == "Presente na última sessão")
-        #expect(FormatoPresenca.resumo(Array(repeating: false, count: 4)) == "Faltou em todas as últimas 4 sessões")
-        #expect(FormatoPresenca.resumo([]) == "Nenhuma sessão registrada")
+        #expect(FormatoPresenca.resumo(Array(repeating: true, count: 20)) == "Presente em todos os últimos 20 dias com sessão")
+        #expect(FormatoPresenca.resumo(Array(repeating: false, count: 20)) == "Ausente em todos os últimos 20 dias com sessão")
+        #expect(FormatoPresenca.resumo([true]) == "Presente no último dia com sessão")
+        #expect(FormatoPresenca.resumo([false]) == "Ausente no último dia com sessão")
+        #expect(FormatoPresenca.resumo([]) == "Nenhum dia com sessão registrado")
     }
 }

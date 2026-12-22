@@ -655,14 +655,50 @@
         }
       }
     },
-    "presenca.falta.sessao %lld" : {
-      "comment" : "Sessão em que faltou, ordinal feminino. Ex.: na 6ª",
+    "presenca.ausente.dia %lld" : {
+      "comment" : "Dia com sessão em que esteve ausente, ordinal masculino. Ex.: no 6º",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "na %lldª"
+            "value" : "no %lldº"
+          }
+        }
+      }
+    },
+    "presenca.resumo.ausente.contagem %lld" : {
+      "comment" : "Muitas ausências: diz quantos dias, não quais. Nunca \"faltou\" (D-46)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ausente em %lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ausente em %lld dias"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "presenca.resumo.ausente.lista %@" : {
+      "comment" : "Ex.: ausente no 6º e no 15º. Nunca \"faltou\" (D-46)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ausente %@"
           }
         }
       }
@@ -679,8 +715,8 @@
         }
       }
     },
-    "presenca.resumo.faltou.contagem %lld" : {
-      "comment" : "Muitas faltas: diz quantas, não quais",
+    "presenca.resumo.nenhum %lld" : {
+      "comment" : "Resumo da grade com todos os dias ausentes",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -689,49 +725,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "faltou em %lld sessão"
+                  "value" : "Ausente no último dia com sessão"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "faltou em %lld sessões"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "presenca.resumo.faltou.lista %@" : {
-      "comment" : "Ex.: faltou na 6ª e na 15ª",
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "faltou %@"
-          }
-        }
-      }
-    },
-    "presenca.resumo.nenhuma %lld" : {
-      "comment" : "Resumo da grade sem presenças",
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Faltou na última sessão"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Faltou em todas as últimas %lld sessões"
+                  "value" : "Ausente em todos os últimos %lld dias com sessão"
                 }
               }
             }
@@ -746,13 +746,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Presente em %1$lld das últimas %2$lld sessões"
+            "value" : "Presente em %1$lld dos últimos %2$lld dias com sessão"
           }
         }
       }
     },
-    "presenca.resumo.todas %lld" : {
-      "comment" : "Resumo da grade sem faltas",
+    "presenca.resumo.todos %lld" : {
+      "comment" : "Resumo da grade com todos os dias presentes",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -761,13 +761,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Presente na última sessão"
+                  "value" : "Presente no último dia com sessão"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Presente em todas as últimas %lld sessões"
+                  "value" : "Presente em todos os últimos %lld dias com sessão"
                 }
               }
             }
@@ -776,13 +776,13 @@
       }
     },
     "presenca.resumo.vazio" : {
-      "comment" : "Grade de presença sem sessões",
+      "comment" : "Grade de presença sem dias com sessão",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhuma sessão registrada"
+            "value" : "Nenhum dia com sessão registrado"
           }
         }
       }

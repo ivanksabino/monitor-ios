@@ -179,8 +179,8 @@ struct PerfilViewA11yTests {
         let presenca = try #require(no("perfil_presenca", em: nos))
         #expect(presenca.traits.contains(.image))
         #expect(!presenca.cabecalho)
-        #expect(presenca.label.hasPrefix("Presente em 18 das últimas 20 sessões"))
-        // O overline "Presença · últimas 20 sessões" não vira título nem parada própria.
+        #expect(presenca.label == "Presente em 18 dos últimos 20 dias com sessão; ausente no 6º e no 15º")
+        // O overline "Presença · últimos 20 dias com sessão" não vira título nem parada própria.
         #expect(!nos.contains { $0.cabecalho && $0.label.lowercased().contains("presença") })
         #expect(no("perfil_segmento_numeros", em: nos)?.traits.contains(.selected) == true)
     }
@@ -249,6 +249,13 @@ struct PerfilViewA11yTests {
         let (window, nos) = try await montarDoCache(#","numeros":{"votou_com_partido_pct":94}"#, segmento: "perfil_segmento_numeros")
         defer { window.isHidden = true }
         #expect(try conteudoDoSegmento(nos).map(\.label) == ["Números do mandato", "Votou com o partido em 94% das votações"])
+    }
+
+    @Test("Em números com um dia só: a grade fala o último dia com sessão (D-46)")
+    func presencaDeUmDia() async throws {
+        let (window, nos) = try await montarDoCache(#","numeros":{"presenca_ultimas":[false]}"#, segmento: "perfil_segmento_numeros")
+        defer { window.isHidden = true }
+        #expect(try conteudoDoSegmento(nos).map(\.label) == ["Números do mandato", "Ausente no último dia com sessão"])
     }
 
     // MARK: - Estados sem perfil (D-16)

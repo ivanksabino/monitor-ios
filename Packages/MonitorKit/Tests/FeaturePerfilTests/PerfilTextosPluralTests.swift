@@ -28,10 +28,10 @@ struct PerfilTextosPluralTests {
         #expect(stat.legenda == legenda)
     }
 
-    @Test("Título da presença: última sessão no singular, últimas N sessões no plural")
+    @Test("Título da presença: último dia com sessão no singular, últimos N dias no plural")
     func tituloPresenca() {
-        #expect(PerfilTextos.tituloPresenca(Array(repeating: true, count: 20)) == "Presença · últimas 20 sessões")
-        #expect(PerfilTextos.tituloPresenca([true]) == "Presença · última 1 sessão")
-        #expect(PerfilTextos.tituloPresenca([]) == "Presença · últimas 0 sessões")
+        #expect(PerfilTextos.tituloPresenca(Array(repeating: true, count: 20)) == "Presença · últimos 20 dias com sessão")
+        #expect(PerfilTextos.tituloPresenca([true]) == "Presença · último dia com sessão")
+        #expect(PerfilTextos.tituloPresenca([]) == "Presença · últimos 0 dias com sessão")
     }
 }

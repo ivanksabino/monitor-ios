@@ -3,7 +3,7 @@ import Foundation
 // Aba Explorar (telas/03-explorar.md, api.md § Explorar): bancada federal de uma UF e busca de parlamentares.
 
 /// Parlamentar numa lista do Explorar (bancada, busca): o resumo de sempre mais a presença.
-/// `presencaPct == nil` = pessoa sem sessões ainda (a linha mostra só nome e cargo).
+/// `presencaPct == nil` = pessoa sem dias com sessão ainda (a linha mostra só nome e cargo).
 public struct PessoaComPresenca: Sendable, Hashable, Identifiable {
     public let pessoa: PessoaResumo
     public let presencaPct: Int?

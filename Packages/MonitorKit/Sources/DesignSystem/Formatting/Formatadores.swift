@@ -217,37 +217,37 @@ public enum FormatoDinheiro {
     }
 }
 
-/// Presença nas últimas sessões.
+/// Presença nos últimos dias com sessão. Nunca diz "faltou": parte das ausências é justificada (D-46).
 public enum FormatoPresenca {
     /// Visual: "18/20".
     public static func fracao(_ presencas: [Bool]) -> String {
         "\(presencas.filter { $0 }.count)/\(presencas.count)"
     }
 
-    /// Resumo para o leitor de tela: "Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª".
-    /// - Parameter presencas: da sessão mais antiga para a mais recente (`true` = presente).
+    /// Resumo para o leitor de tela: "Presente em 18 dos últimos 20 dias com sessão; ausente no 6º e no 15º".
+    /// - Parameter presencas: do dia com sessão mais antigo para o mais recente (`true` = presente).
     public static func resumo(_ presencas: [Bool]) -> String {
         let total = presencas.count
         let presentes = presencas.filter { $0 }.count
         guard total > 0 else { return L10n.tr("presenca.resumo.vazio") }
-        if presentes == total { return L10n.tr("presenca.resumo.todas \(total)") }
-        if presentes == 0 { return L10n.tr("presenca.resumo.nenhuma \(total)") }
+        if presentes == total { return L10n.tr("presenca.resumo.todos \(total)") }
+        if presentes == 0 { return L10n.tr("presenca.resumo.nenhum \(total)") }
 
-        let faltas = presencas.enumerated().filter { !$0.element }.map { $0.offset + 1 }
+        let ausencias = presencas.enumerated().filter { !$0.element }.map { $0.offset + 1 }
         let parcial = L10n.tr("presenca.resumo.parcial \(presentes) \(total)")
         let detalhe: String
-        if faltas.count <= limiteDeFaltasListadas {
-            let itens = faltas.map { L10n.tr("presenca.falta.sessao \($0)") }
+        if ausencias.count <= limiteDeAusenciasListadas {
+            let itens = ausencias.map { L10n.tr("presenca.ausente.dia \($0)") }
             let lista = listFormatter.string(from: itens) ?? itens.joined(separator: ", ")
-            detalhe = L10n.tr("presenca.resumo.faltou.lista \(lista)")
+            detalhe = L10n.tr("presenca.resumo.ausente.lista \(lista)")
         } else {
-            detalhe = L10n.tr("presenca.resumo.faltou.contagem \(faltas.count)")
+            detalhe = L10n.tr("presenca.resumo.ausente.contagem \(ausencias.count)")
         }
         return L10n.tr("presenca.resumo.composto \(parcial) \(detalhe)")
     }
 
-    /// Acima disso, o resumo diz quantas faltas, não quais (a frase fica longa demais para ouvir).
-    static let limiteDeFaltasListadas = 5
+    /// Acima disso, o resumo diz quantos dias, não quais (a frase fica longa demais para ouvir).
+    static let limiteDeAusenciasListadas = 5
 
     private static var listFormatter: ListFormatter {
         let formatter = ListFormatter()

@@ -1274,7 +1274,7 @@
       }
     },
     "perfil.numeros.presenca.titulo %lld" : {
-      "comment" : "Overline da grade de presença (aparece em maiúsculas). Plural: 1 → \"última 1 sessão\"; 0 e 2+ → \"últimas N sessões\"",
+      "comment" : "Overline da grade de presença (aparece em maiúsculas), em dias com sessão (D-46). Plural: 1 → \"último dia com sessão\"; 0 e 2+ → \"últimos N dias com sessão\"",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -1283,19 +1283,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Presença · última %lld sessão"
+                  "value" : "Presença · último dia com sessão"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Presença · últimas %lld sessões"
+                  "value" : "Presença · últimos %lld dias com sessão"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Presença · últimas %lld sessões"
+                  "value" : "Presença · últimos %lld dias com sessão"
                 }
               }
             }

@@ -97,7 +97,7 @@ struct PerfilTextosAusentesTests {
         #expect(linhas[1].label == "Emendas pagas: \(FormatoDinheiro.porExtenso(centavos: 310_000_000))")
     }
 
-    @Test("Em números: zero real aparece, e faltar a todas as sessões é dado")
+    @Test("Em números: zero real aparece, e ausente em todos os dias é dado")
     func numerosZero() {
         let pessoa = ExemplosDeDominio.pessoaSemNumeros(
             resumo: resumo(ano: 2027), numeros: numeros(presencas: [false, false], cota: 0, pagas: 0, indicadas: 0, partido: 0)

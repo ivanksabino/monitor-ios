@@ -2,18 +2,18 @@ import SwiftUI
 
 // Peças do card escuro "Em números" (data/bg, fonte mono). As cores data/* são iguais nos dois temas.
 
-/// Grade de presença (quadradinhos: preenchido lima = presente, só contorno = falta; forma além da cor).
+/// Grade de presença (quadradinhos: preenchido lima = presente, só contorno = ausente; forma além da cor).
 /// **Um** elemento com papel de imagem e resumo em texto (a11y-nativo §7):
-/// "Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª".
-/// O cabeçalho opcional ("PRESENÇA · ÚLTIMAS 20 SESSÕES" + "18/20") é visual e fica dentro do mesmo elemento.
+/// "Presente em 18 dos últimos 20 dias com sessão; ausente no 6º e no 15º".
+/// O cabeçalho opcional ("PRESENÇA · ÚLTIMOS 20 DIAS COM SESSÃO" + "18/20") é visual e fica dentro do mesmo elemento.
 public struct PresenceGrid: View {
     private let presencas: [Bool]
     private let titulo: String?
     private let columns: Int
 
     /// - Parameters:
-    ///   - presencas: da sessão mais antiga para a mais recente.
-    ///   - titulo: overline visual ("Presença · últimas 20 sessões"); `nil` = sem cabeçalho.
+    ///   - presencas: do dia com sessão mais antigo para o mais recente.
+    ///   - titulo: overline visual ("Presença · últimos 20 dias com sessão"); `nil` = sem cabeçalho.
     public init(_ presencas: [Bool], titulo: String? = nil, columns: Int = 10) {
         self.presencas = presencas
         self.titulo = titulo
@@ -149,7 +149,7 @@ public struct DataCard<Content: View>: View {
     let presencas = (1...20).map { $0 != 6 && $0 != 15 }
     return ScrollView {
         DataCard {
-            PresenceGrid(presencas, titulo: "Presença · últimas 20 sessões")
+            PresenceGrid(presencas, titulo: "Presença · últimos 20 dias com sessão")
             DataRow(key: "cota_2027", value: FormatoDinheiro.completo(centavos: 11_234_018),
                     accessibilityLabel: "Cota parlamentar em 2027: \(FormatoDinheiro.porExtenso(centavos: 11_234_018))")
             DataRow(key: "votou_com_partido", value: "94%", accessibilityLabel: "Votou com o partido em 94% das votações")
@@ -164,7 +164,7 @@ public struct DataCard<Content: View>: View {
     let presencas = (1...20).map { $0 != 6 && $0 != 15 }
     return ScrollView {
         DataCard {
-            PresenceGrid(presencas, titulo: "Presença · últimas 20 sessões")
+            PresenceGrid(presencas, titulo: "Presença · últimos 20 dias com sessão")
             DataRow(key: "patrimonio_tse_2026", value: FormatoDinheiro.completo(centavos: 124_000_000),
                     accessibilityLabel: "Patrimônio declarado ao TSE em 2026: 1,2 milhão de reais")
         }

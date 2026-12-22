@@ -235,7 +235,7 @@ Release falha se o Info.plist tiver `NSAppTransportSecurity`.
 - **Formatadores pt-BR**: `FormatoData` (longa "8 de março de 2027", dia 1 ordinal "1º de março de 2027", para o leitor, curta "08/03"; fuso de
   Brasília por padrão), `FormatoDinheiro` (compacto "R$ 8,4 mi", por extenso "8,4 milhões de reais", completo
   "R$ 112.340,18"; e `compactoDetalhe`/`porExtensoDetalhe` da seção Dinheiro: "R$ 112,3 mil", "R$ 1,24 mi", "1,24 milhão
-  de reais"; `percentual`), nomes e siglas de mês (`nomeDoMes`, `siglaDoMes`), `FormatoPresenca` ("Presente em 18 das últimas 20 sessões; faltou na 6ª e na 15ª").
+  de reais"; `percentual`), nomes e siglas de mês (`nomeDoMes`, `siglaDoMes`), `FormatoPresenca` ("Presente em 18 dos últimos 20 dias com sessão; ausente no 6º e no 15º").
 - O DS não conhece o `Domain`: a feature converte `Post` em `PostCardModel`.
 - **Nomes espelhados com o Android** (arquitetura §0 e §7): `PostCardModel` + `PostTipo` + `PostBloco`,
   `PostCard` / `GenericPostCard` / `PostCardShell`, `Chip` + `ChipModel` + `ChipTone`, `StatusChipsGroup`,

@@ -78,7 +78,7 @@ public struct Patrimonio: Sendable, Hashable {
 /// Dados brutos do mandato (aba "Em números" do Perfil).
 /// Campo `nil` = o servidor ainda não tem o dado (D-39): a tela esconde o item. Nunca vira zero.
 public struct NumerosMandato: Sendable, Hashable {
-    /// Últimas sessões, da mais antiga para a mais recente (`true` = presente).
+    /// Até os 20 últimos dias com sessão, do mais antigo para o mais recente (D-46; `true` = presente).
     public let presencaUltimas: [Bool]?
     public let cota: Dinheiro?
     public let emendasPagas: Dinheiro?
