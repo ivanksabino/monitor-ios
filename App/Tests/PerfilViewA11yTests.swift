@@ -1,3 +1,4 @@
+import Database
 import Domain
 import FeaturePerfil
 import Foundation
@@ -38,8 +39,8 @@ struct PerfilViewA11yTests {
         try #require(Self.acessibilidadeLigada)
     }
 
-    private func montar(_ argumentos: [String]) throws -> (UIWindow, AppContainer) {
-        let container = AppContainer(launchArguments: argumentos, database: try .inMemory())
+    private func montar(_ argumentos: [String], database: AppDatabase? = nil) throws -> (UIWindow, AppContainer) {
+        let container = AppContainer(launchArguments: argumentos, database: try database ?? .inMemory())
         let factory = AppFactory(container: container)
         let router = Router()
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -182,6 +183,72 @@ struct PerfilViewA11yTests {
         // O overline "Presença · últimas 20 sessões" não vira título nem parada própria.
         #expect(!nos.contains { $0.cabecalho && $0.label.lowercased().contains("presença") })
         #expect(no("perfil_segmento_numeros", em: nos)?.traits.contains(.selected) == true)
+    }
+
+    // MARK: - Números que podem faltar (D-39)
+
+    /// Perfil servido pelo cache (a rede fica presa na latência): o JSON é o do contrato, sem os campos pedidos.
+    private func montarDoCache(_ campos: String, segmento: String? = nil) async throws -> (UIWindow, [No]) {
+        let database = try AppDatabase.inMemory()
+        try await database.salvarPessoa(PessoaRecord(
+            id: "cam-1001", nome: "Ana Ribeiro",
+            dados: """
+            {"id":"cam-1001","nome":"Ana Ribeiro","cargo":"deputada_federal","partido":"PEX","uf":"PB","iniciais":"AR",
+             "em_exercicio":true,"mandato":{"inicio":2027,"fim":2031}\(campos),"atualizado_em":"2027-03-12T18:40:00-03:00"}
+            """,
+            atualizadoEm: .now, salvoEm: .now
+        ))
+        let (window, _) = try montar(["-fixtures_latencia_ms", "30000"], database: database)
+        var nos = try await esperarArvore(window) { $0.contains { $0.id == "perfil_segmento_numeros" } }
+        if let segmento {
+            #expect(try #require(elementoAcessivel(id: segmento, em: window)).accessibilityActivate())
+            nos = try await esperarArvore(window) { $0.contains { $0.id == segmento && $0.traits.contains(.selected) } }
+        }
+        return (window, nos)
+    }
+
+    /// Paradas entre o segmentado e os chips de seção: o conteúdo do segmento.
+    private func conteudoDoSegmento(_ nos: [No]) throws -> [No] {
+        let inicio = try #require(nos.firstIndex { $0.id == "perfil_segmento_numeros" })
+        let fim = try #require(nos.firstIndex { $0.id == "perfil_secao_posts" })
+        try #require(inicio < fim)
+        return Array(nos[(inicio + 1)..<fim])
+    }
+
+    @Test("Sem números: cada segmento é uma parada só, sem título, e o segmentado continua", arguments: [
+        ("perfil_segmento_resumo", ""), ("perfil_segmento_numeros", ""),
+        ("perfil_segmento_resumo", #","resumo":{"ano":2027},"numeros":{"fontes":["TSE"]}"#),
+        ("perfil_segmento_numeros", #","resumo":{"ano":2027},"numeros":{"fontes":["TSE"]}"#),
+    ])
+    func segmentoSemNumeros(segmento: String, campos: String) async throws {
+        let (window, nos) = try await montarDoCache(campos, segmento: segmento == "perfil_segmento_resumo" ? nil : segmento)
+        defer { window.isHidden = true }
+        let conteudo = try conteudoDoSegmento(nos)
+        #expect(conteudo.map(\.id) == ["perfil_numeros_indisponiveis"], "\(conteudo)")
+        #expect(conteudo.first?.label == "Ainda não temos estes números.")
+        #expect(conteudo.first?.cabecalho == false)
+        #expect(no("perfil_segmento_resumo", em: nos) != nil)
+        // O chip "1º mandato" some do grupo de status.
+        #expect(nos.contains { $0.label.contains("Mandato 2027") })
+        #expect(!nos.contains { $0.label.contains("º mandato") })
+    }
+
+    @Test("Resumo parcial: o card ausente não vira parada; o zero real fica")
+    func resumoParcial() async throws {
+        let (window, nos) = try await montarDoCache(#","resumo":{"ano":2027,"presenca_pct":0,"emendas_indicadas_centavos":840000000}"#)
+        defer { window.isHidden = true }
+        let conteudo = try conteudoDoSegmento(nos)
+        #expect(conteudo.count == 3, "\(conteudo)")   // h2 oculto + 2 cards
+        #expect(conteudo.filter(\.cabecalho).map(\.label) == ["Resumo do mandato em 2027"])
+        #expect(conteudo.map(\.id).filter { $0.hasPrefix("perfil_stat_") } == ["perfil_stat_presenca", "perfil_stat_emendas"])
+        #expect(no("perfil_stat_presenca", em: nos)?.label == "0% de presença")
+    }
+
+    @Test("Em números parcial: só as linhas com dado, sem grade e sem rodapé de fontes")
+    func numerosParcial() async throws {
+        let (window, nos) = try await montarDoCache(#","numeros":{"votou_com_partido_pct":94}"#, segmento: "perfil_segmento_numeros")
+        defer { window.isHidden = true }
+        #expect(try conteudoDoSegmento(nos).map(\.label) == ["Números do mandato", "Votou com o partido em 94% das votações"])
     }
 
     // MARK: - Estados sem perfil (D-16)
