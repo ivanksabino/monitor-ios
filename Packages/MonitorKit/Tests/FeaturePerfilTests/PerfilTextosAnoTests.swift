@@ -15,8 +15,9 @@ struct PerfilTextosAnoTests {
 
     @Test("Título do Resumo e card da cota usam 2027")
     func resumo() throws {
-        #expect(PerfilTextos.tituloResumo(ana.resumo) == "Resumo do mandato em 2027")
-        let cota = try #require(PerfilTextos.stats(ana.resumo).first { $0.chave == "cota" })
+        let resumo = try #require(ana.resumo)
+        #expect(PerfilTextos.tituloResumo(resumo) == "Resumo do mandato em 2027")
+        let cota = try #require(PerfilTextos.stats(resumo).first { $0.chave == "cota" })
         #expect(cota.legenda == "da cota em 2027")
         #expect(cota.label.hasSuffix("da cota em 2027"))
     }
@@ -31,10 +32,11 @@ struct PerfilTextosAnoTests {
     }
 
     @Test("Nenhum texto do Perfil contém ano agrupado")
-    func semAnoAgrupado() {
+    func semAnoAgrupado() throws {
+        let resumo = try #require(ana.resumo)
         let textos = PerfilTextos.chips(ana).map(\.text)
-            + [PerfilTextos.tituloResumo(ana.resumo)]
-            + PerfilTextos.stats(ana.resumo).flatMap { [$0.legenda, $0.label] }
+            + [PerfilTextos.tituloResumo(resumo)]
+            + PerfilTextos.stats(resumo).flatMap { [$0.legenda, $0.label] }
             + PerfilTextos.linhas(ana).flatMap { [$0.chave, $0.label] }
         for texto in textos {
             #expect(!texto.contains("2.02"), "ano agrupado em: \(texto)")

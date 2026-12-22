@@ -36,10 +36,10 @@ public struct PessoaResumo: Sendable, Hashable, Identifiable {
 public struct Mandato: Sendable, Hashable {
     public let inicio: Int
     public let fim: Int
-    /// 1 = primeiro mandato.
-    public let numero: Int
+    /// 1 = primeiro mandato. `nil` = o servidor ainda não tem o dado (D-39).
+    public let numero: Int?
 
-    public init(inicio: Int, fim: Int, numero: Int) {
+    public init(inicio: Int, fim: Int, numero: Int?) {
         self.inicio = inicio
         self.fim = fim
         self.numero = numero
@@ -47,14 +47,15 @@ public struct Mandato: Sendable, Hashable {
 }
 
 /// Resumo do mandato num ano (aba "Resumo" do Perfil).
+/// Campo `nil` = o servidor ainda não tem o dado (D-39): a tela esconde o item. Nunca vira zero.
 public struct ResumoMandato: Sendable, Hashable {
-    public let ano: Int
-    public let presencaPct: Int
-    public let projetosApresentados: Int
-    public let cota: Dinheiro
-    public let emendasIndicadas: Dinheiro
+    public let ano: Int?
+    public let presencaPct: Int?
+    public let projetosApresentados: Int?
+    public let cota: Dinheiro?
+    public let emendasIndicadas: Dinheiro?
 
-    public init(ano: Int, presencaPct: Int, projetosApresentados: Int, cota: Dinheiro, emendasIndicadas: Dinheiro) {
+    public init(ano: Int?, presencaPct: Int?, projetosApresentados: Int?, cota: Dinheiro?, emendasIndicadas: Dinheiro?) {
         self.ano = ano
         self.presencaPct = presencaPct
         self.projetosApresentados = projetosApresentados
@@ -75,23 +76,24 @@ public struct Patrimonio: Sendable, Hashable {
 }
 
 /// Dados brutos do mandato (aba "Em números" do Perfil).
+/// Campo `nil` = o servidor ainda não tem o dado (D-39): a tela esconde o item. Nunca vira zero.
 public struct NumerosMandato: Sendable, Hashable {
     /// Últimas sessões, da mais antiga para a mais recente (`true` = presente).
-    public let presencaUltimas: [Bool]
-    public let cota: Dinheiro
-    public let emendasPagas: Dinheiro
-    public let emendasIndicadas: Dinheiro
-    public let patrimonioTSE: Patrimonio
-    public let votouComPartidoPct: Int
+    public let presencaUltimas: [Bool]?
+    public let cota: Dinheiro?
+    public let emendasPagas: Dinheiro?
+    public let emendasIndicadas: Dinheiro?
+    public let patrimonioTSE: Patrimonio?
+    public let votouComPartidoPct: Int?
     public let fontes: [String]
 
     public init(
-        presencaUltimas: [Bool],
-        cota: Dinheiro,
-        emendasPagas: Dinheiro,
-        emendasIndicadas: Dinheiro,
-        patrimonioTSE: Patrimonio,
-        votouComPartidoPct: Int,
+        presencaUltimas: [Bool]?,
+        cota: Dinheiro?,
+        emendasPagas: Dinheiro?,
+        emendasIndicadas: Dinheiro?,
+        patrimonioTSE: Patrimonio?,
+        votouComPartidoPct: Int?,
         fontes: [String]
     ) {
         self.presencaUltimas = presencaUltimas
@@ -116,13 +118,14 @@ public struct Pessoa: Sendable, Hashable, Identifiable {
     public let iniciais: String
     public let emExercicio: Bool
     public let mandato: Mandato
-    public let resumo: ResumoMandato
-    public let numeros: NumerosMandato
+    /// `nil` = o servidor ainda não tem nenhum destes números (D-39).
+    public let resumo: ResumoMandato?
+    public let numeros: NumerosMandato?
     public let atualizadoEm: Date
 
     public init(
         id: ID, nome: String, cargo: Cargo, partido: String, uf: String, iniciais: String,
-        emExercicio: Bool, mandato: Mandato, resumo: ResumoMandato, numeros: NumerosMandato, atualizadoEm: Date
+        emExercicio: Bool, mandato: Mandato, resumo: ResumoMandato?, numeros: NumerosMandato?, atualizadoEm: Date
     ) {
         self.id = id
         self.nome = nome

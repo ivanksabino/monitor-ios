@@ -28,24 +28,46 @@ extension Pessoa {
             iniciais: dto.iniciais,
             emExercicio: dto.emExercicio,
             mandato: Mandato(inicio: dto.mandato.inicio, fim: dto.mandato.fim, numero: dto.mandato.numero),
-            resumo: ResumoMandato(
-                ano: dto.resumo.ano,
-                presencaPct: dto.resumo.presencaPct,
-                projetosApresentados: dto.resumo.projetosApresentados,
-                cota: Dinheiro(centavos: dto.resumo.cotaCentavos),
-                emendasIndicadas: Dinheiro(centavos: dto.resumo.emendasIndicadasCentavos)
-            ),
-            numeros: NumerosMandato(
-                presencaUltimas: dto.numeros.presencaUltimas,
-                cota: Dinheiro(centavos: dto.numeros.cotaCentavos),
-                emendasPagas: Dinheiro(centavos: dto.numeros.emendasPagasCentavos),
-                emendasIndicadas: Dinheiro(centavos: dto.numeros.emendasIndicadasCentavos),
-                patrimonioTSE: Patrimonio(ano: dto.numeros.patrimonioTse.ano, valor: Dinheiro(centavos: dto.numeros.patrimonioTse.centavos)),
-                votouComPartidoPct: dto.numeros.votouComPartidoPct,
-                fontes: dto.numeros.fontes
-            ),
+            resumo: dto.resumo.map(ResumoMandato.init(dto:)),
+            numeros: dto.numeros.map(NumerosMandato.init(dto:)),
             atualizadoEm: dto.atualizadoEm
         )
+    }
+}
+
+// D-39: campo ausente continua ausente (`nil`); zero do servidor continua zero.
+
+extension ResumoMandato {
+    init(dto: PessoaDTO.ResumoDTO) {
+        self.init(
+            ano: dto.ano,
+            presencaPct: dto.presencaPct,
+            projetosApresentados: dto.projetosApresentados,
+            cota: dto.cotaCentavos.map(Dinheiro.init(centavos:)),
+            emendasIndicadas: dto.emendasIndicadasCentavos.map(Dinheiro.init(centavos:))
+        )
+    }
+}
+
+extension NumerosMandato {
+    init(dto: PessoaDTO.NumerosDTO) {
+        self.init(
+            presencaUltimas: dto.presencaUltimas,
+            cota: dto.cotaCentavos.map(Dinheiro.init(centavos:)),
+            emendasPagas: dto.emendasPagasCentavos.map(Dinheiro.init(centavos:)),
+            emendasIndicadas: dto.emendasIndicadasCentavos.map(Dinheiro.init(centavos:)),
+            patrimonioTSE: dto.patrimonioTse.flatMap(Patrimonio.init(dto:)),
+            votouComPartidoPct: dto.votouComPartidoPct,
+            fontes: dto.fontes ?? []
+        )
+    }
+}
+
+extension Patrimonio {
+    /// Sem o ano ou sem o valor não há patrimônio para mostrar.
+    init?(dto: PessoaDTO.PatrimonioDTO) {
+        guard let ano = dto.ano, let centavos = dto.centavos else { return nil }
+        self.init(ano: ano, valor: Dinheiro(centavos: centavos))
     }
 }
 

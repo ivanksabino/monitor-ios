@@ -9,10 +9,10 @@ import TestSupport
 @Suite("PerfilTextos — plural")
 struct PerfilTextosPluralTests {
     private func projetos(_ quantidade: Int) throws -> PerfilTextos.Stat {
-        var resumo = ExemplosDeDominio.pessoa().resumo
-        resumo = ResumoMandato(
-            ano: resumo.ano, presencaPct: resumo.presencaPct, projetosApresentados: quantidade,
-            cota: resumo.cota, emendasIndicadas: resumo.emendasIndicadas
+        let base = try #require(ExemplosDeDominio.pessoa().resumo)
+        let resumo = ResumoMandato(
+            ano: base.ano, presencaPct: base.presencaPct, projetosApresentados: quantidade,
+            cota: base.cota, emendasIndicadas: base.emendasIndicadas
         )
         return try #require(PerfilTextos.stats(resumo).first { $0.chave == "projetos" })
     }

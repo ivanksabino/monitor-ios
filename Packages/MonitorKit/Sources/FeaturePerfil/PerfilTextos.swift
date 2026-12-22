@@ -20,15 +20,18 @@ enum PerfilTextos {
         FormatoParlamentar.subtituloFalado(cargo: pessoa.cargo.rawValue, partido: pessoa.partido, uf: pessoa.uf)
     }
 
-    /// "Em exercício" · "Mandato 2027–2031" · "1º mandato".
+    /// "Em exercício" · "Mandato 2027–2031" · "1º mandato" (o último some sem `mandato.numero`, D-39).
     static func chips(_ pessoa: Pessoa) -> [ChipModel] {
-        [
+        var chips = [
             pessoa.emExercicio
                 ? ChipModel(L10n.tr("perfil.chip.em_exercicio"), tone: .accent)
                 : ChipModel(L10n.tr("perfil.chip.fora_de_exercicio")),
             ChipModel(L10n.tr("perfil.chip.mandato \(ano(pessoa.mandato.inicio)) \(ano(pessoa.mandato.fim))")),
-            ChipModel(L10n.tr("perfil.chip.numero_mandato \(pessoa.mandato.numero)")),
         ]
+        if let numero = pessoa.mandato.numero {
+            chips.append(ChipModel(L10n.tr("perfil.chip.numero_mandato \(numero)")))
+        }
+        return chips
     }
 
     // MARK: Resumo
@@ -41,38 +44,50 @@ enum PerfilTextos {
         let label: String
     }
 
+    /// Sem o ano, "Resumo do mandato" (a11y-nativo §2).
     static func tituloResumo(_ resumo: ResumoMandato) -> String {
-        L10n.tr("perfil.resumo.titulo \(ano(resumo.ano))")
+        guard let anoResumo = resumo.ano else { return L10n.tr("perfil.resumo.titulo.sem_ano") }
+        return L10n.tr("perfil.resumo.titulo \(ano(anoResumo))")
     }
 
-    static func stats(_ resumo: ResumoMandato) -> [Stat] {
-        let projetos = resumo.projetosApresentados
-        return [
-            Stat(
+    /// Só os números que o servidor tem (D-39): ausente some, zero aparece. Vazio = segmento sem números.
+    static func stats(_ resumo: ResumoMandato?) -> [Stat] {
+        guard let resumo else { return [] }
+        var stats: [Stat] = []
+        if let presenca = resumo.presencaPct {
+            stats.append(Stat(
                 chave: "presenca",
-                valor: L10n.tr("perfil.resumo.presenca.valor \(resumo.presencaPct)"),
+                valor: L10n.tr("perfil.resumo.presenca.valor \(presenca)"),
                 legenda: L10n.tr("perfil.resumo.presenca.legenda"),
-                label: L10n.tr("perfil.resumo.presenca.label \(resumo.presencaPct)")
-            ),
-            Stat(
+                label: L10n.tr("perfil.resumo.presenca.label \(presenca)")
+            ))
+        }
+        if let projetos = resumo.projetosApresentados {
+            stats.append(Stat(
                 chave: "projetos",
                 valor: projetos.formatted(.number.locale(Locale(identifier: "pt_BR"))),
                 legenda: projetos == 1 ? L10n.tr("perfil.resumo.projetos.legenda.um") : L10n.tr("perfil.resumo.projetos.legenda"),
                 label: L10n.tr("perfil.resumo.projetos.label \(projetos)")
-            ),
-            Stat(
+            ))
+        }
+        // O card diz "da cota em <ano>": sem o ano não há o que dizer.
+        if let cota = resumo.cota, let anoResumo = resumo.ano {
+            stats.append(Stat(
                 chave: "cota",
-                valor: FormatoDinheiro.compacto(centavos: resumo.cota.centavos),
-                legenda: L10n.tr("perfil.resumo.cota.legenda \(ano(resumo.ano))"),
-                label: L10n.tr("perfil.resumo.cota.label \(FormatoDinheiro.porExtenso(centavos: resumo.cota.centavos)) \(ano(resumo.ano))")
-            ),
-            Stat(
+                valor: FormatoDinheiro.compacto(centavos: cota.centavos),
+                legenda: L10n.tr("perfil.resumo.cota.legenda \(ano(anoResumo))"),
+                label: L10n.tr("perfil.resumo.cota.label \(FormatoDinheiro.porExtenso(centavos: cota.centavos)) \(ano(anoResumo))")
+            ))
+        }
+        if let emendas = resumo.emendasIndicadas {
+            stats.append(Stat(
                 chave: "emendas",
-                valor: FormatoDinheiro.compacto(centavos: resumo.emendasIndicadas.centavos),
+                valor: FormatoDinheiro.compacto(centavos: emendas.centavos),
                 legenda: L10n.tr("perfil.resumo.emendas.legenda"),
-                label: L10n.tr("perfil.resumo.emendas.label \(FormatoDinheiro.porExtenso(centavos: resumo.emendasIndicadas.centavos))")
-            ),
-        ]
+                label: L10n.tr("perfil.resumo.emendas.label \(FormatoDinheiro.porExtenso(centavos: emendas.centavos))")
+            ))
+        }
+        return stats
     }
 
     // MARK: Em números
@@ -89,35 +104,50 @@ enum PerfilTextos {
         L10n.tr("perfil.numeros.presenca.titulo \(presencas.count)")
     }
 
+    /// Presença para a grade; sem o dado ou sem nenhuma sessão, `nil` (a grade some, D-39).
+    static func presencas(_ pessoa: Pessoa) -> [Bool]? {
+        pessoa.numeros?.presencaUltimas.flatMap { $0.isEmpty ? nil : $0 }
+    }
+
+    /// Só as linhas com dado (D-39): ausente some, zero aparece.
     static func linhas(_ pessoa: Pessoa) -> [LinhaDeDado] {
-        let numeros = pessoa.numeros
-        let anoResumo = ano(pessoa.resumo.ano)
-        let pagas = numeros.emendasPagas.centavos
-        let indicadas = numeros.emendasIndicadas.centavos
-        let patrimonio = numeros.patrimonioTSE
-        return [
-            LinhaDeDado(
+        guard let numeros = pessoa.numeros else { return [] }
+        var linhas: [LinhaDeDado] = []
+        // A chave e a frase levam o ano, que só vem em `resumo.ano`.
+        if let cota = numeros.cota, let anoResumo = pessoa.resumo?.ano.map(ano) {
+            linhas.append(LinhaDeDado(
                 chave: L10n.tr("perfil.numeros.cota.chave \(anoResumo)"),
-                valor: FormatoDinheiro.completo(centavos: numeros.cota.centavos),
-                label: L10n.tr("perfil.numeros.cota.label \(anoResumo) \(FormatoDinheiro.porExtenso(centavos: numeros.cota.centavos))")
-            ),
-            LinhaDeDado(
+                valor: FormatoDinheiro.completo(centavos: cota.centavos),
+                label: L10n.tr("perfil.numeros.cota.label \(anoResumo) \(FormatoDinheiro.porExtenso(centavos: cota.centavos))")
+            ))
+        }
+        // "Pagas de indicadas": a linha precisa dos dois valores.
+        if let pagas = numeros.emendasPagas?.centavos, let indicadas = numeros.emendasIndicadas?.centavos {
+            linhas.append(LinhaDeDado(
                 chave: L10n.tr("perfil.numeros.emendas.chave"),
                 valor: L10n.tr("perfil.numeros.emendas.valor \(FormatoDinheiro.compacto(centavos: pagas)) \(FormatoDinheiro.compacto(centavos: indicadas))"),
                 label: L10n.tr("perfil.numeros.emendas.label \(FormatoDinheiro.porExtenso(centavos: pagas)) \(FormatoDinheiro.porExtenso(centavos: indicadas))")
-            ),
-            LinhaDeDado(
+            ))
+        }
+        if let patrimonio = numeros.patrimonioTSE {
+            linhas.append(LinhaDeDado(
                 chave: L10n.tr("perfil.numeros.patrimonio.chave \(ano(patrimonio.ano))"),
                 valor: FormatoDinheiro.completo(centavos: patrimonio.valor.centavos),
                 label: L10n.tr("perfil.numeros.patrimonio.label \(ano(patrimonio.ano)) \(FormatoDinheiro.porExtenso(centavos: patrimonio.valor.centavos))")
-            ),
-            LinhaDeDado(
+            ))
+        }
+        if let partido = numeros.votouComPartidoPct {
+            linhas.append(LinhaDeDado(
                 chave: L10n.tr("perfil.numeros.partido.chave"),
-                valor: L10n.tr("perfil.resumo.presenca.valor \(numeros.votouComPartidoPct)"),
-                label: L10n.tr("perfil.numeros.partido.label \(numeros.votouComPartidoPct)")
-            ),
-        ]
+                valor: L10n.tr("perfil.resumo.presenca.valor \(partido)"),
+                label: L10n.tr("perfil.numeros.partido.label \(partido)")
+            ))
+        }
+        return linhas
     }
+
+    /// Segmento sem nenhum número para mostrar (D-39).
+    static var numerosIndisponiveis: String { L10n.tr("perfil.numeros_indisponiveis") }
 
     /// "fontes: câmara dos deputados · tse · portal da transparência".
     static func fontes(_ fontes: [String]) -> String {

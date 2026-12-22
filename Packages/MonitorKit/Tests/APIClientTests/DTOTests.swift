@@ -24,8 +24,8 @@ struct DTOTests {
     func pessoa(id: String) throws {
         let dto = try decode(PessoaDTO.self, "pessoa_\(id).json")
         #expect(dto.id == id)
-        #expect(dto.numeros.presencaUltimas.count == 20)
-        #expect(dto.numeros.fontes.isEmpty == false)
+        #expect(dto.numeros?.presencaUltimas?.count == 20)
+        #expect(dto.numeros?.fontes?.isEmpty == false)
     }
 
     @Test("Pessoa cam-1001 campo a campo")
@@ -33,13 +33,50 @@ struct DTOTests {
         let dto = try decode(PessoaDTO.self, "pessoa_cam-1001.json")
         #expect(dto.cargo == "deputada_federal")
         #expect(dto.emExercicio)
-        #expect([dto.mandato.inicio, dto.mandato.fim, dto.mandato.numero] as [Int] == [2027, 2031, 1])
-        #expect(dto.resumo.cotaCentavos == 11_234_018)
-        #expect(dto.resumo.emendasIndicadasCentavos == 840_000_000)
-        #expect(dto.numeros.patrimonioTse.centavos == 124_000_000)
-        #expect(dto.numeros.votouComPartidoPct == 94)
+        #expect([dto.mandato.inicio, dto.mandato.fim, dto.mandato.numero] as [Int?] == [2027, 2031, 1])
+        #expect(dto.resumo?.cotaCentavos == 11_234_018)
+        #expect(dto.resumo?.emendasIndicadasCentavos == 840_000_000)
+        #expect(dto.numeros?.patrimonioTse?.centavos == 124_000_000)
+        #expect(dto.numeros?.votouComPartidoPct == 94)
         // 2027-03-12T18:40:00-03:00 = 21:40 UTC
         #expect(dto.atualizadoEm == Date(timeIntervalSince1970: 1_804_887_600))
+    }
+
+    // MARK: Números que podem faltar (D-39)
+
+    private func pessoa(_ campos: String, numeroDoMandato: String = "") throws -> PessoaDTO {
+        try JSONDecoder.api.decode(PessoaDTO.self, from: Data("""
+        {"id":"x","nome":"X","cargo":"senador","partido":"PEX","uf":"PB","iniciais":"X","em_exercicio":true,
+         "mandato":{"inicio":2027,"fim":2035\(numeroDoMandato)}\(campos),"atualizado_em":"2027-03-12T18:40:00-03:00"}
+        """.utf8))
+    }
+
+    @Test("D-39: sem resumo, numeros e mandato.numero (ausentes ou null) a pessoa decodifica", arguments: [
+        ("", ""), (#","resumo":null,"numeros":null"#, #","numero":null"#),
+    ])
+    func pessoaSemNumeros(campos: String, numero: String) throws {
+        let dto = try pessoa(campos, numeroDoMandato: numero)
+        #expect(dto.resumo == nil)
+        #expect(dto.numeros == nil)
+        #expect(dto.mandato.numero == nil)
+        #expect(dto.mandato.inicio == 2027)
+    }
+
+    @Test("D-39: campos de dentro faltam um a um; zero continua zero")
+    func pessoaComParte() throws {
+        let dto = try pessoa(#","resumo":{"presenca_pct":0,"cota_centavos":null},"numeros":{"emendas_pagas_centavos":0,"patrimonio_tse":{"ano":2026}}"#)
+        let resumo = try #require(dto.resumo)
+        #expect(resumo.presencaPct == 0)
+        #expect(resumo.ano == nil && resumo.projetosApresentados == nil && resumo.cotaCentavos == nil && resumo.emendasIndicadasCentavos == nil)
+        let numeros = try #require(dto.numeros)
+        #expect(numeros.emendasPagasCentavos == 0)
+        #expect(numeros.patrimonioTse?.ano == 2026 && numeros.patrimonioTse?.centavos == nil)
+        #expect(numeros.presencaUltimas == nil && numeros.cotaCentavos == nil && numeros.votouComPartidoPct == nil && numeros.fontes == nil)
+    }
+
+    @Test("D-39: tipo errado continua sendo erro, não ausência")
+    func pessoaTipoErrado() {
+        #expect(throws: DecodingError.self) { try pessoa(#","resumo":{"presenca_pct":"92"}"#) }
     }
 
     @Test("Toda página de posts decodifica sem descartar itens", arguments: paginas)

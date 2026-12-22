@@ -34,34 +34,37 @@ public struct SeguindoDTO: Codable, Sendable, Hashable {
 }
 
 /// `GET /v1/pessoas/{id}`.
+///
+/// D-39: `resumo`, `numeros`, `mandato.numero` e cada campo dentro de `resumo` e `numeros` podem faltar
+/// (ausente = `null` = o servidor ainda não tem o dado; nunca é zero).
 public struct PessoaDTO: Codable, Sendable, Hashable {
     public struct MandatoDTO: Codable, Sendable, Hashable {
         public let inicio: Int
         public let fim: Int
-        public let numero: Int
+        public let numero: Int?
     }
 
     public struct ResumoDTO: Codable, Sendable, Hashable {
-        public let ano: Int
-        public let presencaPct: Int
-        public let projetosApresentados: Int
-        public let cotaCentavos: Int
-        public let emendasIndicadasCentavos: Int
+        public let ano: Int?
+        public let presencaPct: Int?
+        public let projetosApresentados: Int?
+        public let cotaCentavos: Int?
+        public let emendasIndicadasCentavos: Int?
     }
 
     public struct PatrimonioDTO: Codable, Sendable, Hashable {
-        public let ano: Int
-        public let centavos: Int
+        public let ano: Int?
+        public let centavos: Int?
     }
 
     public struct NumerosDTO: Codable, Sendable, Hashable {
-        public let presencaUltimas: [Bool]
-        public let cotaCentavos: Int
-        public let emendasPagasCentavos: Int
-        public let emendasIndicadasCentavos: Int
-        public let patrimonioTse: PatrimonioDTO
-        public let votouComPartidoPct: Int
-        public let fontes: [String]
+        public let presencaUltimas: [Bool]?
+        public let cotaCentavos: Int?
+        public let emendasPagasCentavos: Int?
+        public let emendasIndicadasCentavos: Int?
+        public let patrimonioTse: PatrimonioDTO?
+        public let votouComPartidoPct: Int?
+        public let fontes: [String]?
     }
 
     public let id: String
@@ -72,8 +75,8 @@ public struct PessoaDTO: Codable, Sendable, Hashable {
     public let iniciais: String
     public let emExercicio: Bool
     public let mandato: MandatoDTO
-    public let resumo: ResumoDTO
-    public let numeros: NumerosDTO
+    public let resumo: ResumoDTO?
+    public let numeros: NumerosDTO?
     public let atualizadoEm: Date
 }
 

@@ -392,6 +392,21 @@ struct PerfilViewModelTests {
         #expect(Cenario(modoDados: true).viewModel.state.segmento == .emNumeros)
     }
 
+    @Test("D-39: pessoa sem números carrega normal, o segmentado continua e nada é anunciado", arguments: [false, true])
+    func semNumeros(modoDados: Bool) async {
+        let pessoa = ExemplosDeDominio.pessoaSemNumeros()
+        let cenario = Cenario(rede: .success(pessoa), modoDados: modoDados)
+        let vm = cenario.viewModel
+        await vm.send(.apareceu)
+        #expect(vm.state.pessoa == pessoa)
+        #expect(vm.state.erro == nil)
+        #expect(vm.state.mostraEmNumeros)
+        #expect(vm.state.segmento == (modoDados ? .emNumeros : .resumo))
+        await vm.send(.tocouSegmento(modoDados ? .resumo : .emNumeros))
+        #expect(vm.state.segmento == (modoDados ? .resumo : .emNumeros))
+        #expect(cenario.announcer.mensagens.isEmpty)
+    }
+
     @Test("Troca de segmento é idempotente: tocar no selecionado não muda nem registra nada")
     func segmentoIdempotente() async {
         let cenario = Cenario()

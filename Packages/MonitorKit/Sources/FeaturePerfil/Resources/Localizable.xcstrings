@@ -1057,6 +1057,18 @@
         }
       }
     },
+    "perfil.numeros_indisponiveis" : {
+      "comment" : "Segmento do Perfil sem nenhum número (D-39)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não temos estes números."
+          }
+        }
+      }
+    },
     "perfil.numeros.cota.chave %@" : {
       "comment" : "Chave técnica visual (mono) da cota. Ex.: cota_2027 (ano como texto, sem separador de milhar)",
       "extractionState" : "manual",
@@ -1377,6 +1389,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "projeto apresentado"
+          }
+        }
+      }
+    },
+    "perfil.resumo.titulo.sem_ano" : {
+      "comment" : "Título do Resumo quando o ano não veio (D-39)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo do mandato"
           }
         }
       }

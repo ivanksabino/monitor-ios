@@ -84,6 +84,15 @@ public enum ExemplosDeDominio {
         )
     }
 
+    /// Como a API real responde hoje: sem `resumo`, `numeros` e `mandato.numero` (D-39).
+    public static func pessoaSemNumeros(resumo: ResumoMandato? = nil, numeros: NumerosMandato? = nil) -> Pessoa {
+        Pessoa(
+            id: "cam-1001", nome: "Ana Ribeiro", cargo: .deputadaFederal, partido: "PEX", uf: "PB", iniciais: "AR",
+            emExercicio: true, mandato: Mandato(inicio: 2027, fim: 2031, numero: nil),
+            resumo: resumo, numeros: numeros, atualizadoEm: dataBase
+        )
+    }
+
     public static func post(_ numero: Int, pessoa: Pessoa.ID = "cam-1001", temExplicacao: Bool = false) -> Post {
         Post(
             id: Post.ID("post-\(numero)"), tipo: .apresentou, pessoaID: pessoa,

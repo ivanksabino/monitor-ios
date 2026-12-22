@@ -390,43 +390,70 @@ struct CapaListrada: View {
 }
 
 /// Segmento "Resumo": h2 + grade 2×2 de cards (1 coluna em tamanho de acessibilidade).
+/// Card sem dado some; sem nenhum card, só o aviso (D-39).
 struct PerfilResumo: View {
-    let resumo: ResumoMandato
+    let resumo: ResumoMandato?
 
     var body: some View {
-        // h2 só para o leitor de tela, como no protótipo (D-15).
-        AdaptiveGrid {
-            ForEach(PerfilTextos.stats(resumo), id: \.chave) { stat in
-                StatCard(value: stat.valor, caption: stat.legenda, accessibilityLabel: stat.label)
-                    .accessibilityIdentifier("perfil_stat_\(stat.chave)")
+        let stats = PerfilTextos.stats(resumo)
+        if let resumo, !stats.isEmpty {
+            // h2 só para o leitor de tela, como no protótipo (D-15).
+            AdaptiveGrid {
+                ForEach(stats, id: \.chave) { stat in
+                    StatCard(value: stat.valor, caption: stat.legenda, accessibilityLabel: stat.label)
+                        .accessibilityIdentifier("perfil_stat_\(stat.chave)")
+                }
             }
+            .visuallyHiddenHeading(PerfilTextos.tituloResumo(resumo))
+        } else {
+            NumerosIndisponiveis()
         }
-        .visuallyHiddenHeading(PerfilTextos.tituloResumo(resumo))
     }
 }
 
 /// Segmento "Em números": card escuro mono com a grade de presença e as linhas chave/valor.
+/// Item sem dado some; sem grade e sem linhas, só o aviso (as fontes sozinhas não contam, D-39).
 struct PerfilEmNumeros: View {
     let pessoa: Pessoa
 
     var body: some View {
-        // h2 só para o leitor de tela (D-15). O overline da presença é visual e fica dentro da imagem da
-        // grade: não é cabeçalho.
-        VStack(alignment: .leading, spacing: DSSpace.sm) {
-            DataCard {
-                PresenceGrid(pessoa.numeros.presencaUltimas, titulo: PerfilTextos.tituloPresenca(pessoa.numeros.presencaUltimas))
-                    .accessibilityIdentifier("perfil_presenca")
-                    .padding(.bottom, DSSpace.sm)
-                ForEach(PerfilTextos.linhas(pessoa), id: \.chave) { linha in
-                    DataRow(key: linha.chave, value: linha.valor, accessibilityLabel: linha.label)
+        let presencas = PerfilTextos.presencas(pessoa)
+        let linhas = PerfilTextos.linhas(pessoa)
+        let fontes = pessoa.numeros?.fontes ?? []
+        if presencas == nil, linhas.isEmpty {
+            NumerosIndisponiveis()
+        } else {
+            // h2 só para o leitor de tela (D-15). O overline da presença é visual e fica dentro da imagem da
+            // grade: não é cabeçalho.
+            VStack(alignment: .leading, spacing: DSSpace.sm) {
+                DataCard {
+                    if let presencas {
+                        PresenceGrid(presencas, titulo: PerfilTextos.tituloPresenca(presencas))
+                            .accessibilityIdentifier("perfil_presenca")
+                            .padding(.bottom, DSSpace.sm)
+                    }
+                    ForEach(linhas, id: \.chave) { linha in
+                        DataRow(key: linha.chave, value: linha.valor, accessibilityLabel: linha.label)
+                    }
+                    if !fontes.isEmpty {
+                        DataCardFooter(PerfilTextos.fontes(fontes), accessibilityLabel: PerfilTextos.fontesFaladas(fontes))
+                            .padding(.top, DSSpace.sm)
+                    }
                 }
-                DataCardFooter(
-                    PerfilTextos.fontes(pessoa.numeros.fontes),
-                    accessibilityLabel: PerfilTextos.fontesFaladas(pessoa.numeros.fontes)
-                )
-                    .padding(.top, DSSpace.sm)
             }
+            .visuallyHiddenHeading(PerfilTextos.tituloNumeros)
         }
-        .visuallyHiddenHeading(PerfilTextos.tituloNumeros)
+    }
+}
+
+/// "Ainda não temos estes números.": o segmento inteiro sem dado (D-39). Uma parada, sem título e sem anúncio.
+struct NumerosIndisponiveis: View {
+    var body: some View {
+        Text(verbatim: PerfilTextos.numerosIndisponiveis)
+            .dsFont(.body)
+            .foregroundStyle(Color.ds(DSColor.textBody))
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("perfil_numeros_indisponiveis")
     }
 }
