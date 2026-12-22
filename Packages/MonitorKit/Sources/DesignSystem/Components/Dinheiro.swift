@@ -133,6 +133,8 @@ public struct ValueRow: View {
             }
         }
         .padding(.vertical, showsDivider ? DSSpace.md : 0)
+        // Antes do filete: ele vai até a borda do card mesmo com texto curto empilhado (fonte grande).
+        .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .bottom) {
             if showsDivider {
                 Rectangle()
@@ -141,7 +143,6 @@ public struct ValueRow: View {
                     .accessibilityHidden(true)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: accessibilityLabel))
     }
