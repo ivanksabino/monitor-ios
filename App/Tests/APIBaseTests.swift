@@ -10,8 +10,9 @@ import Testing
 @MainActor
 @Suite("Chave de Debug api_base")
 struct APIBaseTests {
-    @Test("Aceita https em qualquer host e http só nos hosts locais", arguments: [
+    @Test("URL http(s) vira a base, sem fixtures (quem barra HTTP em outro host é o ATS)", arguments: [
         "http://127.0.0.1:8080", "http://localhost:8080", "http://10.0.2.2:8080", "https://api.exemplo.invalid",
+        "http://192.168.0.10:8080",
     ])
     func aceita(url: String) throws {
         #expect(AppContainer.apiBase(launchArguments: ["App", "-api_base", url])?.baseURL.absoluteString == url)
@@ -20,8 +21,8 @@ struct APIBaseTests {
         #expect(container.fixtures == nil)
     }
 
-    @Test("http em outro host, outro esquema ou valor sem host é ignorado: seguem as fixtures", arguments: [
-        "http://192.168.0.10:8080", "http://api.exemplo.invalid", "http://127.0.0.1.exemplo.invalid", "ftp://localhost", "127.0.0.1:8080", "",
+    @Test("URL inválida (outro esquema, sem host, vazia) é ignorada: seguem as fixtures", arguments: [
+        "ftp://localhost", "127.0.0.1:8080", "isto não é url", "http://", " ",
     ])
     func recusa(url: String) throws {
         let container = AppContainer(launchArguments: ["App", "-api_base", url], database: try .inMemory())
@@ -36,6 +37,21 @@ struct APIBaseTests {
         #expect(container.fixtures != nil)
     }
 
+    @Test("HTTP em outro host: o ATS bloqueia e chega erro, sem voltar às fixtures", arguments: [
+        "http://192.168.0.10:8080", "http://api.exemplo.invalid",
+    ])
+    func httpEmOutroHost(url: String) async throws {
+        let container = AppContainer(launchArguments: ["App", "-api_base", url], database: try .inMemory())
+        do {
+            _ = try await container.httpClient.send(.pessoa("cam-1001"))
+            Issue.record("deveria falhar")
+        } catch {
+            // `.transporte` com a mensagem do ATS; sem o bloqueio viria `.semRede` ou `.timeout`.
+            guard case .transporte(let motivo) = error else { Issue.record("veio \(error)"); return }
+            #expect(motivo.contains("App Transport Security"), "\(motivo)")
+        }
+    }
+
     @Test("Ponta a ponta com um servidor HTTP local: o ATS do Debug deixa passar e a pessoa sem números carrega")
     func servidorLocal() async throws {
         let servidor = try ServidorLocal(corpo: """
@@ -44,7 +60,7 @@ struct APIBaseTests {
         """)
         defer { servidor.parar() }
         let container = AppContainer(
-            launchArguments: ["App", "-api_base", "http://127.0.0.1:\(servidor.porta)"], database: try .inMemory()
+            launchArguments: ["App", "-api_base", "http://127.0.0.1:\(servidor.porta)/"], database: try .inMemory()
         )
         let pessoa = try await container.pessoaRepository.revalidarPessoa("real-1", politica: .padrao)
         #expect(pessoa.nome == "Pessoa do servidor")

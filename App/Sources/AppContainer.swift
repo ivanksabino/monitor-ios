@@ -212,18 +212,16 @@ final class AppContainer {
     }
 
     #if DEBUG
-    /// Hosts que aceitam HTTP sem TLS com `-api_base` (os mesmos do `scripts/ats-debug.sh`).
-    static let hostsLocais: Set<String> = ["localhost", "127.0.0.1", "10.0.2.2"]
-
     /// Chave de Debug `-api_base <url>` (D-40): backend de verdade no lugar das fixtures.
-    /// `https` vale para qualquer host; `http`, só para `hostsLocais`. Valor inválido é ignorado (com log)
-    /// e o app segue como se a chave não existisse.
+    /// HTTP sem TLS só passa em `localhost`, `127.0.0.1` e `10.0.2.2` (`scripts/ats-debug.sh`): em outro host o ATS
+    /// bloqueia a chamada e a tela mostra erro, sem voltar às fixtures. Texto que não é URL http(s) é ignorado, com log.
     static func apiBase(launchArguments: [String]) -> APIEnvironment? {
-        guard let valor = LaunchArguments(launchArguments).value("-api_base") else { return nil }
-        guard let url = URL(string: valor), let host = url.host()?.lowercased(), !host.isEmpty,
-              url.scheme == "https" || (url.scheme == "http" && hostsLocais.contains(host))
+        guard let valor = LaunchArguments(launchArguments).value("-api_base")?.trimmingCharacters(in: .whitespaces),
+              !valor.isEmpty else { return nil }
+        guard let url = URL(string: valor), let host = url.host(), !host.isEmpty,
+              ["http", "https"].contains(url.scheme?.lowercased())
         else {
-            logger.error("api_base ignorado (use https, ou http só em localhost, 127.0.0.1 e 10.0.2.2): \(valor, privacy: .public)")
+            logger.error("api_base ignorada, URL inválida: \(valor, privacy: .public)")
             return nil
         }
         return APIEnvironment(baseURL: url)
