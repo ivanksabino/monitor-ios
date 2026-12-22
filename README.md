@@ -65,6 +65,7 @@ Packages/MonitorKit/         → todo o resto, um target por módulo da arquitet
   Sources/<Módulo>/  Tests/<Módulo>Tests/
 scripts/
   copiar-fixtures.sh         → fase de build: contracts/fixtures → Fixtures/ no bundle (só Debug)
+  ats-debug.sh               → fase de build: HTTP para o backend local no Info.plist (só Debug)
   verificar-dependencias.py  → fase de build: falha se um import ou o Package.swift violar as regras
   gerar-certificados-teste.sh→ regenera os certificados de teste do pinning/mTLS (cliente via CA intermediária)
   sincronizar-package-resolved.sh → postGenCommand: copia o Package.resolved do pacote para o .xcodeproj
@@ -141,16 +142,25 @@ Argumentos de launch (Debug):
 | `-fixtures_latencia_ms 0` | latência fixa (padrão: sorteio entre 400 e 900 ms) |
 | `-fixtures_falha YES` | toda chamada responde 503 (modo falha) |
 | `-fixtures NO` | desliga as fixtures |
+| `-api_base http://127.0.0.1:8080` | API real no lugar das fixtures (D-40). `https` em qualquer host; `http` só em `localhost`, `127.0.0.1` e `10.0.2.2`. Valor inválido é ignorado, com log |
 | `-ff_<flag> YES/NO` | sobrescreve uma feature flag (ex.: `-ff_alertas NO`, `-ff_mostraDinheiro NO`) |
 | `-fixtures_dinheiro vazio` | seção Dinheiro: `dinheiro_{id}_vazio.json` (se não existir, o normal) |
 | `-fixtures_dinheiro falha_1` | seção Dinheiro: a **primeira** chamada da rota no processo responde 503 (com `Retry-After` longo, para o retry automático não mascarar); as seguintes, o arquivo normal |
 
 Por chamada, `?fail=1` na URL também devolve 503. A configuração das fixtures é por sessão de rede
 (`FixtureURLProtocol.register(_:in:)` devolve um `FixtureSession`), então containers e testes não se contaminam.
-Os argumentos `-fixtures*` e `-ff_*` só valem em Debug.
+Os argumentos `-fixtures*`, `-api_base` e `-ff_*` só valem em Debug.
+
+Com `-api_base`, os outros `-fixtures*` não têm efeito. O banco do aparelho é o mesmo: para não misturar com o que
+as fixtures já salvaram (inclusive os seguidos iniciais), use uma instalação limpa ou "Apagar dados deste aparelho".
+A exceção de ATS desses três hosts é posta no Info.plist só do Debug pelo `scripts/ats-debug.sh`; o build de
+Release falha se o Info.plist tiver `NSAppTransportSecurity`.
 
 ## Dados (`Domain`, `APIClient`, `Database`, `Data`)
 
+- **Números que podem faltar (D-39)**: `Pessoa.resumo`, `Pessoa.numeros`, `Mandato.numero` e os campos de dentro são
+  opcionais do DTO à tela. `nil` some do Perfil (visual e a11y), zero aparece; segmento sem nenhum número mostra só
+  `perfil_numeros_indisponiveis`.
 - **Domain** (sem UI e sem framework de plataforma): entidades `Pessoa` (`Mandato`, `ResumoMandato`,
   `NumerosMandato`, `Patrimonio`), `PessoaResumo`, `Post` polimórfico (`Post.Tipo` com `.desconhecido(String)`,
   `Post.Bloco` placar / valor em destaque / fonte), `Pagina<Item>` (`PaginaPosts`), `Dinheiro` em centavos.

@@ -84,6 +84,13 @@ targets:
         script: "\"${SRCROOT}/scripts/copiar-fixtures.sh\""
         basedOnDependencyAnalysis: false
         showEnvVars: false
+      - name: Exceção de ATS do backend local (só Debug)
+        script: "\"${SRCROOT}/scripts/ats-debug.sh\""
+        # Entrada declarada: o script roda depois de o Xcode processar o Info.plist.
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
 
   MonitorCidadaoTests:
     type: bundle.unit-test

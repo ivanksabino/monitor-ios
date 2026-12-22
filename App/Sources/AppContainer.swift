@@ -73,6 +73,10 @@ final class AppContainer {
         database: AppDatabase? = nil,
         preferences: (any Preferences)? = nil
     ) {
+        #if DEBUG
+        let apiBase = Self.apiBase(launchArguments: launchArguments)
+        let environment = apiBase ?? environment
+        #endif
         self.environment = environment
         self.preferences = preferences ?? UserDefaultsPreferences()
         secrets = KeychainSecretStore()
@@ -81,7 +85,10 @@ final class AppContainer {
         // Sobrescrita de flag por argumento de launch (UI tests, Trail) só existe em Debug, como as fixtures.
         featureFlags = LocalFeatureFlags(overrides: LocalFeatureFlags.overrides(fromLaunchArguments: launchArguments))
         analytics = Analytics(sinks: [LogAnalyticsSink()])
-        let fixtureConfiguration = Self.fixtureConfiguration(environment: environment, launchArguments: launchArguments, bundle: bundle)
+        // Com `-api_base`, as rotas vão para o backend informado: sem fixtures.
+        let fixtureConfiguration = apiBase == nil
+            ? Self.fixtureConfiguration(environment: environment, launchArguments: launchArguments, bundle: bundle)
+            : nil
         var fixtures: FixtureSession?
         #else
         featureFlags = LocalFeatureFlags()
@@ -205,6 +212,23 @@ final class AppContainer {
     }
 
     #if DEBUG
+    /// Hosts que aceitam HTTP sem TLS com `-api_base` (os mesmos do `scripts/ats-debug.sh`).
+    static let hostsLocais: Set<String> = ["localhost", "127.0.0.1", "10.0.2.2"]
+
+    /// Chave de Debug `-api_base <url>` (D-40): backend de verdade no lugar das fixtures.
+    /// `https` vale para qualquer host; `http`, só para `hostsLocais`. Valor inválido é ignorado (com log)
+    /// e o app segue como se a chave não existisse.
+    static func apiBase(launchArguments: [String]) -> APIEnvironment? {
+        guard let valor = LaunchArguments(launchArguments).value("-api_base") else { return nil }
+        guard let url = URL(string: valor), let host = url.host()?.lowercased(), !host.isEmpty,
+              url.scheme == "https" || (url.scheme == "http" && hostsLocais.contains(host))
+        else {
+            logger.error("api_base ignorado (use https, ou http só em localhost, 127.0.0.1 e 10.0.2.2): \(valor, privacy: .public)")
+            return nil
+        }
+        return APIEnvironment(baseURL: url)
+    }
+
     /// Configuração das fixtures do contrato copiadas para o bundle pelo script de build (`nil` = rede real).
     /// Argumentos de launch (UI tests, Trail):
     /// - `-fixtures_falha YES`: toda chamada responde 503;
