@@ -232,7 +232,7 @@ final class AppContainer {
     /// - `-fixtures_falha YES`: toda chamada responde 503;
     /// - `-fixtures_latencia_ms <n>`: latência fixa em vez de 400–900 ms.
     /// - `-fixtures NO`: desliga as fixtures (vai à rede de verdade).
-    /// - `-fixtures_dinheiro vazio|falha_1`: variante da seção Dinheiro (D-31; `api.md` § Fixtures da seção Dinheiro).
+    /// - `-fixtures_dinheiro vazio|parcial|falha_1`: variante da seção Dinheiro (D-31; `api.md` § Fixtures da seção Dinheiro).
     static func fixtureConfiguration(environment: APIEnvironment, launchArguments: [String], bundle: Bundle) -> FixtureConfiguration? {
         let arguments = LaunchArguments(launchArguments)
         guard arguments.bool("-fixtures") ?? true else { return nil }

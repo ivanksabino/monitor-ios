@@ -8,50 +8,77 @@ import Foundation
 extension DinheiroDaPessoa {
     /// Mês fora do formato `AAAA-MM` é pulado (o gráfico não tem onde pôr). Os meses ficam em ordem
     /// cronológica mesmo que o servidor mande fora de ordem. `casa` desconhecida → Câmara.
+    /// Bloco ausente continua ausente (`nil`, D-41): nunca vira bloco vazio nem zero.
     public init(dto: DinheiroDTO) {
-        let meses = dto.cota.meses.compactMap { mes -> MesCota? in
-            guard let anoMes = AnoMes(texto: mes.mes) else { return nil }
-            return MesCota(mes: anoMes, valor: Dinheiro(centavos: mes.centavos), maiorItem: mes.maiorItem, nota: mes.nota)
-        }
-        .sorted { $0.mes < $1.mes }
         self.init(
             pessoaID: .init(dto.pessoaId),
             ano: dto.ano,
             casa: Casa(texto: dto.casa),
-            cota: Cota(
-                total: Dinheiro(centavos: dto.cota.totalCentavos),
-                mediaMensal: Dinheiro(centavos: dto.cota.mediaMensalCentavos),
-                meses: meses,
-                categorias: dto.cota.categorias.map {
-                    CategoriaGasto(id: $0.id, nome: $0.nome, valor: Dinheiro(centavos: $0.centavos))
-                },
-                fornecedores: dto.cota.fornecedores.map {
-                    Fornecedor(id: $0.id, nome: $0.nome, categoria: $0.categoria, notas: $0.notas, valor: Dinheiro(centavos: $0.centavos))
-                },
-                notasTotal: dto.cota.notasTotal,
-                notasURL: dto.cota.notasUrl.flatMap(URL.init(string:))
-            ),
-            emendas: Emendas(
-                indicadas: Dinheiro(centavos: dto.emendas.indicadasCentavos),
-                pagas: Dinheiro(centavos: dto.emendas.pagasCentavos),
-                pagoPct: dto.emendas.pagoPct,
-                porMunicipio: dto.emendas.porMunicipio.map {
-                    EmendaMunicipio(ibge: $0.ibge, municipio: $0.municipio, area: $0.area, pagas: Dinheiro(centavos: $0.pagasCentavos))
-                },
-                outros: dto.emendas.outros.map {
-                    OutrosMunicipios(municipios: $0.municipios, pagas: Dinheiro(centavos: $0.pagasCentavos))
-                }
-            ),
-            patrimonio: PatrimonioDeclarado(
-                declaracoes: dto.patrimonio.declaracoes
-                    .map { DeclaracaoBens(eleicao: $0.eleicao, valor: Dinheiro(centavos: $0.centavos)) }
-                    .sorted { $0.eleicao < $1.eleicao },
-                variacaoPct: dto.patrimonio.variacaoPct
-            ),
+            cota: dto.cota.map(Cota.init(dto:)),
+            emendas: dto.emendas.map(Emendas.init(dto:)),
+            patrimonio: dto.patrimonio.map(PatrimonioDeclarado.init(dto:)),
             fontes: dto.fontes.map {
                 FonteDado(cobre: $0.cobre, nome: $0.nome, frequencia: .init(texto: $0.frequencia), atualizadoEm: $0.atualizadoEm)
             },
             atualizadoEm: dto.atualizadoEm
+        )
+    }
+}
+
+extension Cota {
+    init(dto: DinheiroDTO.CotaDTO) {
+        self.init(
+            total: Dinheiro(centavos: dto.totalCentavos),
+            mediaMensal: Dinheiro(centavos: dto.mediaMensalCentavos),
+            meses: dto.meses.compactMap { mes -> MesCota? in
+                guard let anoMes = AnoMes(texto: mes.mes) else { return nil }
+                return MesCota(mes: anoMes, valor: Dinheiro(centavos: mes.centavos), maiorItem: mes.maiorItem, nota: mes.nota)
+            }
+            .sorted { $0.mes < $1.mes },
+            categorias: dto.categorias.map {
+                CategoriaGasto(id: $0.id, nome: $0.nome, valor: Dinheiro(centavos: $0.centavos))
+            },
+            fornecedores: dto.fornecedores.map(Fornecedor.init(dto:)),
+            notasTotal: dto.notasTotal,
+            notasURL: dto.notasUrl.flatMap(URL.init(string:))
+        )
+    }
+}
+
+extension Fornecedor {
+    /// CPF como a fonte publicou (D-42); em branco conta como ausente.
+    init(dto: DinheiroDTO.FornecedorDTO) {
+        let cpf = dto.cpf?.trimmingCharacters(in: .whitespaces)
+        self.init(
+            id: dto.id, nome: dto.nome, categoria: dto.categoria, notas: dto.notas,
+            valor: Dinheiro(centavos: dto.centavos), cpf: cpf?.isEmpty == false ? cpf : nil
+        )
+    }
+}
+
+extension Emendas {
+    init(dto: DinheiroDTO.EmendasDTO) {
+        self.init(
+            indicadas: Dinheiro(centavos: dto.indicadasCentavos),
+            pagas: Dinheiro(centavos: dto.pagasCentavos),
+            pagoPct: dto.pagoPct,
+            porMunicipio: dto.porMunicipio.map {
+                EmendaMunicipio(ibge: $0.ibge, municipio: $0.municipio, area: $0.area, pagas: Dinheiro(centavos: $0.pagasCentavos))
+            },
+            outros: dto.outros.map {
+                OutrosMunicipios(municipios: $0.municipios, pagas: Dinheiro(centavos: $0.pagasCentavos))
+            }
+        )
+    }
+}
+
+extension PatrimonioDeclarado {
+    init(dto: DinheiroDTO.PatrimonioDTO) {
+        self.init(
+            declaracoes: dto.declaracoes
+                .map { DeclaracaoBens(eleicao: $0.eleicao, valor: Dinheiro(centavos: $0.centavos)) }
+                .sorted { $0.eleicao < $1.eleicao },
+            variacaoPct: dto.variacaoPct
         )
     }
 }

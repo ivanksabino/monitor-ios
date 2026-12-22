@@ -18,12 +18,12 @@ struct DinheiroRepositoryTests {
         let dinheiro = DinheiroDaPessoa(dto: try dto("dinheiro_cam-1001.json"))
         #expect(dinheiro.pessoaID == "cam-1001")
         #expect(dinheiro.casa == .camara)
-        #expect(dinheiro.cota.total == Dinheiro(centavos: 11_234_018))
-        #expect(dinheiro.cota.meses.first?.mes == AnoMes(ano: 2027, mes: 1))
-        #expect(dinheiro.cota.meses.last?.mes == AnoMes(ano: 2027, mes: 10))
-        #expect(dinheiro.cota.notasURL == URL(string: "https://www.camara.leg.br"))
-        #expect(dinheiro.emendas.outros == OutrosMunicipios(municipios: 11, pagas: Dinheiro(centavos: 40_000_000)))
-        #expect(dinheiro.patrimonio.variacaoPct == 27)
+        #expect(dinheiro.cota?.total == Dinheiro(centavos: 11_234_018))
+        #expect(dinheiro.cota?.meses.first?.mes == AnoMes(ano: 2027, mes: 1))
+        #expect(dinheiro.cota?.meses.last?.mes == AnoMes(ano: 2027, mes: 10))
+        #expect(dinheiro.cota?.notasURL == URL(string: "https://www.camara.leg.br"))
+        #expect(dinheiro.emendas?.outros == OutrosMunicipios(municipios: 11, pagas: Dinheiro(centavos: 40_000_000)))
+        #expect(dinheiro.patrimonio?.variacaoPct == 27)
         #expect(dinheiro.fontes.map(\.frequencia) == [.diaria, .semanal, .porEleicao])
         #expect(dinheiro.atualizadoEm == iso("2027-11-19T06:00:00-03:00"))
         #expect(!dinheiro.vazio)
@@ -34,7 +34,7 @@ struct DinheiroRepositoryTests {
         #expect(DinheiroDaPessoa(dto: try dto("dinheiro_sen-2001.json")).casa == .senado)
         let vazio = DinheiroDaPessoa(dto: try dto("dinheiro_cam-1001_vazio.json"))
         #expect(vazio.vazio)
-        #expect(vazio.cota.vazia && vazio.emendas.vazia && vazio.patrimonio.vazio)
+        #expect(vazio.cota?.vazia == true && vazio.emendas?.vazia == true && vazio.patrimonio?.vazio == true)
     }
 
     @Test("Casa desconhecida usa os textos da Câmara; AnoMes só aceita AAAA-MM")
@@ -58,7 +58,7 @@ struct DinheiroRepositoryTests {
         #expect(await observacao.next() == .some(nil))
 
         let novo = try await repo.revalidarDinheiro("cam-1001", politica: .padrao)
-        #expect(novo.cota.total.centavos == 11_234_018)
+        #expect(novo.cota?.total.centavos == 11_234_018)
         #expect(await repo.dinheiroSalvo("cam-1001") == novo)
         #expect(await observacao.next() == .some(novo))
 
@@ -78,6 +78,50 @@ struct DinheiroRepositoryTests {
             _ = try await repo.revalidarDinheiro("sen-2001", politica: .ignorarCache)
         }
         #expect(await repo.dinheiroSalvo("sen-2001") == salvo)
+    }
+
+    @Test("Parcial (D-41, D-42): bloco ausente fica nil, CPF chega ao domínio, e o cache guarda a diferença")
+    func parcial() async throws {
+        let dto = try dto("dinheiro_cam-1001_parcial.json")
+        let dinheiro = DinheiroDaPessoa(dto: dto)
+        #expect(dinheiro.emendas == nil)
+        #expect(dinheiro.cota != nil && dinheiro.patrimonio != nil)
+        #expect(!dinheiro.vazio)
+        #expect(dinheiro.cota?.fornecedores.map(\.cpf) == [nil, "111.222.333-00", nil])
+
+        let ambiente = try AmbienteDeTeste()
+        try await ambiente.database.salvarDinheiro(DinheiroRecord(dto: dto))
+        let repo = DefaultDinheiroRepository(client: ambiente.client, database: ambiente.database)
+        #expect(await repo.dinheiroSalvo("cam-1001") == dinheiro)
+    }
+
+    @Test("CPF em branco conta como ausente")
+    func cpfEmBranco() throws {
+        let texto = String(decoding: try ContractFixtures.data(named: "dinheiro_cam-1001_parcial.json"), as: UTF8.self)
+            .replacingOccurrences(of: "111.222.333-00", with: " ")
+        let dto = try JSONDecoder.api.decode(DinheiroDTO.self, from: Data(texto.utf8))
+        #expect(DinheiroDaPessoa(dto: dto).cota?.fornecedores.map(\.cpf) == [nil, nil, nil])
+    }
+
+    @Test("Payload salvo pela versão anterior (3 blocos, sem cpf) continua legível")
+    func cacheAntigo() async throws {
+        // Texto fixo, no formato que a versão anterior gravava: não gerar com o DTO atual.
+        let json = #"""
+        {"ano":2027,"atualizado_em":"2027-11-19T09:00:00Z","casa":"camara",
+        "cota":{"categorias":[{"centavos":100,"id":"passagens","nome":"Passagens aéreas"}],
+        "fornecedores":[{"categoria":"Passagens","centavos":100,"id":"f1","nome":"Agência Voa Mais Ltda","notas":1}],
+        "media_mensal_centavos":100,"meses":[{"centavos":100,"mes":"2027-01"}],"notas_total":1,"total_centavos":100},
+        "emendas":{"indicadas_centavos":0,"pagas_centavos":0,"pago_pct":0,"por_municipio":[]},
+        "fontes":[],"patrimonio":{"declaracoes":[{"centavos":98000000,"eleicao":2022}]},"pessoa_id":"cam-1001"}
+        """#
+        let ambiente = try AmbienteDeTeste()
+        try await ambiente.database.salvarDinheiro(DinheiroRecord(pessoaId: "cam-1001", ano: 2027, json: json, atualizadoEm: .now))
+        let repo = DefaultDinheiroRepository(client: ambiente.client, database: ambiente.database)
+        let salvo = try #require(await repo.dinheiroSalvo("cam-1001"))
+        #expect(salvo.cota?.total.centavos == 100)
+        #expect(salvo.cota?.fornecedores.map(\.cpf) == [nil])
+        #expect(salvo.emendas?.vazia == true)
+        #expect(salvo.patrimonio?.declaracoes.count == 1)
     }
 
     @Test("Cache ilegível conta como não salvo")

@@ -120,6 +120,8 @@ enum DinheiroTextos {
         let id: String
         let titulo: String
         let detalhe: String?
+        /// "CPF 111.222.333-00", só no fornecedor pessoa física (D-42).
+        var documento: String?
         let valor: String
         let label: String
         /// Fração para a barra de proporção (só categorias).
@@ -148,12 +150,20 @@ enum DinheiroTextos {
     static func fornecedores(_ cota: Cota) -> [Linha] {
         cota.fornecedores.map { fornecedor in
             let notas = L10n.tr("dinheiro.notas \(fornecedor.notas)")
+            let categoria = fornecedor.categoria.lowercased(with: .ptBR)
+            let documento = fornecedor.cpf.map { L10n.tr("dinheiro.fornecedor.cpf \($0)") }
+            let label = if let documento {
+                L10n.tr("dinheiro.fornecedor.label.cpf \(fornecedor.nome) \(documento) \(categoria) \(notas) \(falado(fornecedor.valor))")
+            } else {
+                L10n.tr("dinheiro.fornecedor.label \(fornecedor.nome) \(categoria) \(notas) \(falado(fornecedor.valor))")
+            }
             return Linha(
                 id: fornecedor.id,
                 titulo: fornecedor.nome,
                 detalhe: L10n.tr("dinheiro.fornecedor.detalhe \(fornecedor.categoria) \(notas)"),
+                documento: documento,
                 valor: visual(fornecedor.valor),
-                label: L10n.tr("dinheiro.fornecedor.label \(fornecedor.nome) \(fornecedor.categoria.lowercased(with: .ptBR)) \(notas) \(falado(fornecedor.valor))"),
+                label: label,
                 fracao: nil
             )
         }

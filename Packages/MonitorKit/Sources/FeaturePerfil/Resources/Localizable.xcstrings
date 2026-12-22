@@ -631,6 +631,18 @@
         }
       }
     },
+    "dinheiro.fornecedor.cpf %@" : {
+      "comment" : "Fornecedor pessoa física, abaixo da descrição e no label (D-42). Ex.: CPF 111.222.333-00",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CPF %@"
+          }
+        }
+      }
+    },
     "dinheiro.fornecedor.detalhe %@ %@" : {
       "comment" : "Linha de baixo do fornecedor. Ex.: Passagens · 31 notas",
       "extractionState" : "manual",
@@ -651,6 +663,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@, %3$@, %4$@"
+          }
+        }
+      }
+    },
+    "dinheiro.fornecedor.label.cpf %@ %@ %@ %@ %@" : {
+      "comment" : "Linha do fornecedor pessoa física (D-42). Ex.: Joana Teles Prado, CPF 111.222.333-00, divulgação, 9 notas, 18,2 mil reais",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@, %4$@, %5$@"
           }
         }
       }

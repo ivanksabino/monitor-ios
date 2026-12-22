@@ -18,6 +18,9 @@ extension ExemplosDeDominio {
         _ id: Pessoa.ID = "cam-1001",
         casa: Casa = .camara,
         meses: [MesCota]? = nil,
+        fornecedores: [Fornecedor] = [
+            Fornecedor(id: "forn-cam-1001-01", nome: "Agência Voa Mais Ltda", categoria: "Passagens", notas: 31, valor: Dinheiro(centavos: 2_970_257)),
+        ],
         emendasIndicadas: Int = 840_000_000,
         declaracoes: [DeclaracaoBens] = [
             DeclaracaoBens(eleicao: 2022, valor: Dinheiro(centavos: 98_000_000)),
@@ -45,9 +48,7 @@ extension ExemplosDeDominio {
                     CategoriaGasto(id: "passagens", nome: "Passagens aéreas", valor: Dinheiro(centavos: 4_811_722)),
                     CategoriaGasto(id: "pedagio_futuro", nome: "Pedágio", valor: Dinheiro(centavos: 428_912)),
                 ],
-                fornecedores: semCota ? [] : [
-                    Fornecedor(id: "forn-cam-1001-01", nome: "Agência Voa Mais Ltda", categoria: "Passagens", notas: 31, valor: Dinheiro(centavos: 2_970_257)),
-                ],
+                fornecedores: semCota ? [] : fornecedores,
                 notasTotal: semCota ? 0 : 214,
                 notasURL: semCota ? nil : notasURL
             ),
@@ -73,6 +74,21 @@ extension ExemplosDeDominio {
     /// Seção sem nenhum dado (fixture `dinheiro_cam-1001_vazio`).
     public static func dinheiroVazio(_ id: Pessoa.ID = "cam-1001") -> DinheiroDaPessoa {
         dinheiro(id, meses: [], emendasIndicadas: 0, declaracoes: [])
+    }
+}
+
+extension DinheiroDaPessoa {
+    public enum Bloco: Sendable { case cota, emendas, patrimonio }
+
+    /// Cópia com blocos **ausentes** (D-41): o servidor ainda não tem o dado. As `fontes` ficam como estavam.
+    public func sem(_ blocos: Bloco...) -> DinheiroDaPessoa {
+        DinheiroDaPessoa(
+            pessoaID: pessoaID, ano: ano, casa: casa,
+            cota: blocos.contains(.cota) ? nil : cota,
+            emendas: blocos.contains(.emendas) ? nil : emendas,
+            patrimonio: blocos.contains(.patrimonio) ? nil : patrimonio,
+            fontes: fontes, atualizadoEm: atualizadoEm
+        )
     }
 }
 

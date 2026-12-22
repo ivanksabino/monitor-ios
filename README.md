@@ -145,6 +145,7 @@ Argumentos de launch (Debug):
 | `-api_base http://127.0.0.1:8080` | API real no lugar das fixtures (D-40). `https` em qualquer host; `http` só em `localhost`, `127.0.0.1` e `10.0.2.2` (em outro host o ATS bloqueia e a tela mostra erro). URL inválida é ignorada, com log |
 | `-ff_<flag> YES/NO` | sobrescreve uma feature flag (ex.: `-ff_alertas NO`, `-ff_mostraDinheiro NO`) |
 | `-fixtures_dinheiro vazio` | seção Dinheiro: `dinheiro_{id}_vazio.json` (se não existir, o normal) |
+| `-fixtures_dinheiro parcial` | seção Dinheiro: `dinheiro_{id}_parcial.json` (se não existir, o normal): sem `emendas` e com um fornecedor com CPF (D-41, D-42) |
 | `-fixtures_dinheiro falha_1` | seção Dinheiro: a **primeira** chamada da rota no processo responde 503 (com `Retry-After` longo, para o retry automático não mascarar); as seguintes, o arquivo normal |
 
 Por chamada, `?fail=1` na URL também devolve 503. A configuração das fixtures é por sessão de rede

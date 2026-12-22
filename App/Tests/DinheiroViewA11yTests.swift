@@ -44,14 +44,65 @@ struct DinheiroViewA11yTests {
         tamanho: DynamicTypeSize = .large
     ) throws -> UIWindow {
         let container = AppContainer(launchArguments: ["-fixtures_latencia_ms", "0"] + argumentos, database: try .inMemory())
-        let factory = AppFactory(container: container)
-        let router = Router()
+        return try montar(
+            AppFactory(container: container).makePerfil(pessoa, secao: .dinheiro, router: Router()), tamanho: tamanho
+        )
+    }
+
+    /// Só com os blocos pedidos: `presentes` vêm da fixture normal, `vazios` da fixture vazia, o resto fica ausente
+    /// (D-41). Combinações que não têm fixture própria.
+    private func montarBlocos(presentes: Set<Bloco> = [], vazios: Set<Bloco> = []) async throws -> UIWindow {
+        func ler(_ variante: String) async throws -> DinheiroDaPessoa {
+            try await AppContainer(
+                launchArguments: ["-fixtures_latencia_ms", "0", "-fixtures_dinheiro", variante], database: try .inMemory()
+            ).dinheiroRepository.revalidarDinheiro("cam-1001", politica: .padrao)
+        }
+        let cheio = try await ler("padrao"), vazio = try await ler("vazio")
+        func bloco<B>(_ bloco: Bloco, _ campo: KeyPath<DinheiroDaPessoa, B?>) -> B? {
+            presentes.contains(bloco) ? cheio[keyPath: campo] : vazios.contains(bloco) ? vazio[keyPath: campo] : nil
+        }
+        let dinheiro = DinheiroDaPessoa(
+            pessoaID: cheio.pessoaID, ano: cheio.ano, casa: cheio.casa,
+            cota: bloco(.cota, \.cota), emendas: bloco(.emendas, \.emendas), patrimonio: bloco(.patrimonio, \.patrimonio),
+            fontes: cheio.fontes, atualizadoEm: cheio.atualizadoEm
+        )
+        let container = AppContainer(launchArguments: ["-fixtures_latencia_ms", "0"], database: try .inMemory())
+        return try montar(PerfilView(viewModel: PerfilViewModel(
+            pessoaID: "cam-1001",
+            obterPerfil: container.obterPerfil,
+            seguir: container.seguirPessoa,
+            seguindoRepository: container.seguindoRepository,
+            posts: container.makePaginatorPosts("cam-1001"),
+            router: Router(),
+            analytics: container.analytics,
+            featureFlags: container.featureFlags,
+            announcer: container.announcer,
+            secaoInicial: .dinheiro,
+            makeDinheiro: { id in
+                DinheiroViewModel(
+                    pessoaID: id, repository: DinheiroFixo(dinheiro: dinheiro),
+                    analytics: container.analytics, announcer: container.announcer
+                )
+            }
+        )), tamanho: .large)
+    }
+
+    private enum Bloco { case cota, emendas, patrimonio }
+
+    private struct DinheiroFixo: DinheiroRepository {
+        let dinheiro: DinheiroDaPessoa
+        func dinheiroSalvo(_ id: Pessoa.ID) async -> DinheiroDaPessoa? { nil }
+        func revalidarDinheiro(_ id: Pessoa.ID, politica: PoliticaRede) async throws -> DinheiroDaPessoa { dinheiro }
+        func observarDinheiro(_ id: Pessoa.ID) -> AsyncStream<DinheiroDaPessoa?> { AsyncStream { $0.finish() } }
+    }
+
+    private func montar(_ perfil: PerfilView, tamanho: DynamicTypeSize) throws -> UIWindow {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         // Janela alta: a seção inteira cabe sem rolar (a lista do Perfil é preguiçosa).
         window.frame = CGRect(x: 0, y: 0, width: 393, height: tamanho.isAccessibilitySize ? 12_000 : 4_000)
         window.rootViewController = UIHostingController(rootView: NavigationStack {
-            factory.makePerfil(pessoa, secao: .dinheiro, router: router)
+            perfil
         }
         .environment(\.dynamicTypeSize, tamanho))
         window.makeKeyAndVisible()
@@ -317,6 +368,53 @@ struct DinheiroViewA11yTests {
         for id in ["dinheiro_cota_titulo", "dinheiro_emendas_titulo", "dinheiro_patrimonio_titulo", "dinheiro_como_ler"] {
             #expect(no(id, em: nos) == nil, "não devia ter \(id)")
         }
+    }
+
+    @Test("Parcial (fixtures_dinheiro=parcial, D-41 e D-42): Emendas some inteira; CPF na parada do fornecedor",
+          arguments: [DynamicTypeSize.large, .accessibility3])
+    func parcial(tamanho: DynamicTypeSize) async throws {
+        let window = try montar(argumentos: ["-fixtures_dinheiro", "parcial"], tamanho: tamanho)
+        defer { window.isHidden = true }
+        let nos = try await esperarArvore(window, tem("dinheiro_fontes"))
+
+        #expect(!nos.contains { $0.id.hasPrefix("dinheiro_emenda") })
+        for id in ["dinheiro_cota_titulo", "dinheiro_categorias_titulo", "dinheiro_fornecedores_titulo",
+                   "dinheiro_patrimonio_titulo", "dinheiro_como_ler"] {
+            #expect(no(id, em: nos) != nil, "faltou \(id)")
+        }
+        #expect(no("dinheiro_fornecedor_forn-cam-1001-02", em: nos)?.label
+            == "Joana Teles Prado, CPF 111.222.333-00, divulgação, 9 notas, 18,2 mil reais")
+        #expect(nos.filter { $0.label.contains("CPF") }.count == 1)
+        #expect(no("dinheiro_fornecedor_forn-cam-1001-01", em: nos)?.label == "Agência Voa Mais Ltda, passagens, 31 notas, 29,7 mil reais")
+        #expect(no("dinheiro_fontes", em: nos)?.label
+            == "Fontes: Câmara dos Deputados (cota, atualizada em 19 de novembro de 2027) e TSE (patrimônio, a cada eleição)")
+    }
+
+    @Test("Só patrimônio: somem Cota, Para onde foi, Quem mais recebeu, Emendas e Como ler")
+    func soPatrimonio() async throws {
+        let window = try await montarBlocos(presentes: [.patrimonio])
+        defer { window.isHidden = true }
+        let nos = try await esperarArvore(window, tem("dinheiro_fontes"))
+        #expect(nos.filter { $0.id.hasPrefix("dinheiro_") && $0.cabecalho }.map(\.label) == ["Dinheiro", "Patrimônio declarado"])
+        #expect(!nos.contains { $0.id.hasPrefix("dinheiro_cota") || $0.id.hasPrefix("dinheiro_emenda") || $0.id == "dinheiro_como_ler" })
+    }
+
+    @Test("Cota presente e vazia: mantém o texto de vazio e o Como ler")
+    func cotaVaziaMantemComoLer() async throws {
+        let window = try await montarBlocos(presentes: [.patrimonio], vazios: [.cota])
+        defer { window.isHidden = true }
+        let nos = try await esperarArvore(window, tem("dinheiro_fontes"))
+        #expect(no("dinheiro_cota_vazio", em: nos)?.label == "Nenhum gasto da cota registrado em 2027 até agora.")
+        #expect(no("dinheiro_como_ler", em: nos) != nil)
+        #expect(!nos.contains { $0.id.hasPrefix("dinheiro_emenda") })
+    }
+
+    @Test("Os três ausentes: estado Vazio, sem linha de fontes")
+    func tudoAusente() async throws {
+        let window = try await montarBlocos()
+        defer { window.isHidden = true }
+        let nos = try await esperarArvore(window, tem("dinheiro_vazio"))
+        #expect(nos.map(\.id).filter { $0.hasPrefix("dinheiro_") } == ["dinheiro_titulo", "dinheiro_vazio"])
     }
 
     @Test("Erro na primeira carga (fixtures_dinheiro=falha_1) e Tentar de novo traz os dados (cam-1002)")

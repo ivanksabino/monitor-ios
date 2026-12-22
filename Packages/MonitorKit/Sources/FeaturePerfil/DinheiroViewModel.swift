@@ -17,7 +17,7 @@ public final class DinheiroViewModel {
         /// Primeira carga sem nada salvo: esqueleto "Carregando dinheiro".
         case carregando
         case conteudo
-        /// Cota sem meses, nada indicado em emendas e nenhuma declaração.
+        /// Nenhum bloco com dado: cota, emendas e patrimônio ausentes (D-41) ou vazios.
         case vazio
         /// Falha sem nada salvo: mensagem + "Tentar de novo".
         case erro(AppError)
@@ -105,7 +105,7 @@ public final class DinheiroViewModel {
             await carregar(politica: .ignorarCache)
 
         case .tocouVerNotas:
-            guard let url = state.dinheiro?.cota.notasURL else { return }
+            guard let url = state.dinheiro?.cota?.notasURL else { return }
             analytics.track(.abriuLinkExterno(pessoaID: pessoaID.rawValue, destino: Self.destinoNotasCota))
             efeitos.append(.abrirNoNavegador(url))
         }
@@ -152,7 +152,7 @@ public final class DinheiroViewModel {
         state.mostraAvisoCache = doCache && state.erroRevalidacao != nil
         state.status = dinheiro.vazio ? .vazio : .conteudo
         // Mantém o mês escolhido se ele ainda existe; senão, o último.
-        let meses = dinheiro.cota.meses.map(\.mes)
+        let meses = dinheiro.cota?.meses.map(\.mes) ?? []
         if let atual = state.mesSelecionado, meses.contains(atual) { return }
         state.mesSelecionado = meses.last
     }
@@ -162,7 +162,7 @@ public final class DinheiroViewModel {
     /// Troca idempotente (contrato de abas): tocar no mês já selecionado não faz nada. O foco fica na barra,
     /// que já fala mês + valor + selecionado; o anúncio leva só o resto do detalhe.
     private func selecionar(_ mes: AnoMes) {
-        guard let escolhido = state.dinheiro?.cota.mes(mes) else { return }
+        guard let escolhido = state.dinheiro?.cota?.mes(mes) else { return }
         if let atual = state.mesSelecionado, TabSelection.change(from: atual, to: mes) == nil { return }
         let novo = mes
         state.mesSelecionado = novo

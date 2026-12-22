@@ -26,6 +26,9 @@ public struct APIFixtureResolver: FixtureResolver {
         case padrao
         /// `dinheiro_{id}_vazio.json` (se não existir, cai no `dinheiro_{id}.json`).
         case vazio
+        /// `dinheiro_{id}_parcial.json`: bloco ausente e fornecedor com CPF (D-41, D-42; se não existir, cai no
+        /// `dinheiro_{id}.json`).
+        case parcial
         /// A **primeira** chamada da rota no processo responde `503`; as seguintes, o arquivo normal.
         case falha1 = "falha_1"
 
@@ -86,6 +89,8 @@ public struct APIFixtureResolver: FixtureResolver {
             return json("dinheiro_\(id).json", store)
         case .vazio:
             return json("dinheiro_\(id)_vazio.json", store) ?? json("dinheiro_\(id).json", store)
+        case .parcial:
+            return json("dinheiro_\(id)_parcial.json", store) ?? json("dinheiro_\(id).json", store)
         case .falha1:
             guard falhasPendentes.consumir() else { return json("dinheiro_\(id).json", store) }
             // `Retry-After` acima do teto do RetryInterceptor: a falha chega à tela numa chamada só

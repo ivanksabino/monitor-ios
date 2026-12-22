@@ -160,12 +160,85 @@ struct DinheiroViewModelTests {
         let cenario = CenarioDinheiro(rede: .success(ExemplosDeDominio.dinheiro(meses: [])))
         await cenario.viewModel.send(.apareceu)
         #expect(cenario.viewModel.state.status == .conteudo)
-        #expect(cenario.viewModel.state.dinheiro?.cota.vazia == true)
+        #expect(cenario.viewModel.state.dinheiro?.cota?.vazia == true)
         #expect(cenario.viewModel.state.mesSelecionado == nil)
         // Tocar num mês que não existe não faz nada.
         await cenario.viewModel.send(.tocouMes(Self.marco))
         #expect(cenario.viewModel.state.mesSelecionado == nil)
         #expect(cenario.analytics.events.isEmpty)
+    }
+
+    // MARK: - Bloco ausente (D-41)
+
+    @Test("Ausentes e vazios sem nenhum dado = estado Vazio", arguments: [
+        ExemplosDeDominio.dinheiro().sem(.cota, .emendas, .patrimonio),
+        ExemplosDeDominio.dinheiroVazio().sem(.cota),
+        ExemplosDeDominio.dinheiroVazio().sem(.emendas),
+        ExemplosDeDominio.dinheiroVazio().sem(.patrimonio),
+        ExemplosDeDominio.dinheiroVazio().sem(.emendas, .patrimonio),
+    ])
+    func ausentesEVazios(dinheiro: DinheiroDaPessoa) async {
+        let cenario = CenarioDinheiro(rede: .success(dinheiro))
+        await cenario.viewModel.send(.apareceu)
+        #expect(cenario.viewModel.state.status == .vazio)
+        #expect(cenario.viewModel.state.mesSelecionado == nil)
+    }
+
+    @Test("Um bloco com dado basta para o estado Conteúdo", arguments: [
+        ExemplosDeDominio.dinheiro().sem(.emendas, .patrimonio),
+        ExemplosDeDominio.dinheiro().sem(.cota, .patrimonio),
+        ExemplosDeDominio.dinheiro().sem(.cota, .emendas),
+        ExemplosDeDominio.dinheiro(meses: [], declaracoes: []).sem(.patrimonio),
+    ])
+    func umBlocoBasta(dinheiro: DinheiroDaPessoa) async {
+        let cenario = CenarioDinheiro(rede: .success(dinheiro))
+        await cenario.viewModel.send(.apareceu)
+        #expect(cenario.viewModel.state.status == .conteudo)
+    }
+
+    @Test("Fontes: só as que cobrem bloco presente; bloco vazio conta como presente")
+    func fontesDosBlocos() {
+        #expect(ExemplosDeDominio.dinheiro().sem(.emendas).fontesDosBlocos.map(\.cobre) == ["cota", "patrimonio"])
+        #expect(ExemplosDeDominio.dinheiroVazio().fontesDosBlocos.map(\.cobre) == ["cota", "emendas", "patrimonio"])
+        #expect(ExemplosDeDominio.dinheiro().sem(.cota, .emendas, .patrimonio).fontesDosBlocos.isEmpty)
+    }
+
+    @Test("Sem cota: tocar mês e Ver notas não fazem nada; a cota que some no refresh limpa o mês")
+    func semCota() async {
+        let cenario = CenarioDinheiro()
+        let vm = cenario.viewModel
+        await vm.send(.apareceu)
+        #expect(vm.state.mesSelecionado == Self.outubro)
+        await cenario.repo.responder([.success(ExemplosDeDominio.dinheiro().sem(.cota))])
+        await vm.send(.puxouParaAtualizar)
+        #expect(vm.state.status == .conteudo)
+        #expect(vm.state.mesSelecionado == nil)
+
+        await vm.send(.tocouMes(Self.marco))
+        await vm.send(.tocouVerNotas)
+        #expect(vm.state.mesSelecionado == nil)
+        #expect(vm.efeitos.isEmpty)
+        #expect(cenario.analytics.events.isEmpty)
+    }
+
+    @Test("CPF do fornecedor nunca vai para o analytics (D-42)")
+    func analyticsSemCPF() async {
+        let cpf = "111.222.333-00"
+        let comCPF = ExemplosDeDominio.dinheiro(fornecedores: [
+            Fornecedor(id: "f1", nome: "Joana Teles Prado", categoria: "Divulgação", notas: 9, valor: Dinheiro(centavos: 100), cpf: cpf),
+        ])
+        let cenario = CenarioDinheiro(rede: .success(comCPF))
+        let vm = cenario.viewModel
+        await vm.send(.apareceu)
+        await vm.send(.tocouMes(Self.marco))
+        await vm.send(.tocouVerNotas)
+        await cenario.repo.responder([.failure(.semConexao)])
+        await vm.send(.puxouParaAtualizar)
+
+        #expect(cenario.analytics.events.map(\.name) == ["selecionou_mes_cota", "abriu_link_externo", "erro_de_rede"])
+        for evento in cenario.analytics.events {
+            #expect(!String(describing: evento).contains(cpf))
+        }
     }
 
     // MARK: - Mês

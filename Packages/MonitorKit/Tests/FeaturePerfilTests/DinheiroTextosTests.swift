@@ -19,23 +19,23 @@ struct DinheiroTextosTests {
     ].map { ExemplosDeDominio.mesCota($0.0, centavos: $0.1, maiorItem: $0.2) }
 
     @Test("Total, média e o elemento falado do total")
-    func total() {
-        let cota = ExemplosDeDominio.dinheiro(meses: Self.mesesCam1001).cota
+    func total() throws {
+        let cota = try #require(ExemplosDeDominio.dinheiro(meses: Self.mesesCam1001).cota)
         #expect(DinheiroTextos.total(cota) == "R$ 112,3 mil")
         #expect(DinheiroTextos.media(cota) == "média de R$ 11,2 mil por mês, de janeiro a outubro")
         #expect(DinheiroTextos.totalFalado(cota) == "112,3 mil reais; média de 11,2 mil reais por mês, de janeiro a outubro")
     }
 
     @Test("Com um mês só: \"em janeiro\", sem média")
-    func umMes() {
-        let cota = ExemplosDeDominio.dinheiro(meses: [ExemplosDeDominio.mesCota(1, centavos: 610_554)]).cota
+    func umMes() throws {
+        let cota = try #require(ExemplosDeDominio.dinheiro(meses: [ExemplosDeDominio.mesCota(1, centavos: 610_554)]).cota)
         #expect(DinheiroTextos.media(cota) == "em janeiro")
         #expect(!DinheiroTextos.totalFalado(cota).contains("média"))
     }
 
     @Test("Resumo do gráfico, barras e painel do mês")
     func grafico() throws {
-        let cota = ExemplosDeDominio.dinheiro(meses: Self.mesesCam1001).cota
+        let cota = try #require(ExemplosDeDominio.dinheiro(meses: Self.mesesCam1001).cota)
         #expect(DinheiroTextos.resumoGrafico(cota, ano: 2027)
             == "Gasto da cota por mês em 2027, de janeiro a outubro. Maior em março, 14,2 mil reais; menor em janeiro, 6,1 mil reais.")
         let barras = DinheiroTextos.barras(cota)
@@ -55,16 +55,31 @@ struct DinheiroTextosTests {
     }
 
     @Test("Categorias e fornecedores: uma frase por linha (plural D-19)")
-    func linhas() {
-        let categorias = DinheiroTextos.categorias(ana.cota)
+    func linhas() throws {
+        let cota = try #require(ana.cota)
+        let categorias = DinheiroTextos.categorias(cota)
         #expect(categorias[0].label == "Passagens aéreas, 48,1 mil reais, 43% da cota")
         #expect(categorias[0].valor == "R$ 48,1 mil")
         // id desconhecido mostra o nome igual.
         #expect(categorias[1].titulo == "Pedágio")
-        let fornecedor = DinheiroTextos.fornecedores(ana.cota)[0]
+        let fornecedor = DinheiroTextos.fornecedores(cota)[0]
         #expect(fornecedor.detalhe == "Passagens · 31 notas")
         #expect(fornecedor.label == "Agência Voa Mais Ltda, passagens, 31 notas, 29,7 mil reais")
         #expect(L10n.tr("dinheiro.notas \(1)") == "1 nota")
+    }
+
+    @Test("CPF do fornecedor (D-42): linha própria e label nome, CPF, categoria, notas, valor; sem CPF nada muda")
+    func fornecedorComCPF() throws {
+        let cota = try #require(ExemplosDeDominio.dinheiro(fornecedores: [
+            Fornecedor(id: "f1", nome: "Joana Teles Prado", categoria: "Divulgação", notas: 9, valor: Dinheiro(centavos: 1_819_738), cpf: "111.222.333-00"),
+            Fornecedor(id: "f2", nome: "Posto Rota Sul Ltda", categoria: "Combustível", notas: 1, valor: Dinheiro(centavos: 1_178_242)),
+        ]).cota)
+        let linhas = DinheiroTextos.fornecedores(cota)
+        #expect(linhas[0].detalhe == "Divulgação · 9 notas")
+        #expect(linhas[0].documento == "CPF 111.222.333-00")
+        #expect(linhas[0].label == "Joana Teles Prado, CPF 111.222.333-00, divulgação, 9 notas, 18,2 mil reais")
+        #expect(linhas[1].documento == nil)
+        #expect(linhas[1].label == "Posto Rota Sul Ltda, combustível, 1 nota, 11,8 mil reais")
     }
 
     @Test("Ver notas muda com a casa e com o plural")
@@ -75,8 +90,8 @@ struct DinheiroTextosTests {
     }
 
     @Test("Emendas: destaques D-22, progresso, legenda por faixa e municípios pagos (D-28)")
-    func emendas() {
-        let emendas = ana.emendas
+    func emendas() throws {
+        let emendas = try #require(ana.emendas)
         #expect(DinheiroTextos.valorVisual(emendas.indicadas) == "R$ 8,4 mi")
         #expect(DinheiroTextos.indicadasFalado(emendas) == "8,4 milhões de reais, indicados em emendas")
         #expect(DinheiroTextos.pagasFalado(emendas) == "3,1 milhões de reais, já pagos")
@@ -98,18 +113,19 @@ struct DinheiroTextosTests {
     }
 
     @Test("Patrimônio: valor primeiro (D-22), variação e gênero do cargo")
-    func patrimonio() {
-        let blocos = DinheiroTextos.blocos(ana.patrimonio)
+    func patrimonio() throws {
+        let declarado = try #require(ana.patrimonio)
+        let blocos = DinheiroTextos.blocos(declarado)
         #expect(blocos.map(\.legenda) == ["Eleição 2022", "Eleição 2026"])
         #expect(blocos[0].valor == "R$ 980 mil")
         #expect(blocos[1].label == "1,24 milhão de reais, declarado ao TSE na eleição de 2026")
 
-        #expect(DinheiroTextos.notaPatrimonio(ana.patrimonio, cargo: .deputadaFederal)
+        #expect(DinheiroTextos.notaPatrimonio(declarado, cargo: .deputadaFederal)
             == "Alta de 27%. Quem declara é a própria candidata; o TSE publica, mas não confere os valores.")
-        let baixa = PatrimonioDeclarado(declaracoes: ana.patrimonio.declaracoes, variacaoPct: -4)
+        let baixa = PatrimonioDeclarado(declaracoes: declarado.declaracoes, variacaoPct: -4)
         #expect(DinheiroTextos.notaPatrimonio(baixa, cargo: .deputadoFederal)
             == "Baixa de 4%. Quem declara é o próprio candidato; o TSE publica, mas não confere os valores.")
-        let igual = PatrimonioDeclarado(declaracoes: ana.patrimonio.declaracoes, variacaoPct: 0)
+        let igual = PatrimonioDeclarado(declaracoes: declarado.declaracoes, variacaoPct: 0)
         #expect(DinheiroTextos.notaPatrimonio(igual, cargo: .senador).hasPrefix("Sem variação. Quem declara é o próprio candidato"))
         let uma = PatrimonioDeclarado(declaracoes: [DeclaracaoBens(eleicao: 2026, valor: Dinheiro(centavos: 98_000_000))], variacaoPct: nil)
         #expect(DinheiroTextos.notaPatrimonio(uma, cargo: .senadora)

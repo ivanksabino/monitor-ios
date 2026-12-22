@@ -90,13 +90,16 @@ public struct Fornecedor: Sendable, Hashable, Identifiable {
     public let categoria: String
     public let notas: Int
     public let valor: Dinheiro
+    /// Só em pessoa física, texto como a fonte publicou (D-42). Só para a tela: nunca em analytics nem log.
+    public let cpf: String?
 
-    public init(id: String, nome: String, categoria: String, notas: Int, valor: Dinheiro) {
+    public init(id: String, nome: String, categoria: String, notas: Int, valor: Dinheiro, cpf: String? = nil) {
         self.id = id
         self.nome = nome
         self.categoria = categoria
         self.notas = notas
         self.valor = valor
+        self.cpf = cpf
     }
 }
 
@@ -247,19 +250,22 @@ public struct FonteDado: Sendable, Hashable {
 }
 
 /// Seção Dinheiro de uma pessoa no ano corrente do mandato (`Dinheiro` do contrato).
+///
+/// Bloco `nil` = o servidor ainda não tem o dado e o bloco some da tela (D-41); bloco presente e vazio
+/// (`vazia`/`vazio`) mostra o texto de vazio.
 public struct DinheiroDaPessoa: Sendable, Hashable {
     public let pessoaID: Pessoa.ID
     public let ano: Int
     public let casa: Casa
-    public let cota: Cota
-    public let emendas: Emendas
-    public let patrimonio: PatrimonioDeclarado
+    public let cota: Cota?
+    public let emendas: Emendas?
+    public let patrimonio: PatrimonioDeclarado?
     public let fontes: [FonteDado]
     public let atualizadoEm: Date
 
     public init(
-        pessoaID: Pessoa.ID, ano: Int, casa: Casa, cota: Cota, emendas: Emendas,
-        patrimonio: PatrimonioDeclarado, fontes: [FonteDado], atualizadoEm: Date
+        pessoaID: Pessoa.ID, ano: Int, casa: Casa, cota: Cota?, emendas: Emendas?,
+        patrimonio: PatrimonioDeclarado?, fontes: [FonteDado], atualizadoEm: Date
     ) {
         self.pessoaID = pessoaID
         self.ano = ano
@@ -271,6 +277,20 @@ public struct DinheiroDaPessoa: Sendable, Hashable {
         self.atualizadoEm = atualizadoEm
     }
 
-    /// Estado vazio da seção: cota sem meses, nada indicado em emendas e nenhuma declaração.
-    public var vazio: Bool { cota.vazia && emendas.vazia && patrimonio.vazio }
+    /// Estado vazio da seção: nenhum bloco com dado, seja por estar ausente ou por estar vazio (D-41).
+    public var vazio: Bool {
+        (cota?.vazia ?? true) && (emendas?.vazia ?? true) && (patrimonio?.vazio ?? true)
+    }
+
+    /// Fontes que cobrem bloco presente (D-41). `cobre` fora do contrato passa.
+    public var fontesDosBlocos: [FonteDado] {
+        fontes.filter { fonte in
+            switch fonte.cobre {
+            case "cota": cota != nil
+            case "emendas": emendas != nil
+            case "patrimonio": patrimonio != nil
+            default: true
+            }
+        }
+    }
 }

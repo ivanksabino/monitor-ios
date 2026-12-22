@@ -3,7 +3,8 @@ import Foundation
 /// `GET /v1/pessoas/{id}/dinheiro` (seção Dinheiro do Perfil), no formato exato do `api.md`.
 ///
 /// Decodificação tolerante: campo desconhecido é ignorado; `nota`, `maior_item`, `notas_url`, `outros` e
-/// `variacao_pct` podem ser `null`; item malformado de uma lista é pulado (a seção não quebra por um item).
+/// `variacao_pct` podem ser `null`; `cota`, `emendas` e `patrimonio` ausentes ou `null` = o servidor ainda não tem
+/// o bloco (D-41), diferente do bloco vazio (listas vazias e totais 0); item malformado de uma lista é pulado (a seção não quebra por um item).
 /// `Codable` porque o Data guarda o JSON no cache (coluna `json` da tabela `dinheiro`).
 public struct DinheiroDTO: Codable, Sendable, Hashable {
     public struct MesDTO: Codable, Sendable, Hashable {
@@ -32,6 +33,8 @@ public struct DinheiroDTO: Codable, Sendable, Hashable {
         public let categoria: String
         public let notas: Int
         public let centavos: Int
+        /// Só em pessoa física, como a fonte publicou (D-42). Nunca vai para analytics nem log.
+        public let cpf: String?
     }
 
     public struct CotaDTO: Codable, Sendable, Hashable {
@@ -122,9 +125,9 @@ public struct DinheiroDTO: Codable, Sendable, Hashable {
     public let pessoaId: String
     public let ano: Int
     public let casa: String
-    public let cota: CotaDTO
-    public let emendas: EmendasDTO
-    public let patrimonio: PatrimonioDTO
+    public let cota: CotaDTO?
+    public let emendas: EmendasDTO?
+    public let patrimonio: PatrimonioDTO?
     public let fontes: [FonteDTO]
     public let atualizadoEm: Date
 
@@ -137,9 +140,9 @@ public struct DinheiroDTO: Codable, Sendable, Hashable {
         pessoaId = try container.decode(String.self, forKey: .pessoaId)
         ano = try container.decode(Int.self, forKey: .ano)
         casa = try container.decodeIfPresent(String.self, forKey: .casa) ?? ""
-        cota = try container.decode(CotaDTO.self, forKey: .cota)
-        emendas = try container.decode(EmendasDTO.self, forKey: .emendas)
-        patrimonio = try container.decode(PatrimonioDTO.self, forKey: .patrimonio)
+        cota = try container.decodeIfPresent(CotaDTO.self, forKey: .cota)
+        emendas = try container.decodeIfPresent(EmendasDTO.self, forKey: .emendas)
+        patrimonio = try container.decodeIfPresent(PatrimonioDTO.self, forKey: .patrimonio)
         fontes = try container.decodeListaTolerante(FonteDTO.self, forKey: .fontes)
         atualizadoEm = try container.decode(Date.self, forKey: .atualizadoEm)
     }

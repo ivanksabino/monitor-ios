@@ -5,7 +5,7 @@ import Testing
 import TestSupport
 
 /// `GET /v1/pessoas/{id}/dinheiro`: DTO contra as 4 fixtures do contrato, tolerância e a rota das fixtures
-/// (padrão, `fixtures_dinheiro=vazio`, `fixtures_dinheiro=falha_1`).
+/// (padrão, `fixtures_dinheiro=vazio`, `parcial` e `falha_1`).
 @Suite("Seção Dinheiro: DTO e fixtures")
 struct DinheiroFixturesTests {
     private func decode(_ arquivo: String) throws -> DinheiroDTO {
@@ -26,19 +26,19 @@ struct DinheiroFixturesTests {
         let dto = try decode("dinheiro_cam-1001.json")
         #expect(dto.pessoaId == "cam-1001")
         #expect(dto.casa == "camara")
-        #expect(dto.cota.totalCentavos == 11_234_018)
-        #expect(dto.cota.meses.count == 10)
-        #expect(dto.cota.meses[9] == .init(mes: "2027-10", centavos: 1_271_863, maiorItem: "Passagens aéreas",
+        #expect(dto.cota?.totalCentavos == 11_234_018)
+        #expect(dto.cota?.meses.count == 10)
+        #expect(dto.cota?.meses[9] == .init(mes: "2027-10", centavos: 1_271_863, maiorItem: "Passagens aéreas",
                                            nota: "Notas de outubro ainda podem chegar nos próximos meses."))
-        #expect(dto.cota.meses[1].nota == nil)
-        #expect(dto.cota.categorias.map(\.id) == ["passagens", "divulgacao", "combustivel", "escritorio", "alimentacao", "outros"])
-        #expect(dto.cota.fornecedores.count == 3)
-        #expect(dto.cota.notasTotal == 214)
-        #expect(dto.cota.notasUrl == "https://www.camara.leg.br")
-        #expect(dto.emendas.pagoPct == 37)
-        #expect(dto.emendas.outros?.municipios == 11)
-        #expect(dto.patrimonio.declaracoes.map(\.eleicao) == [2022, 2026])
-        #expect(dto.patrimonio.variacaoPct == 27)
+        #expect(try #require(dto.cota).meses[1].nota == nil)
+        #expect(dto.cota?.categorias.map(\.id) == ["passagens", "divulgacao", "combustivel", "escritorio", "alimentacao", "outros"])
+        #expect(dto.cota?.fornecedores.count == 3)
+        #expect(dto.cota?.notasTotal == 214)
+        #expect(dto.cota?.notasUrl == "https://www.camara.leg.br")
+        #expect(dto.emendas?.pagoPct == 37)
+        #expect(dto.emendas?.outros?.municipios == 11)
+        #expect(dto.patrimonio?.declaracoes.map(\.eleicao) == [2022, 2026])
+        #expect(dto.patrimonio?.variacaoPct == 27)
         #expect(dto.fontes.map(\.frequencia) == ["diaria", "semanal", "por_eleicao"])
     }
 
@@ -46,20 +46,20 @@ struct DinheiroFixturesTests {
     func sen2001() throws {
         let dto = try decode("dinheiro_sen-2001.json")
         #expect(dto.casa == "senado")
-        #expect(dto.cota.fornecedores.count == 2)
-        #expect(dto.emendas.outros == nil)
-        #expect(dto.patrimonio.declaracoes.count == 1)
-        #expect(dto.patrimonio.variacaoPct == nil)
+        #expect(dto.cota?.fornecedores.count == 2)
+        #expect(try #require(dto.emendas).outros == nil)
+        #expect(dto.patrimonio?.declaracoes.count == 1)
+        #expect(try #require(dto.patrimonio).variacaoPct == nil)
     }
 
     @Test("Vazio: listas vazias, totais 0, notas_url nulo")
     func vazio() throws {
         let dto = try decode("dinheiro_cam-1001_vazio.json")
-        #expect(dto.cota.meses.isEmpty)
-        #expect(dto.cota.notasUrl == nil)
-        #expect(dto.emendas.indicadasCentavos == 0)
-        #expect(dto.emendas.outros == nil)
-        #expect(dto.patrimonio.declaracoes.isEmpty)
+        #expect(dto.cota?.meses.isEmpty == true)
+        #expect(try #require(dto.cota).notasUrl == nil)
+        #expect(dto.emendas?.indicadasCentavos == 0)
+        #expect(try #require(dto.emendas).outros == nil)
+        #expect(dto.patrimonio?.declaracoes.isEmpty == true)
     }
 
     @Test("Categoria com id desconhecido passa; campo extra é ignorado; item malformado é pulado")
@@ -80,8 +80,8 @@ struct DinheiroFixturesTests {
         }
         """#
         let dto = try JSONDecoder.api.decode(DinheiroDTO.self, from: Data(json.utf8))
-        #expect(dto.cota.categorias.map(\.id) == ["pedagio_futuro"])
-        #expect(dto.cota.meses.count == 1)
+        #expect(dto.cota?.categorias.map(\.id) == ["pedagio_futuro"])
+        #expect(dto.cota?.meses.count == 1)
         #expect(dto.casa == "assembleia")
     }
 
@@ -90,6 +90,28 @@ struct DinheiroFixturesTests {
         let dto = try decode("dinheiro_cam-1001.json")
         let volta = try JSONDecoder.api.decode(DinheiroDTO.self, from: JSONEncoder.api.encode(dto))
         #expect(volta == dto)
+    }
+
+    // MARK: - Bloco ausente e CPF (D-41, D-42)
+
+    @Test("Parcial: sem emendas, só as fontes dos blocos presentes, CPF só na pessoa física; vai e volta do cache")
+    func parcial() throws {
+        let dto = try decode("dinheiro_cam-1001_parcial.json")
+        #expect(dto.cota?.totalCentavos == 11_234_018)
+        #expect(dto.emendas == nil)
+        #expect(dto.patrimonio?.declaracoes.count == 2)
+        #expect(dto.fontes.map(\.cobre) == ["cota", "patrimonio"])
+        #expect(dto.cota?.fornecedores.map(\.cpf) == [nil, "111.222.333-00", nil])
+        #expect(try JSONDecoder.api.decode(DinheiroDTO.self, from: JSONEncoder.api.encode(dto)) == dto)
+    }
+
+    @Test("Bloco ausente ou null decodifica como nil", arguments: ["", #""cota": null, "emendas": null, "patrimonio": null,"#])
+    func blocosAusentes(blocos: String) throws {
+        let json = #"{"pessoa_id": "cam-9", "ano": 2027, "casa": "camara", \#(blocos) "fontes": [], "atualizado_em": "2027-11-19T06:00:00-03:00"}"#
+        let dto = try JSONDecoder.api.decode(DinheiroDTO.self, from: Data(json.utf8))
+        #expect(dto.cota == nil)
+        #expect(dto.emendas == nil)
+        #expect(dto.patrimonio == nil)
     }
 
     // MARK: - Resolver
@@ -121,9 +143,18 @@ struct DinheiroFixturesTests {
     func variantesVazio() throws {
         let resolver = APIFixtureResolver(dinheiro: .vazio)
         let vazio = try corpo(resolver.response(for: get("/v1/pessoas/cam-1001/dinheiro"), store: ContractFixtures.store))
-        #expect(vazio.cota.meses.isEmpty)
+        #expect(vazio.cota?.meses.isEmpty == true)
         let normal = try corpo(resolver.response(for: get("/v1/pessoas/sen-2001/dinheiro"), store: ContractFixtures.store))
-        #expect(normal.cota.meses.count == 10)
+        #expect(normal.cota?.meses.count == 10)
+    }
+
+    @Test("fixtures_dinheiro=parcial: usa _parcial quando existe, senão cai no normal")
+    func varianteParcial() throws {
+        let resolver = APIFixtureResolver(dinheiro: .parcial)
+        let parcial = try corpo(resolver.response(for: get("/v1/pessoas/cam-1001/dinheiro"), store: ContractFixtures.store))
+        #expect(parcial.emendas == nil)
+        let normal = try corpo(resolver.response(for: get("/v1/pessoas/sen-2001/dinheiro"), store: ContractFixtures.store))
+        #expect(normal.emendas != nil)
     }
 
     @Test("fixtures_dinheiro=falha_1: só a primeira chamada da rota responde 503, sem repetição automática")
@@ -141,6 +172,7 @@ struct DinheiroFixturesTests {
     @Test("Chave de Debug: valores do contrato; desconhecido ou ausente = padrão")
     func chaveDeDebug() {
         #expect(APIFixtureResolver.VarianteDinheiro(argumento: "vazio") == .vazio)
+        #expect(APIFixtureResolver.VarianteDinheiro(argumento: "parcial") == .parcial)
         #expect(APIFixtureResolver.VarianteDinheiro(argumento: "falha_1") == .falha1)
         #expect(APIFixtureResolver.VarianteDinheiro(argumento: "xyz") == .padrao)
         #expect(APIFixtureResolver.VarianteDinheiro(argumento: nil) == .padrao)
@@ -166,6 +198,6 @@ struct DinheiroFixturesTests {
             _ = try await client.send(.dinheiroDaPessoa("cam-1002"))
         }
         let dto = try await client.send(.dinheiroDaPessoa("cam-1002", cachePolicy: .ignorarCache))
-        #expect(dto.cota.totalCentavos == 9_876_543)
+        #expect(dto.cota?.totalCentavos == 9_876_543)
     }
 }

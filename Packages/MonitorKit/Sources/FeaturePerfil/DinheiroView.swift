@@ -40,15 +40,21 @@ struct DinheiroView: View {
             case .conteudo:
                 if let dinheiro = state.dinheiro {
                     avisoCache(state, dinheiro)
-                    cardCota(dinheiro, mes: state.mesSelecionado)
-                    if !dinheiro.cota.vazia {
-                        if !dinheiro.cota.categorias.isEmpty { cardCategorias(dinheiro.cota) }
-                        if !dinheiro.cota.fornecedores.isEmpty { cardFornecedores(dinheiro) }
+                    // D-41: bloco ausente some inteiro; presente e vazio mostra o texto de vazio dentro do card.
+                    if let cota = dinheiro.cota {
+                        cardCota(cota, ano: dinheiro.ano, mes: state.mesSelecionado)
+                        if !cota.vazia {
+                            if !cota.categorias.isEmpty { cardCategorias(cota) }
+                            if !cota.fornecedores.isEmpty { cardFornecedores(cota, casa: dinheiro.casa) }
+                        }
                     }
-                    cardEmendas(dinheiro)
-                    cardPatrimonio(dinheiro)
-                    NoteCard(overline: DinheiroTextos.comoLerTitulo, text: DinheiroTextos.comoLer(casa: dinheiro.casa))
-                        .accessibilityIdentifier("dinheiro_como_ler")
+                    if let emendas = dinheiro.emendas { cardEmendas(emendas, ano: dinheiro.ano) }
+                    if let patrimonio = dinheiro.patrimonio { cardPatrimonio(patrimonio) }
+                    if dinheiro.cota != nil {
+                        // Fala só da cota: sem o bloco, não aparece (D-41).
+                        NoteCard(overline: DinheiroTextos.comoLerTitulo, text: DinheiroTextos.comoLer(casa: dinheiro.casa))
+                            .accessibilityIdentifier("dinheiro_como_ler")
+                    }
                     fontes(dinheiro)
                 }
             }
@@ -124,13 +130,12 @@ struct DinheiroView: View {
 
     // MARK: - Cota
 
-    private func cardCota(_ dinheiro: DinheiroDaPessoa, mes: AnoMes?) -> some View {
-        let cota = dinheiro.cota
-        return Card {
-            SectionHeader(DinheiroTextos.tituloCota(ano: dinheiro.ano), level: .h3, style: .overline)
+    private func cardCota(_ cota: Cota, ano: Int, mes: AnoMes?) -> some View {
+        Card {
+            SectionHeader(DinheiroTextos.tituloCota(ano: ano), level: .h3, style: .overline)
                 .accessibilityIdentifier("dinheiro_cota_titulo")
             if cota.vazia {
-                texto(DinheiroTextos.cotaVazia(ano: dinheiro.ano), id: "dinheiro_cota_vazio", estilo: .body, cor: DSColor.textBody)
+                texto(DinheiroTextos.cotaVazia(ano: ano), id: "dinheiro_cota_vazio", estilo: .body, cor: DSColor.textBody)
             } else {
                 VStack(alignment: .leading, spacing: DSSpace.xs) {
                     Text(verbatim: DinheiroTextos.total(cota))
@@ -154,7 +159,7 @@ struct DinheiroView: View {
                             enviar(.tocouMes(anoMes))
                         }
                     ),
-                    summary: DinheiroTextos.resumoGrafico(cota, ano: dinheiro.ano),
+                    summary: DinheiroTextos.resumoGrafico(cota, ano: ano),
                     summaryTestID: "dinheiro_cota_resumo_grafico",
                     groupLabel: DinheiroTextos.grupoMeses,
                     groupTestID: "dinheiro_cota_meses"
@@ -207,16 +212,17 @@ struct DinheiroView: View {
         }
     }
 
-    private func cardFornecedores(_ dinheiro: DinheiroDaPessoa) -> some View {
+    private func cardFornecedores(_ cota: Cota, casa: Casa) -> some View {
         Card {
             SectionHeader(DinheiroTextos.tituloFornecedores, level: .h3)
                 .accessibilityIdentifier("dinheiro_fornecedores_titulo")
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(DinheiroTextos.fornecedores(dinheiro.cota), id: \.id) { linha in
+                ForEach(DinheiroTextos.fornecedores(cota), id: \.id) { linha in
                     ValueRow(
                         title: linha.titulo,
                         titleBold: true,
                         detail: linha.detalhe,
+                        secondDetail: linha.documento,
                         value: linha.valor,
                         showsDivider: true,
                         accessibilityLabel: linha.label
@@ -224,8 +230,8 @@ struct DinheiroView: View {
                     .accessibilityIdentifier("dinheiro_fornecedor_\(linha.id)")
                 }
             }
-            if dinheiro.cota.notasURL != nil {
-                ExternalLinkRow(DinheiroTextos.verNotas(total: dinheiro.cota.notasTotal, casa: dinheiro.casa)) {
+            if cota.notasURL != nil {
+                ExternalLinkRow(DinheiroTextos.verNotas(total: cota.notasTotal, casa: casa)) {
                     enviar(.tocouVerNotas)
                 }
                 .accessibilityIdentifier("dinheiro_ver_notas")
@@ -235,13 +241,12 @@ struct DinheiroView: View {
 
     // MARK: - Emendas
 
-    private func cardEmendas(_ dinheiro: DinheiroDaPessoa) -> some View {
-        let emendas = dinheiro.emendas
-        return Card {
+    private func cardEmendas(_ emendas: Emendas, ano: Int) -> some View {
+        Card {
             SectionHeader(DinheiroTextos.tituloEmendas, level: .h3)
                 .accessibilityIdentifier("dinheiro_emendas_titulo")
             if emendas.vazia {
-                texto(DinheiroTextos.emendasVazio(ano: dinheiro.ano), id: "dinheiro_emendas_vazio", estilo: .body, cor: DSColor.textBody)
+                texto(DinheiroTextos.emendasVazio(ano: ano), id: "dinheiro_emendas_vazio", estilo: .body, cor: DSColor.textBody)
             } else {
                 IndicadoEPago(
                     indicado: destaque(DinheiroTextos.indicouRotulo, emendas.indicadas, label: DinheiroTextos.indicadasFalado(emendas))
@@ -285,8 +290,7 @@ struct DinheiroView: View {
 
     // MARK: - Patrimônio
 
-    private func cardPatrimonio(_ dinheiro: DinheiroDaPessoa) -> some View {
-        let patrimonio = dinheiro.patrimonio
+    private func cardPatrimonio(_ patrimonio: PatrimonioDeclarado) -> some View {
         let blocos = DinheiroTextos.blocos(patrimonio)
         return Card {
             SectionHeader(DinheiroTextos.tituloPatrimonio, level: .h3)
@@ -313,15 +317,20 @@ struct DinheiroView: View {
 
     // MARK: - Fontes e apoio
 
+    /// Só as fontes de bloco presente (D-41); sem nenhuma, a linha some.
+    @ViewBuilder
     private func fontes(_ dinheiro: DinheiroDaPessoa) -> some View {
-        Text(verbatim: DinheiroTextos.fontes(dinheiro.fontes))
-            .dsFont(.caption)
-            .foregroundStyle(Color.ds(DSColor.textMuted))
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, DSSpace.xs)
-            .accessibilityLabel(Text(verbatim: DinheiroTextos.fontesFaladas(dinheiro.fontes)))
-            .accessibilityIdentifier("dinheiro_fontes")
+        let fontes = dinheiro.fontesDosBlocos
+        if !fontes.isEmpty {
+            Text(verbatim: DinheiroTextos.fontes(fontes))
+                .dsFont(.caption)
+                .foregroundStyle(Color.ds(DSColor.textMuted))
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, DSSpace.xs)
+                .accessibilityLabel(Text(verbatim: DinheiroTextos.fontesFaladas(fontes)))
+                .accessibilityIdentifier("dinheiro_fontes")
+        }
     }
 
     private func texto(_ texto: String, id: String, estilo: DSTextStyle, cor: ColorToken) -> some View {

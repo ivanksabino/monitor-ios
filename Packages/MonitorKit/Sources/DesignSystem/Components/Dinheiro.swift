@@ -91,6 +91,7 @@ public struct ValueRow: View {
     private let title: String
     private let titleBold: Bool
     private let detail: String?
+    private let secondDetail: String?
     private let value: String
     private let proportion: Proportion?
     private let showsDivider: Bool
@@ -101,12 +102,14 @@ public struct ValueRow: View {
     ///   - title: nome visível ("Passagens aéreas", "João Pessoa · saúde").
     ///   - titleBold: nome em negrito (fornecedores).
     ///   - detail: linha de baixo em `text/muted` ("Passagens · 31 notas").
+    ///   - secondDetail: mais uma linha, abaixo do `detail` e no mesmo estilo ("CPF 111.222.333-00").
     ///   - value: valor visual à direita, em negrito ("R$ 48,1 mil").
     ///   - accessibilityLabel: a frase da linha inteira, com o valor por extenso.
     public init(
         title: String,
         titleBold: Bool = false,
         detail: String? = nil,
+        secondDetail: String? = nil,
         value: String,
         proportion: Proportion? = nil,
         showsDivider: Bool = false,
@@ -115,6 +118,7 @@ public struct ValueRow: View {
         self.title = title
         self.titleBold = titleBold
         self.detail = detail
+        self.secondDetail = secondDetail
         self.value = value
         self.proportion = proportion
         self.showsDivider = showsDivider
@@ -170,8 +174,8 @@ public struct ValueRow: View {
                 .dsFont(titleBold ? .label : .body)
                 .foregroundStyle(Color.ds(DSColor.textInk))
                 .fixedSize(horizontal: false, vertical: true)
-            if let detail {
-                Text(verbatim: detail)
+            ForEach([detail, secondDetail].compactMap(\.self), id: \.self) { texto in
+                Text(verbatim: texto)
                     .dsFont(.caption)
                     .foregroundStyle(Color.ds(DSColor.textMuted))
                     .fixedSize(horizontal: false, vertical: true)
