@@ -34,6 +34,17 @@ public struct ListFooterTexts: Sendable, Equatable {
             fim: L10n.tr("lista.posts.fim")
         )
     }
+
+    /// Erro da primeira página: ainda não há posts na tela, então não fala em "mais posts" (igual ao Android).
+    public static var postsPrimeiraPagina: ListFooterTexts {
+        let base = posts
+        return ListFooterTexts(
+            carregando: base.carregando,
+            erro: L10n.tr("lista.posts.erro_primeira"),
+            tentarDeNovo: base.tentarDeNovo,
+            fim: base.fim
+        )
+    }
 }
 
 /// Rodapé de lista paginada (a11y-nativo §9): o carregamento da próxima página **não rouba foco nem anuncia**;

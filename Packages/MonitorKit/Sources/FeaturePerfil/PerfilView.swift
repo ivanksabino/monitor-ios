@@ -224,7 +224,7 @@ public struct PerfilView: View {
                     }
                     .onAppear { enviar(.chegouPerto(post.id)) }
                 }
-                ListFooter(Self.rodape(state.paginacao)) { enviar(.tocouTentarDeNovoPagina) }
+                ListFooter(Self.rodape(state.paginacao), texts: Self.rodapeTextos(state.paginacao)) { enviar(.tocouTentarDeNovoPagina) }
             }
             // "Posts" é h2 só para o leitor de tela, como no protótipo (D-15).
             .visuallyHiddenHeading(PerfilTextos.titulo(PerfilViewModel.Secao.posts))
@@ -326,6 +326,11 @@ public struct PerfilView: View {
         case .resumo: "perfil_segmento_resumo"
         case .emNumeros: "perfil_segmento_numeros"
         }
+    }
+
+    static func rodapeTextos(_ status: StatusPagina) -> ListFooterTexts {
+        if case .erro(_, primeiraPagina: true) = status { return .postsPrimeiraPagina }
+        return .posts
     }
 
     /// Rodapé da lista a partir da situação da paginação (mesmo mapeamento do Android).

@@ -301,6 +301,18 @@
         }
       }
     },
+    "lista.posts.erro_primeira" : {
+      "comment" : "Rodapé da lista: erro da primeira página, sem posts na tela",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar os posts."
+          }
+        }
+      }
+    },
     "lista.posts.fim" : {
       "comment" : "Rodapé da lista: fim",
       "extractionState" : "manual",
