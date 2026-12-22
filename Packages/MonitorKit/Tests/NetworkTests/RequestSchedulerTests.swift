@@ -213,7 +213,9 @@ struct RequestSchedulerTests {
             try await waitUntil {
                 let pend = await transport.pendingCalls.count
                 let fila = await scheduler.waitingCount(host: host)
-                return pend == 1 || (pend == 0 && fila == 0)
+                // Sem `emCurso`, a chamada que saiu da fila e ainda não chegou ao transporte pareceria o fim.
+                let emCurso = await scheduler.runningCount(host: host)
+                return pend == 1 || (pend == 0 && fila == 0 && emCurso == 0)
             }
         }
 
