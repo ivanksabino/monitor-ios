@@ -412,7 +412,7 @@ struct ExplorarViewModelTests {
         let lista = try #require(ListaExplorar.todas(uf: "PB").first)
         await cenario.viewModel.send(.tocouTema(saude))
         await cenario.viewModel.send(.tocouLista(lista))
-        #expect(cenario.router.path == [.emBreve(titulo: "Saúde"), .emBreve(titulo: "Quem mais faltou em outubro")])
+        #expect(cenario.router.path == [.emBreve(titulo: "Saúde"), .emBreve(titulo: "Quem mais faltou")])
     }
 }
 
@@ -453,10 +453,46 @@ struct ExplorarTextosTests {
         #expect(ExplorarTextos.anuncioResultados(15) == "15 resultados")
         #expect(ExplorarTextos.semResultado("fulano") == "Ninguém encontrado para “fulano”. A busca é por nome, partido ou estado.")
         #expect(TemaExplorar.todos.map(\.slug) == ["saude", "educacao", "transporte", "seguranca", "meio_ambiente", "impostos"])
-        #expect(TemaExplorar.todos.first?.label == "Saúde, 38 projetos andando")
+        #expect(TemaExplorar.todos.first?.label == "Saúde, em breve")
         let lista = try #require(ListaExplorar.todas(uf: "PB").first)
-        #expect(lista.label == "Quem mais faltou em outubro. Deputados da Paraíba, Câmara, atualizado hoje")
-        #expect(lista.fonte == "Deputados da Paraíba · Câmara · atualizado hoje")
+        #expect(lista.label == "Quem mais faltou. Deputados da Paraíba, Câmara, em breve")
+        #expect(lista.fonte == "Deputados da Paraíba · Câmara · em breve")
+    }
+
+    @Test("Temas e listas: textos exatos do contrato (D-43)")
+    func textosEmBreve() {
+        #expect(TemaExplorar.todos.map(\.nome) == ["Saúde", "Educação", "Transporte", "Segurança", "Meio ambiente", "Impostos"])
+        #expect(TemaExplorar.todos.allSatisfy { $0.info == "Em breve" && $0.label == "\($0.nome), em breve" })
+        let listas = ListaExplorar.todas(uf: "PB")
+        #expect(listas.map(\.titulo) == [
+            "Quem mais faltou",
+            "Maiores gastos da cota",
+            "Projetos que andaram na semana",
+            "Para onde foram as emendas da bancada",
+        ])
+        #expect(listas.map(\.fonte) == [
+            "Deputados da Paraíba · Câmara · em breve",
+            "Deputados da Paraíba · Câmara · em breve",
+            "Câmara e Senado · em breve",
+            "Por município da Paraíba · Portal da Transparência · em breve",
+        ])
+        #expect(listas.map(\.label) == [
+            "Quem mais faltou. Deputados da Paraíba, Câmara, em breve",
+            "Maiores gastos da cota. Deputados da Paraíba, Câmara, em breve",
+            "Projetos que andaram na semana. Câmara e Senado, em breve",
+            "Para onde foram as emendas da bancada. Por município da Paraíba, Portal da Transparência, em breve",
+        ])
+    }
+
+    @Test("Nenhum tema ou lista mostra ou fala número nem 'atualizado' (D-43)", arguments: UnidadeFederativa.siglas)
+    func semNumeroFicticio(uf: String) {
+        let temas = TemaExplorar.todos.flatMap { [$0.nome, $0.info, $0.label] }
+        let listas = ListaExplorar.todas(uf: uf).flatMap { [$0.titulo, $0.fonte, $0.label] }
+        for texto in temas + listas {
+            let temDigito = texto.contains { $0.isNumber }
+            #expect(!temDigito, "com dígito: \(texto)")
+            #expect(!texto.localizedCaseInsensitiveContains("atualizad"), "com atualização: \(texto)")
+        }
     }
 
     @Test("Todas as 27 UFs têm nome e preposição no catálogo")

@@ -224,15 +224,20 @@ struct ExplorarViewA11yTests {
 
         let temas = nos.filter { $0.id.hasPrefix("explorar_tema_") }
         #expect(temas.map(\.id) == ["saude", "educacao", "transporte", "seguranca", "meio_ambiente", "impostos"].map { "explorar_tema_\($0)" })
-        #expect(temas.first?.label == "Saúde, 38 projetos andando")
+        #expect(temas.first?.label == "Saúde, em breve")
         #expect(temas.allSatisfy { $0.traits.contains(.button) && $0.frame.height >= 44 })
         // Duas colunas no tamanho padrão.
         #expect(Set(temas.map { Int($0.frame.minX) }).count == 2)
 
         let listas = nos.filter { $0.id.hasPrefix("explorar_lista_") }
         #expect(listas.count == 4)
-        #expect(listas.first?.label == "Quem mais faltou em outubro. Deputados da Paraíba, Câmara, atualizado hoje")
+        #expect(listas.first?.label == "Quem mais faltou. Deputados da Paraíba, Câmara, em breve")
         #expect(listas.allSatisfy { $0.traits.contains(.button) })
+        // Sem número nem data fictícios na tela (D-43).
+        let semNumero = (temas + listas).allSatisfy { no in
+            no.label.hasSuffix(", em breve") && !no.label.contains { $0.isNumber }
+        }
+        #expect(semNumero)
         let nota = try #require(no("explorar_listas_nota", em: nos))
         #expect(!nota.traits.contains(.button) && !nota.cabecalho)
     }

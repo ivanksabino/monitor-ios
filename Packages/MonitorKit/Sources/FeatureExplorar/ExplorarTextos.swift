@@ -119,47 +119,46 @@ enum ExplorarTextos {
 
 // MARK: - Conteúdo fixo desta entrega (temas e listas abrem "Em breve")
 
-/// Card de "Por tema". Os números são fictícios (protótipo); a lista por tema chega na F1.5.
+/// Card de "Por tema". Sem contagem até a lista por tema chegar na F1.5 (D-43).
 public struct TemaExplorar: Sendable, Hashable, Identifiable {
     /// Slug do identificador `explorar_tema_<slug>`.
     public let slug: String
     public let nome: String
-    public let projetosAndando: Int
 
     public var id: String { slug }
 
-    /// "38 projetos andando".
-    public var info: String { L10n.tr("explorar.tema.projetos \(projetosAndando)") }
+    /// "Em breve".
+    public var info: String { L10n.tr("explorar.tema.em_breve") }
 
-    /// "Saúde, 38 projetos andando".
-    public var label: String { ExplorarTextos.juntar(nome, info) }
+    /// "Saúde, em breve".
+    public var label: String { L10n.tr("explorar.tema.label \(nome)") }
 
     /// Os 6 temas do protótipo, na ordem dele.
     public static var todos: [TemaExplorar] {
         [
-            TemaExplorar(slug: "saude", nome: L10n.tr("explorar.tema.saude"), projetosAndando: 38),
-            TemaExplorar(slug: "educacao", nome: L10n.tr("explorar.tema.educacao"), projetosAndando: 27),
-            TemaExplorar(slug: "transporte", nome: L10n.tr("explorar.tema.transporte"), projetosAndando: 19),
-            TemaExplorar(slug: "seguranca", nome: L10n.tr("explorar.tema.seguranca"), projetosAndando: 33),
-            TemaExplorar(slug: "meio_ambiente", nome: L10n.tr("explorar.tema.meio_ambiente"), projetosAndando: 14),
-            TemaExplorar(slug: "impostos", nome: L10n.tr("explorar.tema.impostos"), projetosAndando: 22),
+            TemaExplorar(slug: "saude", nome: L10n.tr("explorar.tema.saude")),
+            TemaExplorar(slug: "educacao", nome: L10n.tr("explorar.tema.educacao")),
+            TemaExplorar(slug: "transporte", nome: L10n.tr("explorar.tema.transporte")),
+            TemaExplorar(slug: "seguranca", nome: L10n.tr("explorar.tema.seguranca")),
+            TemaExplorar(slug: "meio_ambiente", nome: L10n.tr("explorar.tema.meio_ambiente")),
+            TemaExplorar(slug: "impostos", nome: L10n.tr("explorar.tema.impostos")),
         ]
     }
 }
 
-/// Linha de "Listas para fiscalizar". A UF da fonte segue o "Seu estado" escolhido.
+/// Linha de "Listas para fiscalizar". A UF da fonte segue o "Seu estado" escolhido. Sem data até a lista real (D-43).
 public struct ListaExplorar: Sendable, Hashable, Identifiable {
-    /// Slug do identificador `explorar_lista_<slug>`.
+    /// Slug do identificador `explorar_lista_<slug>` (`faltas_outubro` é só identificador).
     public let slug: String
     public let titulo: String
-    /// Visível: "Deputados da Paraíba · Câmara · atualizado hoje".
+    /// Visível: "Deputados da Paraíba · Câmara · em breve".
     public let fonte: String
-    /// Falado, sem os pontos médios: "Deputados da Paraíba, Câmara, atualizado hoje".
+    /// Falado, sem os pontos médios: "Deputados da Paraíba, Câmara, em breve".
     public let fonteFalada: String
 
     public var id: String { slug }
 
-    /// "Quem mais faltou em outubro. Deputados da Paraíba, Câmara, atualizado hoje".
+    /// "Quem mais faltou. Deputados da Paraíba, Câmara, em breve".
     public var label: String { L10n.tr("explorar.lista.label \(titulo) \(fonteFalada)") }
 
     /// As 4 listas do protótipo, na ordem dele, com a UF escolhida.

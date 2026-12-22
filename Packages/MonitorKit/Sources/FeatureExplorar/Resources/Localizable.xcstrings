@@ -416,7 +416,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por município %@ · Portal da Transparência · atualizado na segunda"
+            "value" : "Por município %@ · Portal da Transparência · em breve"
           }
         }
       }
@@ -428,7 +428,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por município %@, Portal da Transparência, atualizado na segunda"
+            "value" : "Por município %@, Portal da Transparência, em breve"
           }
         }
       }
@@ -452,7 +452,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deputados %@ · Câmara · atualizado hoje"
+            "value" : "Deputados %@ · Câmara · em breve"
           }
         }
       }
@@ -464,7 +464,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deputados %@, Câmara, atualizado hoje"
+            "value" : "Deputados %@, Câmara, em breve"
           }
         }
       }
@@ -476,7 +476,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quem mais faltou em outubro"
+            "value" : "Quem mais faltou"
           }
         }
       }
@@ -488,7 +488,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deputados %@ · Câmara · atualizado ontem"
+            "value" : "Deputados %@ · Câmara · em breve"
           }
         }
       }
@@ -500,7 +500,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deputados %@, Câmara, atualizado ontem"
+            "value" : "Deputados %@, Câmara, em breve"
           }
         }
       }
@@ -512,7 +512,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maiores gastos da cota em 2027"
+            "value" : "Maiores gastos da cota"
           }
         }
       }
@@ -536,7 +536,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Câmara e Senado · atualizado há 2 h"
+            "value" : "Câmara e Senado · em breve"
           }
         }
       }
@@ -548,7 +548,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Câmara e Senado, atualizado há 2 horas"
+            "value" : "Câmara e Senado, em breve"
           }
         }
       }
@@ -560,7 +560,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Projetos que andaram nesta semana"
+            "value" : "Projetos que andaram na semana"
           }
         }
       }
@@ -661,6 +661,18 @@
         }
       }
     },
+    "explorar.tema.em_breve" : {
+      "comment" : "Linha de baixo do card de tema (D-43)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve"
+          }
+        }
+      }
+    },
     "explorar.tema.impostos" : {
       "comment" : "Tema",
       "extractionState" : "manual",
@@ -673,6 +685,18 @@
         }
       }
     },
+    "explorar.tema.label %@" : {
+      "comment" : "Nome acessível do card de tema. Ex.: Saúde, em breve",
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, em breve"
+          }
+        }
+      }
+    },
     "explorar.tema.meio_ambiente" : {
       "comment" : "Tema",
       "extractionState" : "manual",
@@ -681,30 +705,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meio ambiente"
-          }
-        }
-      }
-    },
-    "explorar.tema.projetos %lld" : {
-      "comment" : "Projetos em tramitação no tema",
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld projeto andando"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld projetos andando"
-                }
-              }
-            }
           }
         }
       }
