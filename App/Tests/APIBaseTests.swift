@@ -38,7 +38,7 @@ struct APIBaseTests {
     }
 
     @Test("HTTP em outro host: o ATS bloqueia e chega erro, sem voltar às fixtures", arguments: [
-        "http://192.168.0.10:8080", "http://api.exemplo.invalid",
+        "http://203.0.113.10:8080", "http://api.exemplo.invalid",  // IP privado (192.168.x, 10.x) o sistema deixa passar
     ])
     func httpEmOutroHost(url: String) async throws {
         let container = AppContainer(launchArguments: ["App", "-api_base", url], database: try .inMemory())
