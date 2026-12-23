@@ -416,7 +416,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por município %@ · Portal da Transparência · em breve"
+            "value" : "Por área, bancada %@ · Portal da Transparência · em breve"
           }
         }
       }
@@ -428,7 +428,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por município %@, Portal da Transparência, em breve"
+            "value" : "Por área, bancada %@, Portal da Transparência, em breve"
           }
         }
       }

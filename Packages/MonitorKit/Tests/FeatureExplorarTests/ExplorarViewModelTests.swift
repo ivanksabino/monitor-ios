@@ -474,13 +474,13 @@ struct ExplorarTextosTests {
             "Deputados da Paraíba · Câmara · em breve",
             "Deputados da Paraíba · Câmara · em breve",
             "Câmara e Senado · em breve",
-            "Por município da Paraíba · Portal da Transparência · em breve",
+            "Por área, bancada da Paraíba · Portal da Transparência · em breve",
         ])
         #expect(listas.map(\.label) == [
             "Quem mais faltou. Deputados da Paraíba, Câmara, em breve",
             "Maiores gastos da cota. Deputados da Paraíba, Câmara, em breve",
             "Projetos que andaram na semana. Câmara e Senado, em breve",
-            "Para onde foram as emendas da bancada. Por município da Paraíba, Portal da Transparência, em breve",
+            "Para onde foram as emendas da bancada. Por área, bancada da Paraíba, Portal da Transparência, em breve",
         ])
     }
 

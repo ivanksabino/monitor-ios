@@ -51,7 +51,7 @@ struct DinheiroViewA11yTests {
 
     /// Só com os blocos pedidos: `presentes` vêm da fixture normal, `vazios` da fixture vazia, o resto fica ausente
     /// (D-41). Combinações que não têm fixture própria.
-    private func montarBlocos(presentes: Set<Bloco> = [], vazios: Set<Bloco> = []) async throws -> UIWindow {
+    private func montarBlocos(presentes: Set<Bloco> = [], vazios: Set<Bloco> = [], emendas: Emendas? = nil) async throws -> UIWindow {
         func ler(_ variante: String) async throws -> DinheiroDaPessoa {
             try await AppContainer(
                 launchArguments: ["-fixtures_latencia_ms", "0", "-fixtures_dinheiro", variante], database: try .inMemory()
@@ -63,7 +63,7 @@ struct DinheiroViewA11yTests {
         }
         let dinheiro = DinheiroDaPessoa(
             pessoaID: cheio.pessoaID, ano: cheio.ano, casa: cheio.casa,
-            cota: bloco(.cota, \.cota), emendas: bloco(.emendas, \.emendas), patrimonio: bloco(.patrimonio, \.patrimonio),
+            cota: bloco(.cota, \.cota), emendas: emendas ?? bloco(.emendas, \.emendas), patrimonio: bloco(.patrimonio, \.patrimonio),
             fontes: cheio.fontes, atualizadoEm: cheio.atualizadoEm
         )
         let container = AppContainer(launchArguments: ["-fixtures_latencia_ms", "0"], database: try .inMemory())
@@ -418,6 +418,17 @@ struct DinheiroViewA11yTests {
         #expect(no("dinheiro_cota_vazio", em: nos)?.label == "Nenhum gasto da cota registrado em 2027 até agora.")
         #expect(no("dinheiro_como_ler", em: nos) != nil)
         #expect(!nos.contains { $0.id.hasPrefix("dinheiro_emenda") })
+    }
+
+    @Test("Emendas com empenhado 0 e nota: texto de vazio seguido da nota")
+    func notaComEmpenhadoZero() async throws {
+        let zero = Dinheiro(centavos: 0)
+        let emendas = Emendas(empenhadas: zero, pagas: zero, pagoPct: 0, porDestino: [], outros: nil, nota: "Nota do servidor.")
+        let window = try await montarBlocos(presentes: [.patrimonio], emendas: emendas)
+        defer { window.isHidden = true }
+        let nos = try await esperarArvore(window, tem("dinheiro_fontes"))
+        #expect(nos.filter { $0.id.hasPrefix("dinheiro_emenda") }.map(\.label)
+            == ["Emendas", "Nenhuma emenda empenhada em 2027.", "Nota do servidor."])
     }
 
     @Test("Os três ausentes: estado Vazio, sem linha de fontes")
