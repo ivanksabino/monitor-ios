@@ -278,13 +278,17 @@ struct DinheiroViewA11yTests {
 
         #expect(no("dinheiro_categoria_passagens", em: nos)?.label == "Passagens aéreas, 48,1 mil reais, 43% da cota")
         #expect(no("dinheiro_fornecedor_forn-cam-1001-01", em: nos)?.label == "Agência Voa Mais Ltda, passagens, 31 notas, 29,7 mil reais")
-        #expect(no("dinheiro_emenda_2507507", em: nos)?.label == "João Pessoa, saúde, 1,2 milhão de reais pagos")
-        #expect(no("dinheiro_emendas_outros", em: nos)?.label == "Outros 11 municípios, 400 mil reais pagos")
-        #expect(no("dinheiro_emendas_indicadas", em: nos)?.label == "8,4 milhões de reais, indicados em emendas")
+        // A mesma UF em duas linhas: cada uma é uma parada, com o id da posição (D-47).
+        #expect(nos.filter { $0.id.hasPrefix("dinheiro_emenda_") }.map(\.id) == ["dinheiro_emenda_1", "dinheiro_emenda_2", "dinheiro_emenda_3"])
+        #expect(no("dinheiro_emenda_1", em: nos)?.label == "Paraíba, saúde, 2,4 milhões de reais pagos")
+        #expect(no("dinheiro_emenda_2", em: nos)?.label == "Paraíba, educação, 200 mil reais pagos")
+        #expect(no("dinheiro_emenda_3", em: nos)?.label == "Vários estados, assistência social, 100 mil reais pagos")
+        #expect(no("dinheiro_emendas_outros", em: nos)?.label == "Outros 2 destinos, 400 mil reais pagos")
+        #expect(no("dinheiro_emendas_empenhadas", em: nos)?.label == "8,4 milhões de reais, empenhados em emendas")
         #expect(no("dinheiro_emendas_pagas", em: nos)?.label == "3,1 milhões de reais, já pagos")
         let progresso = try #require(no("dinheiro_emendas_progresso", em: nos))
         #expect(progresso.traits.contains(.image))
-        #expect(progresso.label == "37% das emendas indicadas já foram pagas")
+        #expect(progresso.label == "37% do valor empenhado em emendas já foi pago")
         #expect(no("dinheiro_emendas_legenda", em: nos)?.label == "37% pago. O resto depende do governo federal liberar.")
         #expect(no("dinheiro_patrimonio_2026", em: nos)?.label == "1,24 milhão de reais, declarado ao TSE na eleição de 2026")
         #expect(no("dinheiro_patrimonio_2022", em: nos)?.label == "980 mil reais, declarado ao TSE na eleição de 2022")
@@ -308,13 +312,14 @@ struct DinheiroViewA11yTests {
 
         for id in ["dinheiro_titulo", "dinheiro_cota_titulo", "dinheiro_cota_total", "dinheiro_cota_resumo_grafico",
                    "dinheiro_cota_detalhe", "dinheiro_categorias_titulo", "dinheiro_fornecedores_titulo", "dinheiro_ver_notas",
-                   "dinheiro_emendas_titulo", "dinheiro_emendas_indicadas", "dinheiro_emendas_pagas", "dinheiro_emendas_progresso",
+                   "dinheiro_emendas_titulo", "dinheiro_emendas_empenhadas", "dinheiro_emendas_pagas", "dinheiro_emendas_progresso",
                    "dinheiro_emendas_legenda", "dinheiro_emendas_outros", "dinheiro_patrimonio_titulo", "dinheiro_patrimonio_nota",
                    "dinheiro_como_ler", "dinheiro_fontes", "perfil_secao_dinheiro"] {
             #expect(no(id, em: nos) != nil, "faltou \(id)")
         }
         #expect(no("perfil_secao_dinheiro", em: nos)?.traits.contains(.selected) == true)
         #expect(no("dinheiro_aviso_cache", em: nos) == nil)
+        #expect(no("dinheiro_emendas_nota", em: nos) == nil)
     }
 
     // MARK: - Senado e tamanho de acessibilidade
@@ -334,6 +339,12 @@ struct DinheiroViewA11yTests {
         #expect(!nota.label.contains("Alta") && !nota.label.contains("Baixa"))
         #expect(no("dinheiro_como_ler", em: nos)?.label.contains("senadores") == true)
         #expect(no("dinheiro_emendas_outros", em: nos) == nil)
+        // Nota do servidor: uma parada só, a última do card.
+        let notas = nos.indices.filter { nos[$0].id == "dinheiro_emendas_nota" }
+        #expect(notas.map { nos[$0].label } == ["Inclui 1 emenda reindicada, de autoria original de Carlos Menezes."])
+        let indice = try #require(notas.first)
+        #expect(nos[indice - 1].id == "dinheiro_emenda_1")
+        #expect(nos[indice + 1].id == "dinheiro_patrimonio_titulo")
     }
 
     @Test("Tamanho de acessibilidade (AX3): gráfico vira lista de meses com a mesma semântica e alvo de 44 pt (D-27)")

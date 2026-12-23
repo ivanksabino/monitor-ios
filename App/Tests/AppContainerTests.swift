@@ -7,6 +7,7 @@ import Domain
 import FeatureFlags
 import Network
 import Routing
+import Storage
 import Testing
 
 @MainActor
@@ -96,6 +97,63 @@ struct AppContainerTests {
         let container = AppContainer(launchArguments: ["-fixtures_falha", "YES", "-fixtures_latencia_ms", "0"], database: try .inMemory())
         let ana = PessoaResumo(id: "cam-1001", nome: "Ana Ribeiro", cargo: .deputadaFederal, partido: "PEX", uf: "PB", iniciais: "AR")
         #expect(await container.seguirPessoa(ana, seguir: true) == .revertido(seguindo: false, erro: .servidorIndisponivel))
+    }
+
+    @Test("Cache das emendas no formato antigo (D-47): o app abre, a rede repõe, e seguidos, fila e preferências ficam")
+    func cacheAntigoDasEmendas() async throws {
+        let pasta = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: pasta) }
+        let suite = "cache-antigo-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        // O que a versão anterior deixou no aparelho (texto fixo: não gerar com os DTOs de hoje).
+        do {
+            let antigo = try AppDatabase.onDisk(in: pasta)
+            try await antigo.salvarPessoa(PessoaRecord(id: "cam-1001", nome: "Ana Ribeiro", dados: #"""
+            {"id":"cam-1001","nome":"Ana Ribeiro","cargo":"deputada_federal","partido":"PEX","uf":"PB","iniciais":"AR",
+            "em_exercicio":true,"mandato":{"inicio":2027,"fim":2031,"numero":1},
+            "resumo":{"ano":2027,"cota_centavos":11234018,"emendas_indicadas_centavos":840000000},
+            "numeros":{"emendas_pagas_centavos":310000000,"emendas_indicadas_centavos":840000000},
+            "atualizado_em":"2027-03-12T21:40:00Z"}
+            """#, atualizadoEm: .now, salvoEm: .now))
+            try await antigo.salvarDinheiro(DinheiroRecord(pessoaId: "cam-1001", ano: 2027, json: #"""
+            {"pessoa_id":"cam-1001","ano":2027,"casa":"camara","fontes":[],"atualizado_em":"2027-11-19T09:00:00Z",
+            "emendas":{"indicadas_centavos":840000000,"pagas_centavos":310000000,"pago_pct":37,
+            "por_municipio":[{"ibge":"2507507","municipio":"João Pessoa","area":"saúde","pagas_centavos":120000000}],
+            "outros":{"municipios":11,"pagas_centavos":40000000}}}
+            """#, atualizadoEm: .now))
+            try await antigo.salvarSeguido(SeguidoRecord(
+                pessoaId: "cam-1002", nome: "Carlos Menezes", cargo: "deputado_federal", partido: "PEX", uf: "PB", iniciais: "CM", seguidoEm: .now
+            ))
+            try await antigo.enfileirar(FilaEnvioRecord(tipo: "teste", alvoId: "cam-1002", payload: "{}", tentativas: 0, criadoEm: .now))
+            try await antigo.salvarMetadado("marca", valor: "1")
+            try antigo.writer.close()
+        }
+        AjustesNasPreferencias(preferences: UserDefaultsPreferences(defaults: defaults)).tema = .escuro
+        UFNasPreferencias(preferences: UserDefaultsPreferences(defaults: defaults)).salvar("PE")
+
+        let database = try AppDatabase.onDisk(in: pasta)
+        let container = AppContainer(
+            launchArguments: ["-fixtures_latencia_ms", "0"], database: database, preferences: UserDefaultsPreferences(defaults: defaults)
+        )
+        // Pessoa antiga ainda abre, sem o total das emendas; o Dinheiro antigo conta como não salvo.
+        let salva = try #require(await container.pessoaRepository.pessoaSalva("cam-1001"))
+        #expect(salva.resumo?.cota?.centavos == 11_234_018)
+        #expect(salva.resumo?.emendasEmpenhadas == nil)
+        #expect(await container.dinheiroRepository.dinheiroSalvo("cam-1001") == nil)
+
+        _ = try await container.pessoaRepository.revalidarPessoa("cam-1001", politica: .padrao)
+        _ = try await container.dinheiroRepository.revalidarDinheiro("cam-1001", politica: .padrao)
+        #expect(await container.pessoaRepository.pessoaSalva("cam-1001")?.resumo?.emendasEmpenhadas?.centavos == 840_000_000)
+        #expect(await container.dinheiroRepository.dinheiroSalvo("cam-1001")?.emendas?.empenhadas.centavos == 840_000_000)
+
+        #expect(try await database.seguidos().map(\.pessoaId) == ["cam-1002"])
+        #expect(try await database.fila(tipo: "teste").map(\.alvoId) == ["cam-1002"])
+        #expect(try await database.metadado("marca") == "1")
+        #expect(container.ajustes.tema == .escuro)
+        #expect(container.preferenciaDeUF.ufSalva() == "PE")
     }
 
     @Test("Argumentos de launch")

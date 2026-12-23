@@ -22,7 +22,9 @@ struct DinheiroRepositoryTests {
         #expect(dinheiro.cota?.meses.first?.mes == AnoMes(ano: 2027, mes: 1))
         #expect(dinheiro.cota?.meses.last?.mes == AnoMes(ano: 2027, mes: 10))
         #expect(dinheiro.cota?.notasURL == URL(string: "https://www.camara.leg.br"))
-        #expect(dinheiro.emendas?.outros == OutrosMunicipios(municipios: 11, pagas: Dinheiro(centavos: 40_000_000)))
+        #expect(dinheiro.emendas?.outros == OutrosDestinos(destinos: 2, pagas: Dinheiro(centavos: 40_000_000)))
+        #expect(dinheiro.emendas?.porDestino.map(\.uf) == ["PB", "PB", nil])
+        #expect(dinheiro.emendas?.nota == nil)
         #expect(dinheiro.patrimonio?.variacaoPct == 27)
         #expect(dinheiro.fontes.map(\.frequencia) == [.diaria, .semanal, .porEleicao])
         #expect(dinheiro.atualizadoEm == iso("2027-11-19T06:00:00-03:00"))
@@ -103,7 +105,17 @@ struct DinheiroRepositoryTests {
         #expect(DinheiroDaPessoa(dto: dto).cota?.fornecedores.map(\.cpf) == [nil, nil, nil])
     }
 
-    @Test("Payload salvo pela versão anterior (3 blocos, sem cpf) continua legível")
+    @Test("Nota das emendas chega ao domínio; em branco conta como ausente")
+    func notaDasEmendas() throws {
+        let nota = "Inclui 1 emenda reindicada, de autoria original de Carlos Menezes."
+        #expect(DinheiroDaPessoa(dto: try dto("dinheiro_sen-2001.json")).emendas?.nota == nota)
+        let texto = String(decoding: try ContractFixtures.data(named: "dinheiro_sen-2001.json"), as: UTF8.self)
+            .replacingOccurrences(of: nota, with: " ")
+        let emBranco = DinheiroDaPessoa(dto: try JSONDecoder.api.decode(DinheiroDTO.self, from: Data(texto.utf8)))
+        #expect(emBranco.emendas != nil && emBranco.emendas?.nota == nil)
+    }
+
+    @Test("Payload salvo pela versão anterior, sem emendas e sem cpf, continua legível")
     func cacheAntigo() async throws {
         // Texto fixo, no formato que a versão anterior gravava: não gerar com o DTO atual.
         let json = #"""
@@ -111,7 +123,6 @@ struct DinheiroRepositoryTests {
         "cota":{"categorias":[{"centavos":100,"id":"passagens","nome":"Passagens aéreas"}],
         "fornecedores":[{"categoria":"Passagens","centavos":100,"id":"f1","nome":"Agência Voa Mais Ltda","notas":1}],
         "media_mensal_centavos":100,"meses":[{"centavos":100,"mes":"2027-01"}],"notas_total":1,"total_centavos":100},
-        "emendas":{"indicadas_centavos":0,"pagas_centavos":0,"pago_pct":0,"por_municipio":[]},
         "fontes":[],"patrimonio":{"declaracoes":[{"centavos":98000000,"eleicao":2022}]},"pessoa_id":"cam-1001"}
         """#
         let ambiente = try AmbienteDeTeste()
@@ -120,7 +131,7 @@ struct DinheiroRepositoryTests {
         let salvo = try #require(await repo.dinheiroSalvo("cam-1001"))
         #expect(salvo.cota?.total.centavos == 100)
         #expect(salvo.cota?.fornecedores.map(\.cpf) == [nil])
-        #expect(salvo.emendas?.vazia == true)
+        #expect(salvo.emendas == nil)
         #expect(salvo.patrimonio?.declaracoes.count == 1)
     }
 

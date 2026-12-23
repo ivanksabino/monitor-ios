@@ -44,7 +44,7 @@ extension ResumoMandato {
             presencaPct: dto.presencaPct,
             projetosApresentados: dto.projetosApresentados,
             cota: dto.cotaCentavos.map(Dinheiro.init(centavos:)),
-            emendasIndicadas: dto.emendasIndicadasCentavos.map(Dinheiro.init(centavos:))
+            emendasEmpenhadas: dto.emendasEmpenhadasCentavos.map(Dinheiro.init(centavos:))
         )
     }
 }
@@ -55,7 +55,7 @@ extension NumerosMandato {
             presencaUltimas: dto.presencaUltimas,
             cota: dto.cotaCentavos.map(Dinheiro.init(centavos:)),
             emendasPagas: dto.emendasPagasCentavos.map(Dinheiro.init(centavos:)),
-            emendasIndicadas: dto.emendasIndicadasCentavos.map(Dinheiro.init(centavos:)),
+            emendasEmpenhadas: dto.emendasEmpenhadasCentavos.map(Dinheiro.init(centavos:)),
             patrimonioTSE: dto.patrimonioTse.flatMap(Patrimonio.init(dto:)),
             votouComPartidoPct: dto.votouComPartidoPct,
             fontes: dto.fontes ?? []

@@ -9,13 +9,13 @@ func pessoaDeTeste(_ id: Pessoa.ID = "cam-1001", nome: String = "Ana Ribeiro") -
         mandato: Mandato(inicio: 2027, fim: 2031, numero: 1),
         resumo: ResumoMandato(
             ano: 2027, presencaPct: 92, projetosApresentados: 14,
-            cota: Dinheiro(centavos: 11_234_018), emendasIndicadas: Dinheiro(centavos: 840_000_000)
+            cota: Dinheiro(centavos: 11_234_018), emendasEmpenhadas: Dinheiro(centavos: 840_000_000)
         ),
         numeros: NumerosMandato(
             presencaUltimas: Array(repeating: true, count: 20),
             cota: Dinheiro(centavos: 11_234_018),
             emendasPagas: Dinheiro(centavos: 310_000_000),
-            emendasIndicadas: Dinheiro(centavos: 840_000_000),
+            emendasEmpenhadas: Dinheiro(centavos: 840_000_000),
             patrimonioTSE: Patrimonio(ano: 2026, valor: Dinheiro(centavos: 124_000_000)),
             votouComPartidoPct: 94,
             fontes: ["TSE"]

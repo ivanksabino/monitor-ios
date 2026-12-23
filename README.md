@@ -166,7 +166,7 @@ Release falha se o Info.plist tiver `NSAppTransportSecurity`.
   `NumerosMandato`, `Patrimonio`), `PessoaResumo`, `Post` polimórfico (`Post.Tipo` com `.desconhecido(String)`,
   `Post.Bloco` placar / valor em destaque / fonte), `Pagina<Item>` (`PaginaPosts`), `Dinheiro` em centavos.
   Seção Dinheiro: `DinheiroDaPessoa` (o `Dinheiro` do contrato 02; o nome já era do valor em centavos) com `Cota`,
-  `MesCota`, `CategoriaGasto`, `Fornecedor`, `Emendas`, `EmendaMunicipio`, `OutrosMunicipios`, `PatrimonioDeclarado`
+  `MesCota`, `CategoriaGasto`, `Fornecedor`, `Emendas`, `EmendaDestino`, `OutrosDestinos`, `PatrimonioDeclarado`
   (o `Patrimonio` do contrato 02), `DeclaracaoBens`, `FonteDado`, `AnoMes` e `Casa`; `DinheiroRepository`
   (`dinheiroSalvo`, `revalidarDinheiro`, `observarDinheiro`).
   Protocolos `PessoaRepository`, `PostsRepository`, `SeguindoRepository`. Use cases só onde há regra:

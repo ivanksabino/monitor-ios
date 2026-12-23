@@ -21,7 +21,8 @@ extension ExemplosDeDominio {
         fornecedores: [Fornecedor] = [
             Fornecedor(id: "forn-cam-1001-01", nome: "Agência Voa Mais Ltda", categoria: "Passagens", notas: 31, valor: Dinheiro(centavos: 2_970_257)),
         ],
-        emendasIndicadas: Int = 840_000_000,
+        emendasEmpenhadas: Int = 840_000_000,
+        notaEmendas: String? = nil,
         declaracoes: [DeclaracaoBens] = [
             DeclaracaoBens(eleicao: 2022, valor: Dinheiro(centavos: 98_000_000)),
             DeclaracaoBens(eleicao: 2026, valor: Dinheiro(centavos: 124_000_000)),
@@ -53,13 +54,16 @@ extension ExemplosDeDominio {
                 notasURL: semCota ? nil : notasURL
             ),
             emendas: Emendas(
-                indicadas: Dinheiro(centavos: emendasIndicadas),
-                pagas: Dinheiro(centavos: emendasIndicadas == 0 ? 0 : 310_000_000),
-                pagoPct: emendasIndicadas == 0 ? 0 : 37,
-                porMunicipio: emendasIndicadas == 0 ? [] : [
-                    EmendaMunicipio(ibge: "2507507", municipio: "João Pessoa", area: "saúde", pagas: Dinheiro(centavos: 120_000_000)),
+                empenhadas: Dinheiro(centavos: emendasEmpenhadas),
+                pagas: Dinheiro(centavos: emendasEmpenhadas == 0 ? 0 : 310_000_000),
+                pagoPct: emendasEmpenhadas == 0 ? 0 : 37,
+                porDestino: emendasEmpenhadas == 0 ? [] : [
+                    EmendaDestino(uf: "PB", nome: "Paraíba", area: "saúde", pagas: Dinheiro(centavos: 240_000_000)),
+                    EmendaDestino(uf: "PB", nome: "Paraíba", area: "educação", pagas: Dinheiro(centavos: 20_000_000)),
+                    EmendaDestino(uf: nil, nome: "Vários estados", area: "assistência social", pagas: Dinheiro(centavos: 10_000_000)),
                 ],
-                outros: emendasIndicadas == 0 ? nil : OutrosMunicipios(municipios: 11, pagas: Dinheiro(centavos: 40_000_000))
+                outros: emendasEmpenhadas == 0 ? nil : OutrosDestinos(destinos: 2, pagas: Dinheiro(centavos: 40_000_000)),
+                nota: notaEmendas
             ),
             patrimonio: PatrimonioDeclarado(declaracoes: declaracoes, variacaoPct: declaracoes.count < 2 ? nil : variacaoPct),
             fontes: [
@@ -73,7 +77,7 @@ extension ExemplosDeDominio {
 
     /// Seção sem nenhum dado (fixture `dinheiro_cam-1001_vazio`).
     public static func dinheiroVazio(_ id: Pessoa.ID = "cam-1001") -> DinheiroDaPessoa {
-        dinheiro(id, meses: [], emendasIndicadas: 0, declaracoes: [])
+        dinheiro(id, meses: [], emendasEmpenhadas: 0, declaracoes: [])
     }
 }
 

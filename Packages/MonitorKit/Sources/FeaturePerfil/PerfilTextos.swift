@@ -81,7 +81,7 @@ enum PerfilTextos {
                     ?? L10n.tr("perfil.resumo.cota.label.sem_ano \(porExtenso)")
             ))
         }
-        if let emendas = resumo.emendasIndicadas {
+        if let emendas = resumo.emendasEmpenhadas {
             stats.append(Stat(
                 chave: "emendas",
                 valor: FormatoDinheiro.compacto(centavos: emendas.centavos),
@@ -126,15 +126,15 @@ enum PerfilTextos {
                     ?? L10n.tr("perfil.numeros.cota.label.sem_ano \(porExtenso)")
             ))
         }
-        // A linha é das pagas: sem as indicadas mostra só esse valor; só com as indicadas, some.
+        // A linha é das pagas: sem as empenhadas mostra só esse valor; só com as empenhadas, some.
         if let pagas = numeros.emendasPagas?.centavos {
             let compacto = FormatoDinheiro.compacto(centavos: pagas)
             let porExtenso = FormatoDinheiro.porExtenso(centavos: pagas)
-            let indicadas = numeros.emendasIndicadas?.centavos
+            let empenhadas = numeros.emendasEmpenhadas?.centavos
             linhas.append(LinhaDeDado(
                 chave: L10n.tr("perfil.numeros.emendas.chave"),
-                valor: indicadas.map { L10n.tr("perfil.numeros.emendas.valor \(compacto) \(FormatoDinheiro.compacto(centavos: $0))") } ?? compacto,
-                label: indicadas.map { L10n.tr("perfil.numeros.emendas.label \(porExtenso) \(FormatoDinheiro.porExtenso(centavos: $0))") }
+                valor: empenhadas.map { L10n.tr("perfil.numeros.emendas.valor \(compacto) \(FormatoDinheiro.compacto(centavos: $0))") } ?? compacto,
+                label: empenhadas.map { L10n.tr("perfil.numeros.emendas.label \(porExtenso) \(FormatoDinheiro.porExtenso(centavos: $0))") }
                     ?? L10n.tr("perfil.numeros.emendas.label.so_pagas \(porExtenso)")
             ))
         }

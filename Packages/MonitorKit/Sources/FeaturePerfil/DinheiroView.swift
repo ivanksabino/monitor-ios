@@ -248,9 +248,9 @@ struct DinheiroView: View {
             if emendas.vazia {
                 texto(DinheiroTextos.emendasVazio(ano: ano), id: "dinheiro_emendas_vazio", estilo: .body, cor: DSColor.textBody)
             } else {
-                IndicadoEPago(
-                    indicado: destaque(DinheiroTextos.indicouRotulo, emendas.indicadas, label: DinheiroTextos.indicadasFalado(emendas))
-                        .accessibilityIdentifier("dinheiro_emendas_indicadas"),
+                EmpenhadoEPago(
+                    empenhado: destaque(DinheiroTextos.empenhadoRotulo, emendas.empenhadas, label: DinheiroTextos.empenhadasFalado(emendas))
+                        .accessibilityIdentifier("dinheiro_emendas_empenhadas"),
                     pago: destaque(DinheiroTextos.pagoRotulo, emendas.pagas, label: DinheiroTextos.pagasFalado(emendas))
                         .accessibilityIdentifier("dinheiro_emendas_pagas")
                 )
@@ -264,16 +264,19 @@ struct DinheiroView: View {
                 .accessibilityIdentifier("dinheiro_emendas_progresso")
                 texto(DinheiroTextos.legendaEmendas(emendas), id: "dinheiro_emendas_legenda", estilo: .caption, cor: DSColor.textMuted)
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(DinheiroTextos.municipios(emendas), id: \.id) { linha in
+                    ForEach(DinheiroTextos.destinos(emendas), id: \.id) { linha in
                         ValueRow(title: linha.titulo, value: linha.valor, showsDivider: true, accessibilityLabel: linha.label)
                             .accessibilityIdentifier(linha.id == DinheiroTextos.idOutros ? "dinheiro_emendas_outros" : "dinheiro_emenda_\(linha.id)")
                     }
                 }
             }
+            if let nota = emendas.nota {
+                texto(nota, id: "dinheiro_emendas_nota", estilo: .caption, cor: DSColor.textMuted)
+            }
         }
     }
 
-    /// "Indicou **R$ 8,4 mi**": um elemento, valor primeiro no label (D-22).
+    /// "Empenhado **R$ 8,4 mi**": um elemento, valor primeiro no label (D-22).
     private func destaque(_ rotulo: String, _ valor: Dinheiro, label: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: DSSpace.xs) {
             Text(verbatim: rotulo)
@@ -368,19 +371,19 @@ private struct Card<Content: View>: View {
     }
 }
 
-/// "Indicou | Já pago" lado a lado; empilha em tamanho de acessibilidade ou quando não cabe.
-private struct IndicadoEPago<Indicado: View, Pago: View>: View {
-    let indicado: Indicado
+/// "Empenhado | Já pago" lado a lado; empilha em tamanho de acessibilidade ou quando não cabe.
+private struct EmpenhadoEPago<Empenhado: View, Pago: View>: View {
+    let empenhado: Empenhado
     let pago: Pago
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: DSSpace.xs) { indicado; pago }
+            VStack(alignment: .leading, spacing: DSSpace.xs) { empenhado; pago }
         } else {
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline) { indicado; Spacer(minLength: DSSpace.md); pago }
-                VStack(alignment: .leading, spacing: DSSpace.xs) { indicado; pago }
+                HStack(alignment: .firstTextBaseline) { empenhado; Spacer(minLength: DSSpace.md); pago }
+                VStack(alignment: .leading, spacing: DSSpace.xs) { empenhado; pago }
             }
         }
     }

@@ -235,13 +235,14 @@ struct PerfilViewA11yTests {
 
     @Test("Resumo parcial: o card ausente não vira parada; o zero real fica")
     func resumoParcial() async throws {
-        let (window, nos) = try await montarDoCache(#","resumo":{"ano":2027,"presenca_pct":0,"emendas_indicadas_centavos":840000000}"#)
+        let (window, nos) = try await montarDoCache(#","resumo":{"ano":2027,"presenca_pct":0,"emendas_empenhadas_centavos":840000000}"#)
         defer { window.isHidden = true }
         let conteudo = try conteudoDoSegmento(nos)
         #expect(conteudo.count == 3, "\(conteudo)")   // h2 oculto + 2 cards
         #expect(conteudo.filter(\.cabecalho).map(\.label) == ["Resumo do mandato em 2027"])
         #expect(conteudo.map(\.id).filter { $0.hasPrefix("perfil_stat_") } == ["perfil_stat_presenca", "perfil_stat_emendas"])
         #expect(no("perfil_stat_presenca", em: nos)?.label == "0% de presença")
+        #expect(no("perfil_stat_emendas", em: nos)?.label == "8,4 milhões de reais em emendas empenhadas")
     }
 
     @Test("Em números parcial: só as linhas com dado, sem grade e sem rodapé de fontes")

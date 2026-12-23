@@ -62,36 +62,40 @@ public struct DinheiroDTO: Codable, Sendable, Hashable {
         }
     }
 
-    public struct MunicipioDTO: Codable, Sendable, Hashable {
-        public let ibge: String
-        public let municipio: String
+    /// Par estado + área: a mesma `uf` pode vir em mais de um item (D-47).
+    public struct DestinoDTO: Codable, Sendable, Hashable {
+        /// `null` quando o destino não é um estado ("Vários estados").
+        public let uf: String?
+        public let nome: String
         public let area: String
         public let pagasCentavos: Int
     }
 
     public struct OutrosDTO: Codable, Sendable, Hashable {
-        public let municipios: Int
+        public let destinos: Int
         public let pagasCentavos: Int
     }
 
     public struct EmendasDTO: Codable, Sendable, Hashable {
-        public let indicadasCentavos: Int
+        public let empenhadasCentavos: Int
         public let pagasCentavos: Int
         public let pagoPct: Int
-        public let porMunicipio: [MunicipioDTO]
+        public let porDestino: [DestinoDTO]
         public let outros: OutrosDTO?
+        public let nota: String?
 
         private enum CodingKeys: String, CodingKey {
-            case indicadasCentavos, pagasCentavos, pagoPct, porMunicipio, outros
+            case empenhadasCentavos, pagasCentavos, pagoPct, porDestino, outros, nota
         }
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            indicadasCentavos = try container.decode(Int.self, forKey: .indicadasCentavos)
+            empenhadasCentavos = try container.decode(Int.self, forKey: .empenhadasCentavos)
             pagasCentavos = try container.decode(Int.self, forKey: .pagasCentavos)
             pagoPct = try container.decodeIfPresent(Int.self, forKey: .pagoPct) ?? 0
-            porMunicipio = try container.decodeListaTolerante(MunicipioDTO.self, forKey: .porMunicipio)
+            porDestino = try container.decodeListaTolerante(DestinoDTO.self, forKey: .porDestino)
             outros = try? container.decodeIfPresent(OutrosDTO.self, forKey: .outros)
+            nota = try container.decodeIfPresent(String.self, forKey: .nota)
         }
     }
 

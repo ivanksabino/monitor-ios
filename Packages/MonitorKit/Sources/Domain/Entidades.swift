@@ -53,14 +53,14 @@ public struct ResumoMandato: Sendable, Hashable {
     public let presencaPct: Int?
     public let projetosApresentados: Int?
     public let cota: Dinheiro?
-    public let emendasIndicadas: Dinheiro?
+    public let emendasEmpenhadas: Dinheiro?
 
-    public init(ano: Int?, presencaPct: Int?, projetosApresentados: Int?, cota: Dinheiro?, emendasIndicadas: Dinheiro?) {
+    public init(ano: Int?, presencaPct: Int?, projetosApresentados: Int?, cota: Dinheiro?, emendasEmpenhadas: Dinheiro?) {
         self.ano = ano
         self.presencaPct = presencaPct
         self.projetosApresentados = projetosApresentados
         self.cota = cota
-        self.emendasIndicadas = emendasIndicadas
+        self.emendasEmpenhadas = emendasEmpenhadas
     }
 }
 
@@ -82,7 +82,7 @@ public struct NumerosMandato: Sendable, Hashable {
     public let presencaUltimas: [Bool]?
     public let cota: Dinheiro?
     public let emendasPagas: Dinheiro?
-    public let emendasIndicadas: Dinheiro?
+    public let emendasEmpenhadas: Dinheiro?
     public let patrimonioTSE: Patrimonio?
     public let votouComPartidoPct: Int?
     public let fontes: [String]
@@ -91,7 +91,7 @@ public struct NumerosMandato: Sendable, Hashable {
         presencaUltimas: [Bool]?,
         cota: Dinheiro?,
         emendasPagas: Dinheiro?,
-        emendasIndicadas: Dinheiro?,
+        emendasEmpenhadas: Dinheiro?,
         patrimonioTSE: Patrimonio?,
         votouComPartidoPct: Int?,
         fontes: [String]
@@ -99,7 +99,7 @@ public struct NumerosMandato: Sendable, Hashable {
         self.presencaUltimas = presencaUltimas
         self.cota = cota
         self.emendasPagas = emendasPagas
-        self.emendasIndicadas = emendasIndicadas
+        self.emendasEmpenhadas = emendasEmpenhadas
         self.patrimonioTSE = patrimonioTSE
         self.votouComPartidoPct = votouComPartidoPct
         self.fontes = fontes

@@ -52,8 +52,8 @@ public struct StatCard: View {
             StatCard(value: "14", caption: "projetos apresentados")
             StatCard(value: FormatoDinheiro.compacto(centavos: 11_234_018), caption: "da cota em 2027",
                      accessibilityLabel: "\(FormatoDinheiro.porExtenso(centavos: 11_234_018)) da cota em 2027")
-            StatCard(value: FormatoDinheiro.compacto(centavos: 840_000_000), caption: "em emendas indicadas",
-                     accessibilityLabel: "\(FormatoDinheiro.porExtenso(centavos: 840_000_000)) em emendas indicadas")
+            StatCard(value: FormatoDinheiro.compacto(centavos: 840_000_000), caption: "em emendas empenhadas",
+                     accessibilityLabel: "\(FormatoDinheiro.porExtenso(centavos: 840_000_000)) em emendas empenhadas")
         }
         .padding()
     }

@@ -10,7 +10,7 @@ import SwiftUI
 ///
 /// - **Decorativa** (`accessibilityLabel == nil`): fora da árvore (barra de categoria; o percentual está no
 ///   label da linha).
-/// - **Informativa** (com label): um elemento **imagem** ("37% das emendas indicadas já foram pagas").
+/// - **Informativa** (com label): um elemento **imagem** ("37% do valor empenhado em emendas já foi pago").
 /// Cor nunca sozinha: o percentual também está no texto ao lado.
 public struct ProportionBar: View {
     public enum Fill: Sendable {
@@ -72,7 +72,7 @@ public struct ProportionBar: View {
 
 // MARK: - ValueRow
 
-/// Linha nome → valor (categoria, fornecedor, município). **Uma parada por linha**, na ordem
+/// Linha nome → valor (categoria, fornecedor, destino). **Uma parada por linha**, na ordem
 /// rótulo → descrição → valor (a11y-nativo §9): "Passagens aéreas, 48,1 mil reais, 43% da cota".
 /// A barra de proporção dentro dela é decorativa. Em tamanho de acessibilidade (ou quando não cabe), o valor
 /// desce para baixo do nome.
@@ -499,7 +499,7 @@ public struct MonthBarChart: View {
                     ValueRow(title: "Agência Voa Mais Ltda", titleBold: true, detail: "Passagens · 31 notas", value: "R$ 29,7 mil",
                              showsDivider: true, accessibilityLabel: "Agência Voa Mais Ltda, passagens, 31 notas, 29,7 mil reais")
                     ExternalLinkRow("Ver as 214 notas na Câmara") {}
-                    ProportionBar(fraction: 0.37, height: 12, track: .segment, accessibilityLabel: "37% das emendas indicadas já foram pagas")
+                    ProportionBar(fraction: 0.37, height: 12, track: .segment, accessibilityLabel: "37% do valor empenhado em emendas já foi pago")
                     AdaptiveGrid {
                         ValueTile(caption: "Eleição 2022", value: "R$ 980 mil", accessibilityLabel: "980 mil reais, declarado ao TSE na eleição de 2022")
                         ValueTile(caption: "Eleição 2026", value: "R$ 1,24 mi", accessibilityLabel: "1,24 milhão de reais, declarado ao TSE na eleição de 2026")

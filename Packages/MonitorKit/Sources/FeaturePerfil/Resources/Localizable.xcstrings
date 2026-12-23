@@ -326,7 +326,7 @@
       }
     },
     "dinheiro.emenda.label %@ %@ %@" : {
-      "comment" : "Linha de município falada (D-28, valor pago). Ex.: João Pessoa, saúde, 1,2 milhão de reais pagos",
+      "comment" : "Linha de destino falada (estado + área, valor pago). Ex.: Paraíba, saúde, 2,4 milhões de reais pagos",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -338,7 +338,7 @@
       }
     },
     "dinheiro.emenda.titulo %@ %@" : {
-      "comment" : "Linha de município. Ex.: João Pessoa · saúde",
+      "comment" : "Linha de destino (estado + área). Ex.: Paraíba · saúde",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -349,26 +349,26 @@
         }
       }
     },
-    "dinheiro.emendas.indicadas.label %@" : {
-      "comment" : "D-22. Ex.: 8,4 milhões de reais, indicados em emendas",
+    "dinheiro.emendas.empenhadas.label %@" : {
+      "comment" : "D-22. Ex.: 8,4 milhões de reais, empenhados em emendas",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, indicados em emendas"
+            "value" : "%@, empenhados em emendas"
           }
         }
       }
     },
-    "dinheiro.emendas.indicou" : {
-      "comment" : "Rótulo antes do valor indicado",
+    "dinheiro.emendas.empenhado" : {
+      "comment" : "Rótulo antes do valor empenhado",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indicou"
+            "value" : "Empenhado"
           }
         }
       }
@@ -410,7 +410,7 @@
       }
     },
     "dinheiro.emendas.outros %lld" : {
-      "comment" : "Última linha de municípios",
+      "comment" : "Última linha de destinos",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -419,19 +419,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Outro %lld município"
+                  "value" : "Outro destino"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Outros %lld municípios"
+                  "value" : "Outros %lld destinos"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Outros %lld municípios"
+                  "value" : "Outros %lld destinos"
                 }
               }
             }
@@ -440,7 +440,7 @@
       }
     },
     "dinheiro.emendas.outros.label %@ %@" : {
-      "comment" : "Última linha de municípios falada. Ex.: Outros 11 municípios, 400 mil reais pagos",
+      "comment" : "Última linha de destinos falada. Ex.: Outros 2 destinos, 400 mil reais pagos",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -482,7 +482,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld%% das emendas indicadas já foram pagas"
+            "value" : "%lld%% do valor empenhado em emendas já foi pago"
           }
         }
       }
@@ -500,13 +500,13 @@
       }
     },
     "dinheiro.emendas.vazio %@" : {
-      "comment" : "Card de emendas sem nada indicado",
+      "comment" : "Card de emendas sem nada empenhado",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhuma emenda indicada em %@."
+            "value" : "Nenhuma emenda empenhada em %@."
           }
         }
       }
@@ -1166,19 +1166,19 @@
       }
     },
     "perfil.numeros.emendas.label %@ %@" : {
-      "comment" : "Nome acessível da linha de emendas. Ex.: Emendas pagas: 3,1 milhões de reais de 8,4 milhões de reais indicados",
+      "comment" : "Nome acessível da linha de emendas. Ex.: Emendas pagas: 3,1 milhões de reais de 8,4 milhões de reais empenhados",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Emendas pagas: %1$@ de %2$@ indicados"
+            "value" : "Emendas pagas: %1$@ de %2$@ empenhados"
           }
         }
       }
     },
     "perfil.numeros.emendas.valor %@ %@" : {
-      "comment" : "Valor visual: pagas / indicadas. Ex.: R$ 3,1 mi / R$ 8,4 mi",
+      "comment" : "Valor visual: pagas / empenhadas. Ex.: R$ 3,1 mi / R$ 8,4 mi",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
@@ -1364,13 +1364,13 @@
       }
     },
     "perfil.resumo.emendas.label %@" : {
-      "comment" : "Nome acessível do card de emendas. Ex.: 8,4 milhões de reais em emendas indicadas",
+      "comment" : "Nome acessível do card de emendas. Ex.: 8,4 milhões de reais em emendas empenhadas",
       "extractionState" : "manual",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ em emendas indicadas"
+            "value" : "%@ em emendas empenhadas"
           }
         }
       }
@@ -1382,7 +1382,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "em emendas indicadas"
+            "value" : "em emendas empenhadas"
           }
         }
       }

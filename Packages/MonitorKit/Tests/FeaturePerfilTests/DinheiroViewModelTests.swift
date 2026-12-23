@@ -147,7 +147,7 @@ struct DinheiroViewModelTests {
 
     // MARK: - Vazios
 
-    @Test("Vazio: cota sem meses, nada indicado e nenhuma declaração")
+    @Test("Vazio: cota sem meses, nada empenhado e nenhuma declaração")
     func vazio() async {
         let cenario = CenarioDinheiro(rede: .success(ExemplosDeDominio.dinheiroVazio()))
         await cenario.viewModel.send(.apareceu)

@@ -180,7 +180,7 @@ enum DinheiroTextos {
     // MARK: Emendas
 
     static var tituloEmendas: String { L10n.tr("dinheiro.emendas.titulo") }
-    static var indicouRotulo: String { L10n.tr("dinheiro.emendas.indicou") }
+    static var empenhadoRotulo: String { L10n.tr("dinheiro.emendas.empenhado") }
     static var pagoRotulo: String { L10n.tr("dinheiro.emendas.pago") }
     static func valorVisual(_ valor: Dinheiro) -> String { visual(valor) }
 
@@ -188,9 +188,9 @@ enum DinheiroTextos {
         L10n.tr("dinheiro.emendas.vazio \(self.ano(ano))")
     }
 
-    /// D-22, valor primeiro: "8,4 milhões de reais, indicados em emendas".
-    static func indicadasFalado(_ emendas: Emendas) -> String {
-        L10n.tr("dinheiro.emendas.indicadas.label \(falado(emendas.indicadas))")
+    /// D-22, valor primeiro: "8,4 milhões de reais, empenhados em emendas".
+    static func empenhadasFalado(_ emendas: Emendas) -> String {
+        L10n.tr("dinheiro.emendas.empenhadas.label \(falado(emendas.empenhadas))")
     }
 
     /// D-22: "3,1 milhões de reais, já pagos".
@@ -198,7 +198,7 @@ enum DinheiroTextos {
         L10n.tr("dinheiro.emendas.pagas.label \(falado(emendas.pagas))")
     }
 
-    /// "37% das emendas indicadas já foram pagas".
+    /// "37% do valor empenhado em emendas já foi pago".
     static func progressoFalado(_ emendas: Emendas) -> String {
         L10n.tr("dinheiro.emendas.progresso.label \(emendas.pagoPct)")
     }
@@ -212,20 +212,21 @@ enum DinheiroTextos {
         }
     }
 
-    /// Municípios (D-28: somam o **pago**) + "Outros N municípios".
-    static func municipios(_ emendas: Emendas) -> [Linha] {
-        var linhas = emendas.porMunicipio.map { municipio in
+    /// Destinos (estado + área, valor **pago**) + "Outros N destinos". O mesmo estado pode se repetir: o id da linha
+    /// é a posição, a partir de 1 (D-47).
+    static func destinos(_ emendas: Emendas) -> [Linha] {
+        var linhas = emendas.porDestino.enumerated().map { posicao, destino in
             Linha(
-                id: municipio.ibge,
-                titulo: L10n.tr("dinheiro.emenda.titulo \(municipio.municipio) \(municipio.area)"),
+                id: "\(posicao + 1)",
+                titulo: L10n.tr("dinheiro.emenda.titulo \(destino.nome) \(destino.area)"),
                 detalhe: nil,
-                valor: visual(municipio.pagas),
-                label: L10n.tr("dinheiro.emenda.label \(municipio.municipio) \(municipio.area) \(falado(municipio.pagas))"),
+                valor: visual(destino.pagas),
+                label: L10n.tr("dinheiro.emenda.label \(destino.nome) \(destino.area) \(falado(destino.pagas))"),
                 fracao: nil
             )
         }
         if let outros = emendas.outros {
-            let titulo = L10n.tr("dinheiro.emendas.outros \(outros.municipios)")
+            let titulo = L10n.tr("dinheiro.emendas.outros \(outros.destinos)")
             linhas.append(Linha(
                 id: idOutros,
                 titulo: titulo,
@@ -238,7 +239,7 @@ enum DinheiroTextos {
         return linhas
     }
 
-    /// Id da linha "Outros N municípios" (testID `dinheiro_emendas_outros`).
+    /// Id da linha "Outros N destinos" (testID `dinheiro_emendas_outros`).
     static let idOutros = "outros"
 
     // MARK: Patrimônio

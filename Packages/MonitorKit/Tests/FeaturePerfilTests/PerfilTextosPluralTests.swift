@@ -12,7 +12,7 @@ struct PerfilTextosPluralTests {
         let base = try #require(ExemplosDeDominio.pessoa().resumo)
         let resumo = ResumoMandato(
             ano: base.ano, presencaPct: base.presencaPct, projetosApresentados: quantidade,
-            cota: base.cota, emendasIndicadas: base.emendasIndicadas
+            cota: base.cota, emendasEmpenhadas: base.emendasEmpenhadas
         )
         return try #require(PerfilTextos.stats(resumo).first { $0.chave == "projetos" })
     }

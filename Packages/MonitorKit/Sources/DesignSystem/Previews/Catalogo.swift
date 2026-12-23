@@ -34,7 +34,7 @@ struct CatalogoDesignSystem: View {
                     StatCard(value: "92%", caption: "de presença")
                     StatCard(value: "14", caption: "projetos apresentados")
                     StatCard(value: FormatoDinheiro.compacto(centavos: 11_234_018), caption: "da cota em 2027")
-                    StatCard(value: FormatoDinheiro.compacto(centavos: 840_000_000), caption: "em emendas indicadas")
+                    StatCard(value: FormatoDinheiro.compacto(centavos: 840_000_000), caption: "em emendas empenhadas")
                 }
                 DataCard {
                     PresenceGrid((1...20).map { $0 != 6 && $0 != 15 }, titulo: "Presença · últimos 20 dias com sessão")

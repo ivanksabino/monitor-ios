@@ -110,8 +110,8 @@ struct PostCardTests {
 
     @Test("Valor em destaque lido por extenso, vírgula e o rótulo (D-22)")
     func valorDestaque() {
-        #expect(PostCardAccessibility.blocoLabel(.valorDestaque(centavos: 840_000_000, rotulo: "em emendas indicadas"))
-            == "8,4 milhões de reais, em emendas indicadas")
+        #expect(PostCardAccessibility.blocoLabel(.valorDestaque(centavos: 840_000_000, rotulo: "em emendas empenhadas"))
+            == "8,4 milhões de reais, em emendas empenhadas")
         // BUG-008: abaixo de R$ 100 mil o valor vai inteiro, sem "13 mil".
         #expect(PostCardAccessibility.blocoLabel(.valorDestaque(centavos: 1_290_000, rotulo: "gasto"))
             == "12.900 reais, gasto")

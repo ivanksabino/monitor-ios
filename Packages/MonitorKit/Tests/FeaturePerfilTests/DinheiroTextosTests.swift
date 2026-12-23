@@ -89,27 +89,39 @@ struct DinheiroTextosTests {
         #expect(DinheiroTextos.verNotas(total: 1, casa: .camara) == "Ver a 1 nota na Câmara")
     }
 
-    @Test("Emendas: destaques D-22, progresso, legenda por faixa e municípios pagos (D-28)")
+    @Test("Emendas: destaques D-22, progresso, legenda por faixa e destinos pagos (D-47)")
     func emendas() throws {
         let emendas = try #require(ana.emendas)
-        #expect(DinheiroTextos.valorVisual(emendas.indicadas) == "R$ 8,4 mi")
-        #expect(DinheiroTextos.indicadasFalado(emendas) == "8,4 milhões de reais, indicados em emendas")
+        #expect(DinheiroTextos.valorVisual(emendas.empenhadas) == "R$ 8,4 mi")
+        #expect(DinheiroTextos.empenhadasFalado(emendas) == "8,4 milhões de reais, empenhados em emendas")
         #expect(DinheiroTextos.pagasFalado(emendas) == "3,1 milhões de reais, já pagos")
-        #expect(DinheiroTextos.progressoFalado(emendas) == "37% das emendas indicadas já foram pagas")
+        #expect(DinheiroTextos.progressoFalado(emendas) == "37% do valor empenhado em emendas já foi pago")
         #expect(DinheiroTextos.legendaEmendas(emendas) == "37% pago. O resto depende do governo federal liberar.")
-        let zero = Emendas(indicadas: Dinheiro(centavos: 1), pagas: Dinheiro(centavos: 0), pagoPct: 0, porMunicipio: [], outros: nil)
+        let zero = Emendas(empenhadas: Dinheiro(centavos: 1), pagas: Dinheiro(centavos: 0), pagoPct: 0, porDestino: [], outros: nil)
         #expect(DinheiroTextos.legendaEmendas(zero) == "Nada pago ainda. O pagamento depende do governo federal liberar.")
-        let tudo = Emendas(indicadas: Dinheiro(centavos: 1), pagas: Dinheiro(centavos: 1), pagoPct: 100, porMunicipio: [], outros: nil)
+        let tudo = Emendas(empenhadas: Dinheiro(centavos: 1), pagas: Dinheiro(centavos: 1), pagoPct: 100, porDestino: [], outros: nil)
         #expect(DinheiroTextos.legendaEmendas(tudo) == "Tudo pago.")
 
-        let municipios = DinheiroTextos.municipios(emendas)
-        #expect(municipios[0].titulo == "João Pessoa · saúde")
-        #expect(municipios[0].valor == "R$ 1,2 mi")
-        #expect(municipios[0].label == "João Pessoa, saúde, 1,2 milhão de reais pagos")
-        #expect(municipios[1].id == DinheiroTextos.idOutros)
-        #expect(municipios[1].titulo == "Outros 11 municípios")
-        #expect(municipios[1].valor == "R$ 400 mil")
-        #expect(municipios[1].label == "Outros 11 municípios, 400 mil reais pagos")
+        // O mesmo estado se repete (saúde e educação): o id é a posição. Destino sem UF mostra o nome igual.
+        let destinos = DinheiroTextos.destinos(emendas)
+        #expect(destinos.map(\.id) == ["1", "2", "3", DinheiroTextos.idOutros])
+        #expect(destinos.map(\.titulo)
+            == ["Paraíba · saúde", "Paraíba · educação", "Vários estados · assistência social", "Outros 2 destinos"])
+        #expect(destinos.map(\.valor) == ["R$ 2,4 mi", "R$ 200 mil", "R$ 100 mil", "R$ 400 mil"])
+        #expect(destinos.map(\.label) == [
+            "Paraíba, saúde, 2,4 milhões de reais pagos", "Paraíba, educação, 200 mil reais pagos",
+            "Vários estados, assistência social, 100 mil reais pagos", "Outros 2 destinos, 400 mil reais pagos",
+        ])
+    }
+
+    @Test("Emendas: um destino restante é \"Outro destino\", sem número")
+    func outroDestino() {
+        let emendas = Emendas(
+            empenhadas: Dinheiro(centavos: 1), pagas: Dinheiro(centavos: 1), pagoPct: 100, porDestino: [],
+            outros: OutrosDestinos(destinos: 1, pagas: Dinheiro(centavos: 40_000_000))
+        )
+        #expect(DinheiroTextos.destinos(emendas).map(\.titulo) == ["Outro destino"])
+        #expect(DinheiroTextos.destinos(emendas).map(\.label) == ["Outro destino, 400 mil reais pagos"])
     }
 
     @Test("Patrimônio: valor primeiro (D-22), variação e gênero do cargo")
@@ -154,7 +166,7 @@ struct DinheiroTextosTests {
         #expect(DinheiroTextos.tituloCota(ano: 2027) == "Cota parlamentar em 2027")
         #expect(DinheiroTextos.vazio(ano: 2027) == "Ainda não há dados de dinheiro desta pessoa em 2027.")
         #expect(DinheiroTextos.cotaVazia(ano: 2027) == "Nenhum gasto da cota registrado em 2027 até agora.")
-        #expect(DinheiroTextos.emendasVazio(ano: 2027) == "Nenhuma emenda indicada em 2027.")
+        #expect(DinheiroTextos.emendasVazio(ano: 2027) == "Nenhuma emenda empenhada em 2027.")
         #expect(DinheiroTextos.patrimonioVazio == "Nenhuma declaração de bens encontrada no TSE.")
         #expect(DinheiroTextos.mensagemErro == "Não foi possível carregar os dados de dinheiro.")
         #expect(DinheiroTextos.carregando == "Carregando dinheiro")

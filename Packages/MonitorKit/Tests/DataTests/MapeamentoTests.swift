@@ -19,12 +19,13 @@ struct MapeamentoTests {
         #expect(pessoa.mandato == Mandato(inicio: 2027, fim: 2031, numero: 1))
         #expect(pessoa.resumo == ResumoMandato(
             ano: 2027, presencaPct: 92, projetosApresentados: 14,
-            cota: Dinheiro(centavos: 11_234_018), emendasIndicadas: Dinheiro(centavos: 840_000_000)
+            cota: Dinheiro(centavos: 11_234_018), emendasEmpenhadas: Dinheiro(centavos: 840_000_000)
         ))
         let numeros = try #require(pessoa.numeros)
         #expect(pessoa.resumo?.cota?.reais == Decimal(string: "112340.18"))
         #expect(numeros.presencaUltimas?.filter { $0 }.count == 18)
         #expect(numeros.emendasPagas == Dinheiro(centavos: 310_000_000))
+        #expect(numeros.emendasEmpenhadas == Dinheiro(centavos: 840_000_000))
         #expect(numeros.patrimonioTSE == Patrimonio(ano: 2026, valor: Dinheiro(centavos: 124_000_000)))
         #expect(numeros.votouComPartidoPct == 94)
         #expect(numeros.fontes == ["Câmara dos Deputados", "TSE", "Portal da Transparência"])
@@ -117,10 +118,10 @@ struct MapeamentoTests {
         let dto = try dto(#","resumo":{"ano":2027,"projetos_apresentados":0,"cota_centavos":0},"numeros":{"votou_com_partido_pct":0,"patrimonio_tse":{"ano":2026}}"#)
         let pessoa = try Pessoa(dto: dto)
         #expect(pessoa.resumo == ResumoMandato(
-            ano: 2027, presencaPct: nil, projetosApresentados: 0, cota: Dinheiro(centavos: 0), emendasIndicadas: nil
+            ano: 2027, presencaPct: nil, projetosApresentados: 0, cota: Dinheiro(centavos: 0), emendasEmpenhadas: nil
         ))
         #expect(pessoa.numeros == NumerosMandato(
-            presencaUltimas: nil, cota: nil, emendasPagas: nil, emendasIndicadas: nil,
+            presencaUltimas: nil, cota: nil, emendasPagas: nil, emendasEmpenhadas: nil,
             patrimonioTSE: nil, votouComPartidoPct: 0, fontes: []
         ))
         #expect(try PessoaRecord(dto: dto, salvoEm: .distantPast).pessoa() == pessoa)
@@ -131,7 +132,14 @@ struct MapeamentoTests {
         // Texto literal gravado antes da D-39 (chaves ordenadas, snake_case): não é gerado pelo encoder de hoje.
         let dados = #"{"atualizado_em":"2027-03-12T21:40:00Z","cargo":"deputada_federal","em_exercicio":true,"id":"cam-1001","iniciais":"AR","mandato":{"fim":2031,"inicio":2027,"numero":1},"nome":"Ana Ribeiro","numeros":{"cota_centavos":11234018,"emendas_indicadas_centavos":840000000,"emendas_pagas_centavos":310000000,"fontes":["Câmara dos Deputados","TSE","Portal da Transparência"],"patrimonio_tse":{"ano":2026,"centavos":124000000},"presenca_ultimas":[true,true,true,true,true,false,true,true,true,true,true,true,true,true,false,true,true,true,true,true],"votou_com_partido_pct":94},"partido":"PEX","resumo":{"ano":2027,"cota_centavos":11234018,"emendas_indicadas_centavos":840000000,"presenca_pct":92,"projetos_apresentados":14},"uf":"PB"}"#
         let registro = PessoaRecord(id: "cam-1001", nome: "Ana Ribeiro", dados: dados, atualizadoEm: .distantPast, salvoEm: .distantPast)
-        #expect(try registro.pessoa() == Pessoa(dto: Fixture.pessoaDTO("cam-1001")))
+        let salva = try registro.pessoa()
+        // D-47: a chave antiga das emendas não é lida; o total some (D-39) até a próxima atualização. O resto fica.
+        #expect(salva.resumo == ResumoMandato(
+            ano: 2027, presencaPct: 92, projetosApresentados: 14, cota: Dinheiro(centavos: 11_234_018), emendasEmpenhadas: nil
+        ))
+        #expect(salva.numeros?.emendasEmpenhadas == nil)
+        #expect(salva.numeros?.emendasPagas == Dinheiro(centavos: 310_000_000))
+        #expect(try salva.resumida == Pessoa(dto: Fixture.pessoaDTO("cam-1001")).resumida)
     }
 
     @Test("Ida e volta pelo cache: registro do banco devolve a mesma entidade, inclusive tipo desconhecido")

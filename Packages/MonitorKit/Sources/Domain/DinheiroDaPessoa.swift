@@ -5,7 +5,7 @@ import Foundation
 // O contrato chama a entidade de `Dinheiro` e o bloco do TSE de `Patrimonio`, mas os dois nomes já existem no
 // Domain (nas duas plataformas): `Dinheiro` é o valor em centavos e `Patrimonio` é o patrimônio do "Em números".
 // Por isso a entidade é `DinheiroDaPessoa` e o bloco do TSE é `PatrimonioDeclarado`; o resto tem os nomes do
-// contrato (`Cota`, `MesCota`, `CategoriaGasto`, `Fornecedor`, `Emendas`, `EmendaMunicipio`, `DeclaracaoBens`,
+// contrato (`Cota`, `MesCota`, `CategoriaGasto`, `Fornecedor`, `Emendas`, `EmendaDestino`, `DeclaracaoBens`,
 // `FonteDado`, `AnoMes`).
 
 /// Casa legislativa (muda textos: "na Câmara"/"no Senado", "deputados"/"senadores").
@@ -138,53 +138,59 @@ public struct Cota: Sendable, Hashable {
     }
 }
 
-/// Valor pago de emendas num município.
-public struct EmendaMunicipio: Sendable, Hashable, Identifiable {
-    public let ibge: String
-    public let municipio: String
+/// Valor pago de emendas num destino: par estado + área (D-47). O mesmo estado pode se repetir, então a
+/// identidade é a posição na lista, nunca `uf` nem `nome`.
+public struct EmendaDestino: Sendable, Hashable {
+    /// `nil` quando o destino não é um estado ("Vários estados", "Nacional", "Exterior").
+    public let uf: String?
+    public let nome: String
     public let area: String
     public let pagas: Dinheiro
 
-    public var id: String { ibge }
-
-    public init(ibge: String, municipio: String, area: String, pagas: Dinheiro) {
-        self.ibge = ibge
-        self.municipio = municipio
+    public init(uf: String?, nome: String, area: String, pagas: Dinheiro) {
+        self.uf = uf
+        self.nome = nome
         self.area = area
         self.pagas = pagas
     }
 }
 
-/// Resto dos municípios ("Outros 11 municípios").
-public struct OutrosMunicipios: Sendable, Hashable {
-    public let municipios: Int
+/// Resto dos destinos ("Outros 2 destinos").
+public struct OutrosDestinos: Sendable, Hashable {
+    public let destinos: Int
     public let pagas: Dinheiro
 
-    public init(municipios: Int, pagas: Dinheiro) {
-        self.municipios = municipios
+    public init(destinos: Int, pagas: Dinheiro) {
+        self.destinos = destinos
         self.pagas = pagas
     }
 }
 
-/// Emendas do ano: indicado × pago.
+/// Emendas do ano: empenhado × pago.
 public struct Emendas: Sendable, Hashable {
-    public let indicadas: Dinheiro
+    public let empenhadas: Dinheiro
     public let pagas: Dinheiro
     /// Calculado pelo servidor (inteiro, meio para cima).
     public let pagoPct: Int
-    public let porMunicipio: [EmendaMunicipio]
-    public let outros: OutrosMunicipios?
+    /// Até 3, do maior pago para o menor.
+    public let porDestino: [EmendaDestino]
+    public let outros: OutrosDestinos?
+    /// Texto pronto do servidor (emenda reindicada); pode faltar.
+    public let nota: String?
 
-    public init(indicadas: Dinheiro, pagas: Dinheiro, pagoPct: Int, porMunicipio: [EmendaMunicipio], outros: OutrosMunicipios?) {
-        self.indicadas = indicadas
+    public init(
+        empenhadas: Dinheiro, pagas: Dinheiro, pagoPct: Int, porDestino: [EmendaDestino], outros: OutrosDestinos?, nota: String? = nil
+    ) {
+        self.empenhadas = empenhadas
         self.pagas = pagas
         self.pagoPct = pagoPct
-        self.porMunicipio = porMunicipio
+        self.porDestino = porDestino
         self.outros = outros
+        self.nota = nota
     }
 
-    /// Bloco vazio: nada indicado.
-    public var vazia: Bool { indicadas.centavos == 0 }
+    /// Bloco vazio: nada empenhado.
+    public var vazia: Bool { empenhadas.centavos == 0 }
 }
 
 /// Bens declarados ao TSE numa eleição.

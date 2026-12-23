@@ -12,17 +12,17 @@ struct PerfilTextosAusentesTests {
     ) -> ResumoMandato {
         ResumoMandato(
             ano: ano, presencaPct: presenca, projetosApresentados: projetos,
-            cota: cota.map(Dinheiro.init(centavos:)), emendasIndicadas: emendas.map(Dinheiro.init(centavos:))
+            cota: cota.map(Dinheiro.init(centavos:)), emendasEmpenhadas: emendas.map(Dinheiro.init(centavos:))
         )
     }
 
     private func numeros(
-        presencas: [Bool]? = nil, cota: Int? = nil, pagas: Int? = nil, indicadas: Int? = nil,
+        presencas: [Bool]? = nil, cota: Int? = nil, pagas: Int? = nil, empenhadas: Int? = nil,
         patrimonio: Patrimonio? = nil, partido: Int? = nil, fontes: [String] = []
     ) -> NumerosMandato {
         NumerosMandato(
             presencaUltimas: presencas, cota: cota.map(Dinheiro.init(centavos:)),
-            emendasPagas: pagas.map(Dinheiro.init(centavos:)), emendasIndicadas: indicadas.map(Dinheiro.init(centavos:)),
+            emendasPagas: pagas.map(Dinheiro.init(centavos:)), emendasEmpenhadas: empenhadas.map(Dinheiro.init(centavos:)),
             patrimonioTSE: patrimonio, votouComPartidoPct: partido, fontes: fontes
         )
     }
@@ -81,9 +81,9 @@ struct PerfilTextosAusentesTests {
         }
         #expect(chaves(numeros(cota: 100)) == ["cota_2027"])
         #expect(chaves(numeros(cota: 100), ano: nil) == ["cota"])
-        #expect(chaves(numeros(pagas: 100, indicadas: 200)) == ["emendas_pagas"])
+        #expect(chaves(numeros(pagas: 100, empenhadas: 200)) == ["emendas_pagas"])
         #expect(chaves(numeros(pagas: 100)) == ["emendas_pagas"])
-        #expect(chaves(numeros(indicadas: 200)).isEmpty)
+        #expect(chaves(numeros(empenhadas: 200)).isEmpty)
         #expect(chaves(numeros(patrimonio: Patrimonio(ano: 2026, valor: Dinheiro(centavos: 1)))) == ["patrimonio_tse_2026"])
         #expect(chaves(numeros(partido: 94)) == ["votou_com_partido"])
     }
@@ -97,10 +97,19 @@ struct PerfilTextosAusentesTests {
         #expect(linhas[1].label == "Emendas pagas: \(FormatoDinheiro.porExtenso(centavos: 310_000_000))")
     }
 
+    @Test("Emendas empenhadas no Resumo e em Em números (D-47)")
+    func emendasEmpenhadas() throws {
+        let stat = try #require(PerfilTextos.stats(resumo(emendas: 840_000_000)).first)
+        #expect(stat.legenda == "em emendas empenhadas")
+        #expect(stat.label == "8,4 milhões de reais em emendas empenhadas")
+        let pessoa = ExemplosDeDominio.pessoaSemNumeros(numeros: numeros(pagas: 310_000_000, empenhadas: 840_000_000))
+        #expect(PerfilTextos.linhas(pessoa).map(\.label) == ["Emendas pagas: 3,1 milhões de reais de 8,4 milhões de reais empenhados"])
+    }
+
     @Test("Em números: zero real aparece, e ausente em todos os dias é dado")
     func numerosZero() {
         let pessoa = ExemplosDeDominio.pessoaSemNumeros(
-            resumo: resumo(ano: 2027), numeros: numeros(presencas: [false, false], cota: 0, pagas: 0, indicadas: 0, partido: 0)
+            resumo: resumo(ano: 2027), numeros: numeros(presencas: [false, false], cota: 0, pagas: 0, empenhadas: 0, partido: 0)
         )
         #expect(PerfilTextos.presencas(pessoa) == [false, false])
         #expect(PerfilTextos.linhas(pessoa).map(\.chave) == ["cota_2027", "emendas_pagas", "votou_com_partido"])

@@ -36,18 +36,27 @@ struct DinheiroFixturesTests {
         #expect(dto.cota?.notasTotal == 214)
         #expect(dto.cota?.notasUrl == "https://www.camara.leg.br")
         #expect(dto.emendas?.pagoPct == 37)
-        #expect(dto.emendas?.outros?.municipios == 11)
+        #expect(dto.emendas?.empenhadasCentavos == 840_000_000)
+        // Par estado + área: a mesma UF vem duas vezes; destino que não é estado vem sem UF (D-47).
+        let emendas = try #require(dto.emendas)
+        #expect(emendas.porDestino.map(\.uf) == ["PB", "PB", nil])
+        #expect(emendas.porDestino.map(\.nome) == ["Paraíba", "Paraíba", "Vários estados"])
+        #expect(emendas.porDestino.map(\.area) == ["saúde", "educação", "assistência social"])
+        #expect(emendas.porDestino.map(\.pagasCentavos) == [240_000_000, 20_000_000, 10_000_000])
+        #expect(emendas.outros?.destinos == 2)
+        #expect(emendas.nota == nil)
         #expect(dto.patrimonio?.declaracoes.map(\.eleicao) == [2022, 2026])
         #expect(dto.patrimonio?.variacaoPct == 27)
         #expect(dto.fontes.map(\.frequencia) == ["diaria", "semanal", "por_eleicao"])
     }
 
-    @Test("sen-2001: senado, 2 fornecedores, sem outros e sem variação")
+    @Test("sen-2001: senado, 2 fornecedores, sem outros, com nota de reindicação e sem variação")
     func sen2001() throws {
         let dto = try decode("dinheiro_sen-2001.json")
         #expect(dto.casa == "senado")
         #expect(dto.cota?.fornecedores.count == 2)
         #expect(try #require(dto.emendas).outros == nil)
+        #expect(dto.emendas?.nota == "Inclui 1 emenda reindicada, de autoria original de Carlos Menezes.")
         #expect(dto.patrimonio?.declaracoes.count == 1)
         #expect(try #require(dto.patrimonio).variacaoPct == nil)
     }
@@ -57,7 +66,7 @@ struct DinheiroFixturesTests {
         let dto = try decode("dinheiro_cam-1001_vazio.json")
         #expect(dto.cota?.meses.isEmpty == true)
         #expect(try #require(dto.cota).notasUrl == nil)
-        #expect(dto.emendas?.indicadasCentavos == 0)
+        #expect(dto.emendas?.empenhadasCentavos == 0)
         #expect(try #require(dto.emendas).outros == nil)
         #expect(dto.patrimonio?.declaracoes.isEmpty == true)
     }
@@ -73,7 +82,7 @@ struct DinheiroFixturesTests {
             "categorias": [{"id": "pedagio_futuro", "nome": "Pedágio", "centavos": 100, "icone": "x"}],
             "fornecedores": [], "notas_total": 1, "notas_url": null
           },
-          "emendas": {"indicadas_centavos": 0, "pagas_centavos": 0, "pago_pct": 0, "por_municipio": [], "outros": null},
+          "emendas": {"empenhadas_centavos": 0, "pagas_centavos": 0, "pago_pct": 0, "por_destino": [], "outros": null},
           "patrimonio": {"declaracoes": [], "variacao_pct": null},
           "fontes": [],
           "atualizado_em": "2027-11-19T06:00:00-03:00"

@@ -57,17 +57,20 @@ extension Fornecedor {
 }
 
 extension Emendas {
+    /// Nota em branco conta como ausente.
     init(dto: DinheiroDTO.EmendasDTO) {
+        let nota = dto.nota?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.init(
-            indicadas: Dinheiro(centavos: dto.indicadasCentavos),
+            empenhadas: Dinheiro(centavos: dto.empenhadasCentavos),
             pagas: Dinheiro(centavos: dto.pagasCentavos),
             pagoPct: dto.pagoPct,
-            porMunicipio: dto.porMunicipio.map {
-                EmendaMunicipio(ibge: $0.ibge, municipio: $0.municipio, area: $0.area, pagas: Dinheiro(centavos: $0.pagasCentavos))
+            porDestino: dto.porDestino.map {
+                EmendaDestino(uf: $0.uf, nome: $0.nome, area: $0.area, pagas: Dinheiro(centavos: $0.pagasCentavos))
             },
             outros: dto.outros.map {
-                OutrosMunicipios(municipios: $0.municipios, pagas: Dinheiro(centavos: $0.pagasCentavos))
-            }
+                OutrosDestinos(destinos: $0.destinos, pagas: Dinheiro(centavos: $0.pagasCentavos))
+            },
+            nota: nota?.isEmpty == false ? nota : nil
         )
     }
 }

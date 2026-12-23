@@ -35,7 +35,7 @@ struct DTOTests {
         #expect(dto.emExercicio)
         #expect([dto.mandato.inicio, dto.mandato.fim, dto.mandato.numero] as [Int?] == [2027, 2031, 1])
         #expect(dto.resumo?.cotaCentavos == 11_234_018)
-        #expect(dto.resumo?.emendasIndicadasCentavos == 840_000_000)
+        #expect(dto.resumo?.emendasEmpenhadasCentavos == 840_000_000)
         #expect(dto.numeros?.patrimonioTse?.centavos == 124_000_000)
         #expect(dto.numeros?.votouComPartidoPct == 94)
         // 2027-03-12T18:40:00-03:00 = 21:40 UTC
@@ -67,7 +67,7 @@ struct DTOTests {
         let dto = try pessoa(#","resumo":{"presenca_pct":0,"cota_centavos":null},"numeros":{"emendas_pagas_centavos":0,"patrimonio_tse":{"ano":2026}}"#)
         let resumo = try #require(dto.resumo)
         #expect(resumo.presencaPct == 0)
-        #expect(resumo.ano == nil && resumo.projetosApresentados == nil && resumo.cotaCentavos == nil && resumo.emendasIndicadasCentavos == nil)
+        #expect(resumo.ano == nil && resumo.projetosApresentados == nil && resumo.cotaCentavos == nil && resumo.emendasEmpenhadasCentavos == nil)
         let numeros = try #require(dto.numeros)
         #expect(numeros.emendasPagasCentavos == 0)
         #expect(numeros.patrimonioTse?.ano == 2026 && numeros.patrimonioTse?.centavos == nil)

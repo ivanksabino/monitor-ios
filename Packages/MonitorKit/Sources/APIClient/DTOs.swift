@@ -49,7 +49,7 @@ public struct PessoaDTO: Codable, Sendable, Hashable {
         public let presencaPct: Int?
         public let projetosApresentados: Int?
         public let cotaCentavos: Int?
-        public let emendasIndicadasCentavos: Int?
+        public let emendasEmpenhadasCentavos: Int?
     }
 
     public struct PatrimonioDTO: Codable, Sendable, Hashable {
@@ -61,7 +61,7 @@ public struct PessoaDTO: Codable, Sendable, Hashable {
         public let presencaUltimas: [Bool]?
         public let cotaCentavos: Int?
         public let emendasPagasCentavos: Int?
-        public let emendasIndicadasCentavos: Int?
+        public let emendasEmpenhadasCentavos: Int?
         public let patrimonioTse: PatrimonioDTO?
         public let votouComPartidoPct: Int?
         public let fontes: [String]?
